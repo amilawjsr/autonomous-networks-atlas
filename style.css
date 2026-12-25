@@ -93,3 +93,4 @@ p{margin:0 0 12px;text-wrap:pretty}a{color:inherit}button,input,.btn{font:inheri
 @media(max-width:350px){.at .dn{width:78px;font-size:12px}.d-loop strong{width:84px;font-size:16px}.d-hub{grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr);font-size:12px;padding:14px 5px}.hc .dn{padding:6px 5px;gap:4px}.hc .dn .ic{width:17px;height:17px}.hm .dn{font-size:12px}.dia td{padding:7px 4px;font-size:13px}.dia{padding-inline:10px}.today span{font-size:12px}}
 @media(max-width:350px){.dia table{border-spacing:2px}.dia td,.dia th{padding-inline:3px;font-size:12px}}
 #big.lo .hubn{transform:scale(1.85);transform-box:fill-box;transform-origin:center}#big.lo .nd circle{stroke-width:7}
+.offl{display:flex;gap:10px;align-items:center}.offl .ic{width:26px;height:26px;color:var(--good)}
