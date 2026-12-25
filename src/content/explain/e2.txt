@@ -1,0 +1,605 @@
+#domain
+P One area of the network with a wall around it. Inside, it looks after itself.
+many hard-drives, 12, one giant network | The whole network is too big for one person or one program.
+nest castle-turret One area, arrows-clockwise do and check, hard-drives machines | So we draw a wall around one part. Inside, it runs itself.
+send user Outside, castle-turret The gate, target wish | From outside you only ask at the gate. You never climb over the wall.
+pop castle-turret radio, castle-turret transport, castle-turret core | Do this for each part, and the big network becomes a few easy pieces.
+H house>door-open Your home has its own rules inside. Visitors ring the bell and ask. They do not walk into your kitchen.
+C globe>castle-turret Each country makes its own laws inside its borders and talks to others through embassies.
+N cell-tower>castle-turret All radio cells of one city form one area. It keeps itself healthy and takes wishes from outside.
+T The wall can go anywhere: around one brand, many brands, one region or one service.
+R Wall, gate, own gardener.
+#domain-boundary
+P The operator decides where to draw the walls between the areas.
+think hard-hat Sam, Where should the wall go? | Sam has one big network and a piece of chalk.
+pop map-pin by place?, cpu by technology?, users-three by team?, package by service? | There are four good questions to ask.
+pick map-pin* by region, cpu by technology | Sam chooses regions, because each region has its own team.
+no plugs Cut a busy cable | One tip: do not draw the wall through a place where many things talk all the time.
+H house>pencil-ruler When you divide a flat, you keep the stove and the sink in one room. You use them together.
+C map-trifold>flag-banner A city is split into districts. The council decides, not the law of nature.
+N map-pin>cpu One operator makes one area per region. Another makes one area per technology. Both are right.
+T There is no fixed list. The operator chooses the size and the place of each wall.
+R You hold the chalk.
+#domain-principles
+P Three rules: run yourself, help your neighbours, and always check your work.
+ok crown Rule 1: run yourself | Inside your wall, you are the boss.
+ok handshake Rule 2: work together | Over the wall, you help your neighbours.
+ok arrows-clockwise Rule 3: do and check | And you always look at the result of what you did.
+send castle-turret Radio, castle-turret Transport, chat-dots more traffic soon | So the radio area repairs itself, and then tells its neighbour what changed.
+H house>handshake Good neighbours keep their own garden tidy, share a ladder, and both check the drain between them.
+C football>users Each player masters their own position, passes to the others, and watches where the ball went.
+N cell-tower>chat-dots The radio area heals itself, then tells the transport area that new traffic is coming.
+T No one reaches over the wall. They ask each other and share information.
+R Crown, handshake, circle.
+#domain-services
+P The menu at the gate: what this area can do for you, not how it does it.
+send user Maya, castle-turret The gate, question what can you do? | Maya wants something from this area. What can it do?
+say castle-turret The gate, Fast line. Ready 99.99% | At the gate hangs a menu with the services and their quality.
+hide list Menu, hard-drives machines inside | How it is made stays hidden behind the wall.
+swap hard-drives old machine, hard-drives new machine | So the area can change its machines, and the menu stays the same.
+H fork-knife>eye-slash A menu says “tomato soup, 5 euros”. It does not show the recipe or the brand of the pot.
+C scissors>list A hair salon lists cuts and prices on the door, not which scissors it uses.
+N list>eye-slash “Low-delay link, 99.99% ready” is on the list. The routers behind it are not.
+T Machines are never on the list. Only the services, their quality and maybe the price.
+R Show the soup, hide the pot.
+#atomic-composite
+P A small area with nothing inside, or a big area made of smaller ones.
+ok cube One small area | The simplest area cannot be split any more.
+join cube radio, cube transport, cube core, castle-turret Mobile service | Put three of them together and you get a bigger one.
+send user Outside, castle-turret Mobile service, target wish | From outside, the big one looks just like a small one: a wall and a gate.
+stack buildings even bigger, castle-turret bigger, cube small | You can go on like this, as high as you need.
+H lego>house One Lego brick is the small kind. The house made of many bricks is the big kind.
+C football>trophy A team is made of players, and a league is made of teams. Each has one name from outside.
+N cube>stack A mobile service area is built from a radio, a transport and a core area.
+T From outside you cannot see it. Big or small, they look the same at the gate.
+R One brick or a whole castle.
+#nested-domain
+P A small area inside a big one. It follows the big one’s rules and can add its own.
+in globe Whole country, castle-turret one region | A small area lies inside a bigger one.
+send globe Country, castle-turret Region, leaf save energy | A rule from the big one also counts in the small one.
+pop leaf save energy, moon quiet after 10 p.m. | The small one can add its own extra rule.
+no x-circle Cancel the big rule | But it can never cancel a rule from the big one.
+H house>prohibit The house rule is “no shoes”. In your own room you may add “please knock”. The house rule still counts.
+C globe>map-pin A city must follow the law of its country and may add its own parking rules.
+N leaf>castle-turret A regional radio area follows the national energy rules and adds local ones.
+T Rules from outside always count inside. The inner one can only add more or be stricter.
+R Doll in a doll: rules flow in.
+#federated-domain
+P Areas that work together as equals. No one is the boss of the other.
+pop castle-turret Operator A, castle-turret Operator B | Two companies. Each has its own wall and its own rules.
+say user Maya, I want to call abroad | Maya’s call must cross both networks.
+send castle-turret Operator A, castle-turret Operator B, handshake we agree | They agree on how to work together.
+no crown One boss | Neither one gives orders to the other. Neither one shows its secrets.
+H users>car Three families share the school run. Nobody is the boss. They agree on who drives when.
+C airplane-tilt>handshake Airlines in a team sell one trip with two flights. Each stays its own company.
+N globe>handshake Two operators join forces to carry one international call, each with its own rules.
+T They are equals. If one is inside another, that is a different thing: nested.
+R Shake hands over the wall.
+#platform
+P The real people, tools and steps that keep the area’s promise.
+say castle-turret The area, I promise good coverage | An area is a promise. But a promise does no work.
+join desktop tools, users-three people, flow-arrow steps, database facts, cube-focus Platform | Tools, people, steps and facts come together.
+send cube-focus Platform, castle-turret The area, check-circle work done | Together they do what the area promised.
+split plugs-connected Open doors, users team 1, users team 2, users team 3 | Any team can use it through open doors.
+H mask-happy>users At a theatre you see one play. Behind the curtain are the crew, lights, costumes and script.
+C fork-knife>users A restaurant is not only the kitchen machine. It is also cooks, recipes and the shopping list.
+N cell-tower>users-three The radio platform of an operator is its software, its staff, its rules and its data together.
+T Software is one part. People, ways of working and information belong to it too.
+R The crew under the stage.
+#service-categories
+P An area can help you in four ways: care for it, steer its circles, direct traffic, or carry traffic.
+ok clipboard-text 1. Take care | “How are you? Any faults?” This is management.
+ok binoculars 2. Steer its circles | “Switch that circle off tonight.” This is supervision and control.
+ok steering-wheel 3. Direct the traffic | “Go left at the next corner.” This is the control plane.
+ok drop 4. Carry the traffic | “Here is Maya’s call.” This is the user plane.
+H drop>pipe At home, water has a plumber, a main switch, valves that guide the flow, and the water itself.
+C airplane-tilt>broadcast An airport has offices, a control tower, lights that guide the planes, and the flights themselves.
+N clipboard-text>drop “Give me your health report” is the first kind. Carrying a video call is the last kind.
+T Carrying traffic is only one of four. The other three look after it, steer it and direct it.
+R Clipboard, binoculars, wheel, water.
+#self-healing
+P The network sees that something is not as it should be, and repairs it alone.
+gauge Speed, 90, as wished | The service runs. The wish says: speed of at least 80.
+gauge Speed, 50, too low | Something breaks. Now the speed is only 50.
+think scales Compare, Wish 80. Now 50. | It compares the wish with the facts. They do not match.
+ok bandaids Repaired: 90 again | It builds a new path and checks again: good.
+H bandaids>hand You cut your finger. The skin closes over a few days, with no help from you.
+C drop>arrow-clockwise A toilet tank sees that the water is low, fills itself up and stops at the right height.
+N gauge>path A service falls below its speed goal. The area sees it and builds a new path.
+T It needs the wish as its ruler. Without a wish, it cannot know what “healthy” is.
+R Start, look, compare, repair.
+#adapters
+P Small translators that let old systems and new self-running areas talk to each other.
+send archive Old system, castle-turret New area, code create port 7 | The old system gives commands. The new area does not understand commands.
+block archive Old system, castle-turret New area, question ??? | They speak different languages.
+swap code create port 7, target I need a link | A translator in the middle turns the command into a wish.
+ok handshake Old and new together | Now both can work side by side for years.
+H plug>plugs On holiday, a travel plug connects your old charger to a foreign wall. Neither one changes.
+C chat-dots>translate An interpreter sits between two leaders. Each speaks their own language.
+N code>target An old request “create port 7” is turned into a wish that the new area understands.
+T Old systems can stay for years. The translator in the middle makes this possible.
+R The parrot at the gate translates.
+#zsm
+P The European view of the same idea. Other names, same plan.
+pop globe-hemisphere-west TM Forum, globe-hemisphere-east ETSI | Two groups worked on self-running networks.
+stack squares-four Service operations, hard-drives Resource operations | TM Forum draws a service floor above a resource floor.
+stack squares-four End-to-end domain, hard-drives Management domains | ETSI draws nearly the same picture, with other names.
+ok intersect They match | So you can lay one map on top of the other.
+H football>chat-text Some people say “football” and others say “soccer”. The ball and the goals are the same.
+C ruler>arrows-left-right Kilometres and miles measure the same road.
+N hard-drives>intersect ETSI’s “management domains” are what TM Forum calls resource operations.
+T They fit together well. ETSI’s names can be matched to TM Forum’s floors.
+R Other flag, same garden.
+#ref-arch
+P One shared drawing that shows which parts are needed and how they connect. No brands on it.
+pop hard-hat company A, hard-hat company B, hard-hat company C | Three companies each build one part.
+no puzzle-piece Nothing fits | Without a shared drawing, the parts do not fit.
+split blueprint One drawing, hard-hat A, hard-hat B, hard-hat C | So all of them look at the same drawing.
+ok puzzle-piece It fits | It shows the parts and the links, but no brand names.
+H cooking-pot>blueprint A plan says “stove here, sink there”. It does not say which brand to buy.
+C house>blueprint A standard plan for a school shows classrooms, a gym and exits. Each city can build it in its own way.
+N blueprint>list-checks A vendor holds its product next to the drawing and shows which boxes it covers.
+T It names no product. It shows the parts, so you can compare products yourself.
+R A kitchen plan with no brands.
+#arch-principles
+P Seven simple rules. If a new idea breaks one of them, it does not fit.
+pop link-break 1 loose floors, target 2 goals, arrows-clockwise 3 do and check | The first three: loose floors, talk in goals, always check.
+pop brain 4 AI built in, castle-turret 5 run alone, handshake 6 work together | The next three: AI built in, run alone inside, work together outside.
+pop stairs 7 mixed levels | The seventh: areas at level 2 and level 4 must still work together.
+think hard-hat Sam, Does this idea break a rule? | Sam holds each new idea next to the seven rules.
+H football>list-checks Every team plays in its own way, but the rules of the game are the same for all.
+C house>list-checks A family may paint and move things as they like, as long as they respect the house rules.
+N brain>x-circle Someone wants one giant central brain. This breaks the rule “AI built in everywhere”.
+T Rule seven says the opposite: areas on different levels must still be able to work together.
+R 3 talk, 3 live, 1 mix = 7.
+#function-blocks
+P Each floor has three organs: an ear for wishes, a brain for knowledge, and hands that do and check.
+ok ear Ear: hears the wish | The ear takes in the wish. Its short name is IM.
+ok brain Brain: knows things | The brain remembers what worked before. Its short name is DI.
+ok arrows-clockwise Hands: do and check | The hands work in a circle. Its short name is CLM.
+stack handshake ear + brain + hands, squares-four ear + brain + hands, hard-drives ear + brain + hands | All three floors have the same three organs.
+H fork-knife>ear A good waiter listens, knows the menu and serves. All three are needed.
+C first-aid>brain A nurse listens to you, knows about medicine, treats you and checks again.
+N ear>arrows-clockwise The service floor hears a wish, looks up what worked last time, and starts its circle.
+T All three floors have it, because each floor receives wishes from above.
+R Ear, brain, hands.
+#domain-intelligence
+P The local brain of one area. It knows this area best.
+alert castle-turret North area, question strange fault | A strange fault shows up in the north.
+send castle-turret North area, buildings Far head office, hourglass slow question | Asking a brain far away takes time.
+ok brain Own local brain | So the area has its own brain, which has seen this fault before.
+pop database store, shield-check keep it correct, trend-up make it better | It stores knowledge, keeps it correct and makes it better.
+H plant>user Your grandmother knows each plant in her own garden, better than any book.
+C first-aid>house A village doctor knows all families and what they often catch.
+N database>cell-tower The brain of one area remembers the fault patterns of its own machines.
+T Common knowledge lives close by, in each area. Only heavy learning happens in a shared place.
+R A local doctor for each village.
+#site-intelligence
+P A tiny brain right at the machine, for the very fastest reactions. It is optional.
+send cell-tower Antenna, buildings Far brain, hourglass too slow | Some things cannot wait for an answer from far away.
+ok cpu Tiny brain on site | So a tiny brain sits right at the antenna.
+wait moon 3 a.m., nobody here | At 3 a.m. it sees that nobody is using the antenna.
+fall lightning Power used | It turns the power down by itself.
+H drop>hand Your fingertip feels heat before your head knows about it.
+C lightbulb>user A lamp with its own sensor turns on when someone walks by. It asks nobody.
+N cell-tower>leaf A base station lowers its own power at 3 a.m., because nobody is there.
+T It is optional. Many tasks work well without it.
+R A tiny owl on the antenna.
+#ki-plane
+P A shared brain beside the building. It learns for all three floors.
+pop database data, barbell much training, cpu big computers | Training AI needs lots of data and big computers.
+no copy Each floor trains alone | It would be a waste if each floor did this alone.
+split head-circuit Shared brain, handshake business, squares-four service, hard-drives resource | So one shared brain trains models and sends them to all floors.
+pop storefront app shop, barbell training, database knowledge, chart-bar data help | It has four rooms: an app shop, a training room, a knowledge store and a data desk.
+H graduation-cap>users One cooking school trains cooks for every restaurant in the city.
+C books>house One city library serves all schools, so each school does not need to buy each book.
+N chart-line>split-horizontal One model that predicts traffic is trained once and then used in ten areas.
+T It does not sit between floors. It stands beside them and helps all three.
+R The brain beside, not between.
+#reference-points
+P Nine named sockets where parts connect: 3 for wishes, 3 for neighbours, 3 for the shared brain.
+pop arrow-down I1, arrow-down I2, arrow-down I3 | I = wishes going down. Three sockets, one for each floor.
+pop arrows-left-right F1, arrows-left-right F2, arrows-left-right F3 | F = friends next door. Again one for each floor.
+pop brain K1, brain K2, brain K3 | K = knowledge from the shared brain. One for each floor.
+ok number-circle-one 1 = top, 2 = middle, 3 = bottom | Letter = what kind. Number = which floor. That is all.
+H television>plugs Behind the TV the sockets have names: HDMI 1, HDMI 2. You know at once what fits where.
+C train-simple>map-pin On platform signs, a letter and a number tell you exactly where to stand.
+N plugs>handshake “We support I2 and F2” tells a buyer: wishes and neighbours, on the middle floor.
+T There are three floors. Three floors with three sockets each makes nine.
+R I down, F friends, K knowledge. 1 top, 3 bottom.
+#i-points
+P The stairs. A wish goes down one floor at a time.
+say user Maya, My shop must stay online | Maya tells her wish at the top. That is I1.
+send handshake Top floor, squares-four Middle floor, target I2 | The top floor turns it into a service wish and passes it down. That is I2.
+send squares-four Middle floor, hard-drives Bottom floor, target I3 | The middle floor turns it into a wish for the machines. That is I3.
+stack user Maya to I1, handshake down to I2, squares-four down to I3 | Three stairs, one wish, each time in the words of that floor.
+H user>chat-text Grandma tells mum “I would love a party”. Mum tells you “please buy 20 cakes”.
+C hard-hat>arrow-down The owner wants a warm house. The architect asks for good walls. The builder orders bricks.
+N target>arrow-down A shop’s wish enters at the top and reaches the bottom as a wish for the network machines.
+T They go up and down, between floors. Neighbours on the same floor use the F points.
+R I = down the stairs.
+#f-points
+P The side doors. Neighbours on the same floor talk to each other.
+pop castle-turret Operator A, castle-turret Operator B | Two operators have the same three floors.
+send handshake A, top, handshake B, top, file-text F1 deals | Top floor to top floor: F1.
+send squares-four A, middle, squares-four B, middle, package F2 services | Middle to middle: F2.
+send hard-drives A, bottom, hard-drives B, bottom, plugs F3 machines | Bottom to bottom: F3. Always the same floor.
+H house>cooking-pot You borrow sugar from the neighbour next door. You do not ask the landlord first.
+C fork-knife>arrows-left-right Two cooks in the same kitchen pass a plate to each other.
+N globe>handshake The service teams of two operators agree on one service that crosses the border.
+T It joins two neighbours on the same floor. Going from floor to floor is the job of the I points.
+R F = friend next door.
+#k-points
+P The pipes between each floor and the shared brain. Examples go in, smarter models come out.
+send hard-drives A floor, head-circuit Shared brain, chart-line examples | A floor sends examples: this is how our traffic looks.
+loop barbell train, check test, brain improve | The shared brain learns from them.
+send head-circuit Shared brain, hard-drives A floor, brain new model | A smarter model comes back.
+send hard-drives A floor, head-circuit Shared brain, chart-bar results | The floor uses it and sends the results back. So it gets better each time.
+H exam>graduation-cap A teacher looks at your test results and makes better lessons for you.
+C cooking-pot>star Guests write reviews. The cooking school reads them and trains the cooks better.
+N chart-line>brain The bottom floor sends traffic examples and gets a new model that predicts traffic.
+T Wishes take the stairs, the I points. These pipes carry only data and models.
+R K = knowledge pipe.
+#call-flow
+P One wish goes down all the floors, gets done, and the proof comes back up.
+say user Maya, Stream my event tonight | Maya makes a wish at the top.
+stack handshake 1. deal, squares-four 2. service, hard-drives 3. machines | It goes down: a deal, then a service, then work for the machines.
+ok gear Machines set up | At the bottom, the machines are set.
+send hard-drives Machines, user Maya, check-circle proof | Then the proof travels back up to Maya. The full version has 30 small steps.
+H fork-knife>smiley You order a pizza: phone, kitchen, oven, rider, door. Then you call back and say “it was great”.
+C package>check-circle You send a parcel. It goes to a depot, a truck and a door, and you get “delivered”.
+N target>file-text A wish becomes a service wish, then a wish for machines, then action. Then reports climb back up.
+T Not yet. The last steps carry the proof back up to the customer.
+R Down with a wish, up with a receipt.
+#an-consumers
+P The people and companies who use the network.
+ok house Families at home | You and me at home. This is called B2C.
+ok factory Companies | A factory with its own robots. This is called B2B.
+send storefront Game company, users Players, game-controller game | A company that serves other people with it. This is called B2B2X.
+ok hard-hat The operator’s own staff | And the operator’s own teams use it too: internal.
+H cooking-pot>users A baker sells to families, to cafés, and to shops that sell on. And the staff eat bread too.
+C lightbulb>buildings Electricity goes to homes, factories, landlords who pass it on, and the power company’s own office.
+N game-controller>users A game company buys low delay from the operator and passes it on to its players.
+T Homes are only one of four kinds. Companies, their customers and the operator’s own staff are the others.
+R Home, firm, firm-for-others, us.
+#arch-requirements
+P Three lists of needs: for the whole building, for the users, and for each area.
+ok blueprint List 1: the whole | What must the whole network be able to do? The codes start with ARC.
+ok users-three List 2: the users | What do the customers need? The codes start with ANC.
+ok castle-turret List 3: each area | What must each area be able to do? The codes start with DOM.
+join blueprint ARC, users-three ANC, castle-turret DOM, bridge Good design | Only when all three lists are clear do we start to draw.
+H house>list-checks Buying a house: a safe building, a garden for the kids, and a bathroom with a window. Three lists.
+C bridge>list-checks A new bridge must stand strong, suit the drivers, and be easy for workers to repair.
+N castle-turret>link-break “An area must be able to run alone when it is cut off” belongs to the third list.
+T Speed is one small part. The lists also cover the users, local knowledge, AI and energy use.
+R Bridge, riders, builders.
+#intent
+P You tell the system what you want, not how to do it.
+say user Maya, Smooth video for 500, tonight | Maya says what she wants, and what the limits are.
+no list-numbers How to do it | She does not say how. No router names, no steps.
+think robot Robo, I could use two ways… | The system looks for the best way by itself.
+gauge Video quality, 95, wish fulfilled | And it keeps checking that Maya gets what she asked for.
+H scissors>smiley At the hairdresser you say “short, easy to dry, not too young”. You do not say how to hold the scissors.
+C car>map-pin You tell the taxi “to the station by 9, no toll roads”. The driver picks the way.
+N users>target “Smooth video for 500 people at the stadium, tonight, at a normal price.”
+T Steps are the how. Here you give only what you need, your goals and your limits.
+R WHAT, not HOW.
+#intent-history
+P The idea grew over ten years: from writing steps, to writing rules, to writing wishes.
+swap list-numbers steps, code rules | First people wrote steps. Then they wrote rules.
+wait calendar 2015, a first definition | In 2015 a first paper called it a kind of high-level rule.
+swap code rules, target goals | Around 2020 people agreed: it is about goals and results.
+ok book-bookmark Now one shared language | Today TM Forum has one exact shared language for it.
+H map-trifold>car First you read a paper map. Then a voice told you each turn. Now you just say “take me home”.
+C television>chat-dots First you turned knobs on the TV, then pressed buttons, now you say the name of the film.
+N code>target In 2015 it was still seen as a kind of rule. By 2020 it meant goals and results.
+T It is older. The idea was already used around 2014 and was written down in 2015.
+R Steps → rules → wishes.
+#not-policy
+P A wish says what should be true. A rule says “if this happens, do that”.
+pop code Rule: IF busy, ADD server, target Wish: page opens in 1 s | Here are a rule and a wish for the same website.
+alert warning New problem, plugs broken cable | Now a cable breaks. The site is slow, but not busy.
+no code The rule does nothing | “Not busy”, says the rule, and does nothing.
+ok target The wish still works | The wish sees “too slow”, and the system looks for another way.
+H cloud-rain>sun “Water the plants on Monday” fails when it rains. “Keep the soil damp” always works.
+C house>clock “Take bus 42 at 9:30” fails when the bus is broken. “Be home by ten” still works.
+N code>target “If load is over 80%, add a server” is a rule. “Pages open in 1 second” is a wish.
+T A rule already holds the answer. A wish leaves the answer open, so the system can find a better one.
+R IF-THEN breaks. A goal bends.
+#intent-properties
+P Eight signs of a good wish. For example: clear, complete and possible to measure.
+no target “Good quality please” | This wish is bad. Nobody can measure “good”.
+ok target “Video under 20 ms delay” | This one is better. You can check it.
+pop chat-text what, not how, check-square complete, ruler measurable, eyeglasses clear | Four signs: what not how, complete, measurable, clear.
+pop stack-plus can be added, infinity lasts, suitcase-rolling fits anywhere, stack has layers | Four more: can be added to others, lasts, fits any network, has layers.
+H shopping-cart>check-square “2 litres of milk, by Friday” works in any shop. “Something nice” does not.
+C airplane-tilt>check-square “Two seats to Rome, Friday morning, under 200 euros” is a wish that any travel agent can use.
+N x-circle>ruler “Good quality please” fails, because no machine can measure it. “Under 20 ms” works.
+T It never names a machine. Naming one takes away the freedom to choose a better way.
+R 8 plates: if one falls, soup spills.
+#measurable
+P You must be able to check it with a number.
+say user Maya, I want it fast | “Fast”, says Maya. But how fast is fast?
+think robot Robo, Is this fast enough? | The system cannot know if it did well.
+swap chat-text “fast”, ruler under 20 ms | So we turn the word into a number.
+gauge Delay, 40, 12 ms: yes! | Now everybody can see: wish fulfilled.
+H scales>ruler “I want to be fit” is hard to check. “I can run 5 km” is easy to check.
+C fork-knife>thermometer “Hot soup” can start a quarrel. “Soup at 70 degrees” can not.
+N x-circle>ruler “Delay under 20 ms, checked each minute” and not just “fast”.
+T AI cannot guess what your “good” means. A number makes it clear for both sides.
+R No number, no wish.
+#persistent
+P The wish stays alive until someone takes it back. It is not done after one time.
+pop lightning a command, infinity a wish | A command runs once and is gone. A wish stays.
+gauge Delay, 40, fine | Maya wishes for low delay. In January all is fine.
+alert link-break March, plugs cable cut | In March a cable is cut. The wish is still there.
+ok infinity Still kept | So the system finds another way, without being asked again.
+H thermometer>infinity You set the heater to 21 degrees once. It works for that all winter.
+C lifebuoy>clock “Keep the swimmers safe” is a job for the whole day, not for one minute.
+N link-break>path A delay goal from January still protects the service when a cable is cut in March.
+T It goes on, day and night, until its owner takes it back.
+R A light switch ends. A heater goes on.
+#portable
+P The wish names no brand or machine, so it works in any network.
+no hard-drives “Use router X from brand Y” | If you name a machine, your wish works in only one place.
+ok target “Connect A and B, 1 Gbit/s” | If you say only what you need, it works everywhere.
+split target Same wish, cell-tower network 1, cloud network 2, broadcast network 3 | The same wish can go to three different networks.
+swap cell-tower old supplier, cell-tower new supplier | And when you change your supplier, you do not write it again.
+H file-text>printer A letter says “print this page”. Any printer in the world can do it.
+C map-pin>car “To the station, please” works in any taxi in any city.
+N target>cell-tower “Connect A to B at 1 Gbit/s” can be done with fibre or with radio.
+T It says the opposite: name no brand. Then you can change the machines freely.
+R A wish on wheels.
+#composable
+P You can put many wishes on top of each other. The first ones stay as they are.
+stack user Maya: smooth video | Maya has a wish.
+stack gavel Law: data stays here, user Maya: smooth video | The law adds one. Maya’s wish does not change.
+stack leaf Operator: save energy, gavel Law: data stays here, user Maya: smooth video | The operator adds one too.
+ok hard-drives One network keeps all three | The network tries to fulfil all of them at the same time.
+H fork-knife>users For dinner: one eats no meat, one eats no nuts, one wants it cheap. The cook adds it all up.
+C house>stack Building a house: the owner’s wishes, the city’s rules and the fire rules all count together.
+N user>gavel A customer wants speed, the law wants data to stay in the country, the operator wants to save energy.
+T It can hold many at once, and each keeps its own owner.
+R Stack the glass plates.
+#intent-layers
+P The same need, said again in the words of each floor.
+say handshake Top floor, A great match day! | The top floor talks about business.
+say squares-four Middle floor, Video for 500 people | The middle floor says it as a service.
+say hard-drives Bottom floor, More radio space, sector 3 | The bottom floor says it for the machines.
+stack handshake great match day, squares-four video for 500, hard-drives more radio space | One need, three languages.
+H gift>shopping-cart “A lovely birthday” becomes “cake for ten”, and that becomes “6 eggs, 500 g flour”.
+C hard-hat>package “A warm home” becomes “thick walls”, and that becomes “2,000 bricks”.
+N handshake>broadcast “Great match day” becomes “video for 500”, and that becomes “20 MHz more here”.
+T The formal language has only one kind. The three names only help people to talk about it.
+R One wish, three languages.
+#specific-agnostic
+P Some wishes are about one service. Others count for everything.
+ok package Only for Maya’s line | “Maya’s line must have low delay.” This is about one service.
+ok globe For everything we do | “Follow the data law.” This counts for all services.
+pick package* one service, globe all services | Ask yourself: does it name one customer or one product?
+in globe Save energy, follow the law, package Maya’s line, package factory network | The general wishes lie around all the single ones.
+H cooking-pot>broom “Less salt in my soup” is about one dish. “Wash your hands” counts for all cooking.
+C first-aid>pill “This patient gets no milk” is about one person. “No smoking” counts for the whole hospital.
+N package>leaf “Factory A gets 99.99%” is about one service. “Save energy” is about the whole network.
+T Many have no customer at all, such as laws, energy goals and profit goals.
+R This table, or the whole restaurant.
+#margin-intent
+P Say the obvious things too. A machine does not know them by itself.
+say hard-hat Sam, Use as few machines as you can | Sam wants to save money.
+no cell-tower All cells switched off! | The machine does exactly that. It switches nearly everything off.
+think hard-hat Sam, I thought that was obvious… | A person would never do that. A machine does not know it.
+say hard-hat Sam, Use them well. Keep users happy. | So Sam also writes down the obvious part.
+H broom>trash You say “clear the table”. A robot throws the plates in the bin. You never said “keep them”.
+C car>warning “As fast as you can”, you tell a robot taxi. It drives over the grass. Nobody said “stay on the road”.
+N leaf>warning “Use the least equipment” would leave users with no network. “Use it well” is the better wish.
+T They have none. If you do not write it down, the machine does not know it.
+R Please do not burn down the restaurant.
+#behaviour-intent
+P A wish about how the system should behave: when to tell me, what to risk, when to ask.
+ok megaphone “Tell me when it is late” | One: when should it report to me?
+ok dice-five “Do not gamble” | Two: how much risk may it take?
+ok hand-palm “Ask me first” | Three: when must it ask a person?
+block robot Robo, first-aid Hospital, hand-palm ask Sam first | So before it changes something at a hospital, Robo asks Sam.
+H user>phone-call You tell the babysitter: call me if she cries, no TV after 8, ask me before you go out.
+C coins>hand-palm You tell your bank: warn me about big payments, and ask me before you invest anything.
+N first-aid>hand-palm “Ask a person before any change that touches a hospital.”
+T It can also describe how the system itself should act. It is like house rules for a helper.
+R Tell me. No gambling. Ask first.
+#terminal-instrumental
+P The thing you really want, and the things that only help you get it.
+say user Maya, I need more bandwidth! | Maya asks for more bandwidth. But why?
+think user Maya, I only want smooth video | She does not love bandwidth. She wants smooth video.
+pop wrench bandwidth = a tool, flag-checkered smooth video = the goal | One is the tool, the other is the real goal.
+swap wrench more bandwidth, sparkle better video coding | Today there is another tool that does it better. The goal stays the same.
+H coins>smiley You want money for a holiday, and the holiday to feel rested. Rest is the real goal.
+C hammer>image-square People buy a drill, but what they want is a picture on the wall.
+N wrench>film-slate Smooth video is the real goal. High bandwidth is only one way to get there.
+T It is a tool. The customer wants smooth video or quick work, and there may be other ways to get it.
+R Keep asking “why?” until it stops.
+#intent-conflict
+P Two wishes that cannot both come true at the same time.
+say user Maya, Tilt the antenna up! | Maya wants signal far away.
+say hard-hat Sam, Tilt the antenna down! | Sam wants a strong signal nearby.
+no broadcast Up AND down | One antenna cannot do both.
+pop clock same time?, map-pin same place? | First check: is it really the same time and the same place? Often it is not.
+H thermometer>users One person wants 18 degrees, the other wants 24. There is one heater in the room.
+C car>map-pin One passenger says “to the beach”, the other says “to the mountains”. There is one car.
+N arrow-up>arrow-down One goal needs the antenna up for reach, the other needs it down for strength.
+T It fits well: 5 ms is also under 10 ms. Fulfil the harder wish and both are happy.
+R One chair, two guests.
+#natural-language
+P A translator at the front door turns your everyday words into an exact form.
+say user Maya, Make tonight great! | Maya speaks as people speak.
+think translate Translator, Did you mean 500 people? | The translator at the door asks back, to be sure.
+swap chat-dots loose words, list-checks exact wish | Then it writes everything down as an exact wish.
+send translate Translator, castle-turret All systems, list-checks exact wish | Inside, all systems get only the exact form. No one has to guess.
+H fork-knife>file-text You say “the usual, but lighter”. The waiter writes “salad, no cheese” for the kitchen.
+C first-aid>file-text You tell the doctor “my tummy feels funny”. The doctor writes an exact note for the hospital.
+N chat-dots>list-checks “Make the stadium great tonight” becomes six exact points.
+T Loose words are only for the front door. Inside, all systems use the exact form.
+R Translate once, at the door.
+#old-interfaces
+P In the past you had to give thousands of tiny commands, and different ones for each brand.
+send hard-hat Sam, hard-drives Brand A, keyboard 1000 commands | To connect brand A, Sam learns a thousand commands.
+send hard-hat Sam, hard-drives Brand B, keyboard 1000 others | For brand B, all of them are different.
+wait hourglass One connection, 18 months | Each new system takes over a year to connect.
+swap keyboard thousands of commands, target one wish | With wishes, you say what you need, and it is the same for each brand.
+H television>game-controller One remote for the TV, one for the lamp, one for the fan, one for the radio. The drawer is full.
+C globe>chat-dots To travel in ten countries you would need to learn ten languages.
+N hourglass>plugs To connect one new system once took 6 to 12 months. Now it often takes over 18.
+T More details mean more to learn, more to build and more to break. It takes longer.
+R A thousand spoons in one drawer.
+#imf
+P The part of a system whose job is to deal with wishes: it can give them, take them, or both.
+send user Maya, squares-four Middle floor, target a wish | The middle floor gets a wish from above. Here it takes a wish.
+think squares-four Middle floor, I need help for this | It cannot do all of it alone.
+send squares-four Middle floor, hard-drives Bottom floor, target a new wish | So it gives a new wish to the floor below. Now it is the one who asks.
+pop crown ask hat, wrench do hat | One worker, two hats: one for asking, one for doing.
+H user>users Your boss asks you for a report. You ask a friend for the numbers. You take a wish and give one.
+C hard-hat>users A main builder gets a job from the owner and gives jobs to the plumber and the painter.
+N target>target The service part receives a business wish and sends its own wishes to the equipment.
+T It can be both at once. Most of the time it takes wishes from above and gives wishes below.
+R One judge, two hats.
+#intent-owner
+P The one who makes the wish. Only this one may change it or take it back.
+say user Owner, I want low delay | The owner makes the wish.
+send wrench Handler, user Owner, file-text report | The owner reads the reports and decides if it is good enough.
+swap target under 20 ms, target under 10 ms | Only the owner can change the wish.
+no pencil Someone else changes it | No one else may touch it, not even with a good reason.
+H house>pencil You order a kitchen from a carpenter. Only you can say “make it blue instead”.
+C fork-knife>user You order the soup. The guest at the next table cannot change your order.
+N handshake>target The business part asks for a video service. It alone can change or stop this wish.
+T No one else may, no matter how good the reason. They can only tell the owner.
+R One eraser, one owner.
+#intent-handler
+P The one who receives the wish, makes it come true and tells how it goes.
+send user Owner, wrench Handler, target wish | A wish arrives.
+pick check-circle* yes, x-circle no, because… | The handler says yes or no. A “no” always comes with a reason.
+loop wrench do, eye check, bandaids repair | Then it does its best, day after day.
+send wrench Handler, user Owner, megaphone report | And it sends reports without being asked.
+H house>wrench You ask a carpenter for a kitchen. They say yes, build it, and send you photos.
+C car>map-pin You tell the driver where to go. The driver says “OK”, drives, and tells you when you arrive.
+N cell-tower>gauge The radio area gets the wish “under 10 ms here”, finds a way and reports the result.
+T It may say no, but it must say why. Silence is not allowed.
+R Sleeves up, megaphone ready.
+#one-one
+P Each wish has exactly two sides: one who asks and one who does.
+send user Owner, wrench Handler A, target wish 1 | One wish links one owner and one handler.
+no users One wish for three handlers | Giving one wish to three handlers leads to “I thought you did it”.
+split user Owner, target wish 1 → A, target wish 2 → B, target wish 3 → C | So the owner writes three wishes, one for each.
+ok check-circle Always clear who does what | Now there is never a doubt.
+H broom>users “Someone take out the trash” fails. “Ben: trash. Lea: dishes.” works.
+C file-text>signature A work contract has two names on it. For three workers, you make three contracts.
+N target>split-horizontal To use three areas, the service part writes three separate wishes.
+T One wish goes to one handler. For three handlers, you write three wishes.
+R Two chairs, one handcuff.
+#intent-lifecycle
+P A wish has five parts to its life: notice, ask around, write, send, live with it.
+ok bell 1. Notice a need | “We need something here.”
+ok magnifying-glass 2. Ask around | “Is this possible? Who can do it?”
+send pen-nib 3. Write, paper-plane-tilt 4. Send, target wish | Write it down exactly, then send it.
+loop eye 5. watch, wrench keep, file-text report | Then live with it, day after day. This is the longest part.
+H dog>heart Getting a dog: you want one, you read about dogs, you choose, you bring it home, you walk it for years.
+C airplane-tilt>map-trifold A holiday: you need a break, compare places, write down the plan, book it, and go.
+N bell>arrows-clockwise A need appears, options are checked, the wish is written, sent, and then kept for months.
+T Then the longest part only begins: keeping the wish and reporting on it.
+R Bell, magnifier, pen, post, wheel.
+#detection
+P Part 1: somebody notices that something is needed or must change.
+gauge Sales video, 45, getting worse | A report shows that the video is getting worse.
+alert user Maya, bell something is missing | Maya notices: we need something here.
+pop plus-circle a new wish?, pencil change an old one? | Do we need a new wish, or must an old one change?
+no magnifying-glass Is it possible? | We do not yet ask if it can be done. That is part 2.
+H drop>eye You open the fridge and see that the milk is empty.
+C bridge>users The mayor sees that the bridge is full of cars each morning.
+N file-text>bell A new contract comes in, or a report shows that a goal is no longer kept.
+T To check if it is possible is part 2, investigation. Here you only notice the need.
+R Door 1: the bell rings.
+#investigation
+P Part 2: find out what is possible and who could do it.
+send user Owner, wrench Handler A, question 5 ms possible? | The owner asks: could you do 5 ms?
+send wrench Handler A, user Owner, chat-text only 8 ms | “No, only 8”, says A.
+send user Owner, wrench Handler B, question and you? | So the owner asks another one.
+pick wrench A: 8 ms, wrench* B: 5 ms | Now the owner knows what is possible, and with whom.
+H hammer>phone-call Before you build a new bathroom, you call three plumbers for a price and a date.
+C airplane-tilt>magnifying-glass Before you book, you check which airlines fly there and when.
+N question>chat-text The owner asks whether 5 ms is possible or only 8, before writing anything down.
+T It comes before. You ask first, and send only a wish that can come true.
+R Door 2: could you? How well?
+#definition
+P Part 3: write the wish down exactly.
+think user Maya, Something quick for my shop… | In Maya’s head, the wish is still foggy.
+no chat-text “nice and quick” | Foggy words are not allowed on the form.
+pop crosshair who? my shop, ruler how good? 10 ms, prohibit limits? this city | So she writes down: for what, how good, and which limits.
+ok file-text Clear wish | Now anybody can check it later.
+H cake>file-text You write down the cake order: chocolate, 20 people, no nuts, Saturday at 3.
+C house>signature You and the builder write down each room, size and price before you sign.
+N pen-nib>file-text “A slice for customer X, delay under 10 ms, in this area.”
+T The owner writes it. The handler only receives it later.
+R Door 3: the pen that hates “nice”.
+#distribution
+P Part 4: send the wish to the right one, who says yes or no.
+no archive Wish in a drawer | A wish in a drawer changes nothing.
+send user Owner, wrench Handler, target wish | So the owner sends it.
+pick check-circle* accepted, x-circle no, because… | The handler answers: yes, or no with a reason.
+ok handshake Now it counts | After the yes, both sides know that it counts.
+H envelope>check You hand in your holiday form. The boss signs it or tells you why not.
+C fork-knife>chat-text The waiter brings the order to the cook. The cook says “OK” or “no more fish today”.
+N paper-plane-tilt>check-circle The owner sends the wish, and the handler answers “accepted”.
+T It has nothing to do with traffic. It only means handing over the wish.
+R Door 4: paper planes.
+#operation
+P Part 5: keep the wish true, every day, and tell how it goes. This is the longest part.
+loop eye watch, wrench keep, file-text report | Each day: watch, keep and report.
+alert link-break May, bandaids repaired | In May something breaks and is repaired.
+swap target 10 ms, target 8 ms | In June the owner asks for a bit more.
+wait calendar 6 months later, still kept | Half a year later, the wish is still alive.
+H dog>calendar After you bring the dog home, you feed and walk it each day for years.
+C bridge>wrench A bridge opens in one day. Then it is checked and painted for 50 years.
+N file-text>bandaids Six months of reports, two repairs and one small change of the wish.
+T They keep talking. The handler sends reports and may even ask the owner what they prefer.
+R Door 5: the wheel that never stops.
+#raci
+P A table with four jobs: who does it, who answers for it, who is asked, who is told.
+ok wrench R: does the work | R is the one with dirty hands. This can be a machine.
+ok signature A: answers for it | A is the one who signs. This must be a person or company.
+ok chat-dots C: is asked for advice | C gives advice before it happens.
+ok bell I: is told about it | I only hears the news.
+H gift>users A birthday party: dad bakes (R), mum is in charge (A), grandma gives tips (C), guests get the time (I).
+C football>users A match: the players play, the club answers for it, the doctor is asked, the fans are told.
+N wrench>signature While a service runs, the handler does the work, the provider answers for it, and people give advice.
+T It can do the work, but it cannot answer for it. Only a person or company can.
+R Doer, Signer, Adviser, Listener.
+#beneficiaries
+P The people who gain something when the wish comes true.
+send user Owner, wrench Handler, lock protect the data | The operator writes a wish: protect the data.
+think question Who gains?, Not the writer | But who is it good for? Not mainly for the writer.
+split target This wish, user customers, gavel the law, coins shareholders | Customers, regulators or shareholders gain from it.
+pick pen-nib writes it, heart* gains from it | The one who writes it and the one who gains are often different.
+H gift>user You write the shopping list, but the soup is for your sick grandmother.
+C gavel>users A lawyer writes the paper, and the children get the house.
+N lock>users The operator writes a privacy goal. The public gains from it.
+T Often it is someone else. The owner speaks for them.
+R Who eats the cake?
+#three-manager-loops
+P The one who handles wishes looks up to the owner, thinks inside, and looks down to the workers.
+send wrench Manager, user Owner, file-text report | Looking up: tell the owner how it goes.
+think brain Inside, Which plan is best? | Looking inside: think about the best plan.
+send wrench Manager, gear Workers, target do this | Looking down: guide the workers.
+loop user up, brain inside, gear down | Three circles, all the time.
+H cooking-pot>user A head cook talks to the guest, thinks about the dish, and guides the kitchen team.
+C football>strategy A coach talks to the club, thinks about the plan, and guides the players.
+N file-text>gear It reports to the owner, picks a new plan, and adjusts the machine controllers.
+T Special controllers do the split-second work. The manager looks at the results afterwards.
+R Up, in, down: three hoops.
+#range-of-states
+P A wish does not name one perfect point. It leaves a whole green area where all is fine.
+gauge Delay, 30, 6 ms: fine | The wish is: under 20 ms. Six is fine.
+gauge Delay, 70, 17 ms: also fine | Seventeen is fine too.
+pick coins* 17 ms, cheap, lightning 6 ms, expensive | So the system may choose the cheaper one.
+gauge Delay, 97, close to the edge | It only has to act before it leaves the green area.
+H clock>smiley “Come between 7 and 8” lets each guest choose. “Come at 7:13 and 20 seconds” does not.
+C thermometer>drop A pool between 26 and 28 degrees is fine. The heater can wait for cheap power.
+N gauge>coins “Under 20 ms” is fulfilled with 19, 12 or 5. The system takes the one that costs least.
+T It gives a whole area of good states, and this freedom lets the system save money.
+R The whole dartboard is green.

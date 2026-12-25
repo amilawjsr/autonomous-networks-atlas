@@ -12,10 +12,10 @@ A visual walk through Autonomous Networks, from first principles to Level 4. It 
 
 ## What is inside
 
-- **16 places, 229 ideas.** Each idea has a definition, a diagram, a reason to exist, a memory picture, a comparison, an example, deeper facts, a common mistake and links to related ideas.
-- **Step-by-step walk** with quick checks, look-backs at earlier places and a gate test (80%) after each place. Nothing is locked.
-- **10,449 question cards**, generated on the device from the hand-written knowledge base. New cards always come first.
-- **Exploration map** and scores per place, spaced reviews, mixed exams, and recall from memory.
+- **16 places, 229 ideas.** Each idea has one plain sentence, a short animated story, three examples (at home, out in the world, in a network), a diagram with the exact meaning, a myth to bust, a memory picture and a line to say out loud. Deeper facts and links to related ideas follow.
+- **Step-by-step walk** with quick checks, expanding look-backs (one stop ago, three stops ago, an earlier place) and a gate test (80%) after each place. Nothing is locked.
+- **11,136 question cards**, generated on the device from the hand-written knowledge base. New cards always come first.
+- **Exploration map** and scores per place, spaced reviews (10 minutes to 4 days), flash cards, mixed exams, and recall from memory.
 - Progress stays on the device. Backups can be saved and loaded.
 
 ## Build
@@ -26,7 +26,7 @@ npm test
 npm run build
 ```
 
-Plain JavaScript, no framework. `src/content/` holds the knowledge, `src/bank.js` makes the questions, `src/diagram.js` draws the diagrams. The built files are committed, so GitHub Pages can serve the folder as it is.
+Plain JavaScript, no framework. `src/content/` holds the knowledge, `src/content/explain/*.txt` holds the stories and examples (checked and compiled by `tools/explain.mjs`), `src/movie.js` plays the stories, `src/bank.js` makes the questions, `src/diagram.js` draws the diagrams. The built files are committed, so GitHub Pages can serve the folder as it is.
 
 ## Sources and credits
 

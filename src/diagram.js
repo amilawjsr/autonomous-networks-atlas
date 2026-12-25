@@ -23,6 +23,6 @@ export function diagram(src) {
   if (g.type === 'hub') { const k = n.slice(1), L = k.slice(0, Math.ceil(k.length / 2)), Q = k.slice(L.length), rows = L.length, h = 66, y = (a, i) => (i + .5) * h + (rows - a.length) * h / 2, HH = rows * h;
     const ray = (a, x) => a.map((_, i) => `<path d="M160 ${HH / 2}C${x < 160 ? 128 : 192} ${HH / 2} ${x < 160 ? 128 : 192} ${y(a, i)} ${x} ${y(a, i)}"/>`).join('');
     b = `<svg viewBox="0 0 320 ${HH}" preserveAspectRatio="none">${ray(L, 100)}${ray(Q, 220)}</svg><div class="hc" style="height:${HH}px">${L.map((x, i) => N(x, i + 1)).join('')}</div><div class="hm">${N(n[0], 0)}</div><div class="hc" style="height:${HH}px">${Q.map((x, i) => N(x, i + 1 + rows)).join('')}</div>`; }
-  return `<div class="dia d-${g.type}" role="img" aria-label="${esc(plain(g))}">${b}</div>`;
+  return `<div class="dia d-${g.type}" style="--n:${n.length || 3}" role="img" aria-label="${esc(plain(g))}">${b}</div>`;
 }
 const plain = g => g.nodes ? g.nodes.map(x => (x.y ? x.y + ' ' : '') + x.t).join(', ') : g.sides ? g.sides.map(s => `${s.t}: ${s.items.join(', ')}`).join('. ') : g.rows ? g.rows.map(r => r.join(' ')).join('. ') : g.msgs ? g.msgs.map(m => `${m.from} to ${m.to}: ${m.t}`).join('. ') : g.title;

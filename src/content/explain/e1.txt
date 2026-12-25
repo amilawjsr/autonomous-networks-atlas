@@ -1,0 +1,693 @@
+#complexity
+P The network has grown so many parts that people can no longer look after it by hand.
+send hard-hat Sam, hard-drives 10 boxes, wrench fix | Long ago, Sam looked after 10 boxes. Easy.
+many hard-drives, 12, thousands of boxes | Then came 4G, 5G, cloud and fibre. Nothing old was taken away.
+alert hard-hat Sam, bell 500 alarms | Now 500 alarms ring at once. Sam has only two hands.
+swap users more people, robot self-running network | Hiring more people cannot keep up. The network must help itself.
+H user>users Cooking for 2 people is easy. Cooking for 2,000 people alone, with the same two hands, is impossible.
+C car>traffic-signal One police officer can direct one street corner. A city with 5,000 corners needs automatic lights.
+N cell-tower>wall One operator runs 4G, 5G, fibre and cloud together. Each has its own tools, so the work piles up faster than the team grows.
+T The mess is still there. It is packed into boxes that look after themselves, so people no longer have to touch it.
+R More parts + same hands = a wall.
+#abstraction
+P Hide the small details, so you can talk about what matters in a few exact words.
+many gear, 12, 1000 settings | A network has thousands of tiny settings.
+alert hard-hat Sam, question which one? | Nobody can keep all of them in their head.
+hide target One clear request, gear all the settings | So we put a lid on the details and show one simple request.
+say hard-hat Sam, Video link for 500 people | Sam asks for one thing. The details are handled under the lid.
+H coffee>gear You press “cappuccino”. You do not set water heat, pump pressure or grind size.
+C map-trifold>train-simple A metro map shows only stations and lines. It hides streets and tunnels, yet you never get lost.
+N target>hard-drives Sam asks for “a video link for 500 people” and not for 300 router commands.
+T It is the opposite of vague. “500 people, smooth video” is very exact. Only the how is hidden.
+R Hide the how, keep the what.
+#automatic
+P It follows steps that a person wrote earlier. It never thinks about them.
+send hard-hat Sam, robot Machine, list-numbers steps | Sam writes the steps: if memory is full, restart.
+alert hard-drives Server, bell memory full | One night the memory fills up.
+ok arrow-clockwise Restarted | The machine follows the steps. It works, and Sam keeps sleeping.
+no question New problem | The next night a cable is cut. There are no steps for that, so nothing useful happens.
+H alarm>sun An alarm clock rings at 7:00 every day, even on your holiday. It only follows its setting.
+C door-open>user A shop door opens for anyone who walks near it, even for a dog.
+N hard-drives>arrow-clockwise A script restarts a server each time its memory passes 90%, without asking why it is full.
+T This one only follows old steps. A system that is truly free to decide can find a new way when the steps do not fit.
+R Fixed steps, no thinking.
+#autonomic
+P It reacts by itself at once, like a reflex, without thinking about it.
+alert hand Hand, fire hot stove | You touch a hot stove.
+swap hand on the stove, hand-palm pulled away | Your hand jumps back before you even think.
+alert cell-tower Cell, wave-sine noise | A radio cell also feels a sudden problem: noise from a neighbour.
+gauge Signal power, 60, back in balance | In a blink it changes its power and is balanced again. Nobody decided this.
+H drop>heartbeat When you are hot, you sweat. You never tell your body to do it.
+C eye>sun Your pupils get smaller in bright light. It just happens, all day long.
+N cell-tower>lightning A radio cell feels noise and changes its power within a moment, all by reflex.
+T There is no careful thinking here. It is a quick reflex. Careful thinking belongs to the next step, deciding.
+R Knee tap, leg kick.
+#autonomous
+P You give it a goal. It works out its own way to get there, inside your limits.
+say user Maya, Get me to the airport | Maya gives a taxi driver one goal.
+block car Taxi, airplane-tilt Airport, wall road closed | The usual road is closed. Nobody planned for this.
+pick path wait, path* side street, path drive back | The driver looks at the options and picks a new road alone.
+ok airplane-tilt On time | Maya arrives. She never said which streets to use.
+H dog>house A guide dog is told “home”. It chooses where to cross and walks around a hole nobody warned it about.
+C first-aid>user An ambulance crew gets one goal: save the patient. They decide what to do first on the spot.
+N flag-checkered>path A network is told “keep the delay under 10 ms”. When a link breaks, it finds a route nobody planned.
+T People are still there. They set the goal, set the limits and keep an eye on it.
+R You say where. It finds how.
+#autonomy
+P How much freedom something has to decide without asking a person.
+send hard-hat Sam, robot Robo, key 1 key | Sam gives Robo one small freedom: you may move traffic.
+ok robot Robo did well | Robo does it well for a month.
+send hard-hat Sam, robot Robo, key 2nd key | So Sam gives a second freedom: you may also restart cells.
+no power Switch off a whole site | But switching off a site still needs Sam’s yes. Freedom has limits.
+H student>clock A child may first go to school alone, later stay out until 8, and later until 10. Freedom grows with trust.
+C first-aid-kit>key A new nurse first gives simple medicine alone. After training, more. Never surgery.
+N robot>key A network part may move traffic by itself, but it must ask before it switches off a site.
+T It comes in steps. You can give a little freedom, check the result, then give more.
+R One key at a time.
+#autonomous-network
+P A network that notices problems, decides what to do and fixes them, with little or no help.
+alert cloud-lightning 2 a.m. storm, warning cable cut | At 2 a.m. a storm cuts a cable. Sam is asleep.
+loop eye notice, brain decide, hand fix | The network notices, decides and moves the traffic to another cable.
+ok user Maya sees nothing | Maya keeps watching her film. She never notices.
+send robot Robo, hard-hat Sam, file-text report | In the morning Sam finds a short report. All done.
+H robot>house A robot vacuum sees the dirt, plans its path, goes around the cat and charges itself.
+C train-simple>users In a driverless metro, trains keep their own distance and speed. People watch from a control room.
+N fire>path A cable is cut at night. The network moves the traffic by itself, and staff read about it in the morning.
+T Nobody can sell it to you in a box. You grow into it step by step, over years.
+R It sees, it thinks, it acts, it learns.
+#manual-ops
+P People read a paper or ticket, decide what to do, and do all of it by hand.
+send user Maya, hard-hat Sam, file-text ticket | Maya’s line is slow. A ticket lands on Sam’s desk.
+think hard-hat Sam, What is wrong here? | Sam reads it and works out the answer alone.
+send hard-hat Sam, hard-drives Router, keyboard typing | Sam types every command by hand.
+many file-text, 10, more tickets | It works, but only one ticket at a time. The pile grows.
+H pen-nib>envelope You write 200 wedding invitations by hand. Lovely, but it takes weeks.
+C traffic-signal>hand-palm An officer stands in the crossing and waves each car through.
+N file-text>keyboard An engineer reads a ticket, logs in to a router and types the change.
+T There are computers. But every decision and every command still comes from a person.
+R Paper in, person does all.
+#automated-ops
+P People write the steps once. Then software repeats those steps again and again.
+send hard-hat Sam, scroll Recipe, list-numbers steps | Sam writes down the steps for building a firewall.
+many shield-check, 10, 100 firewalls | The software repeats them 100 times. No typing, no typing errors.
+block robot Software, shield-check Firewall, question new model | One day a new model arrives. The steps do not fit.
+send warning Stuck, hard-hat Sam, bell help | The software stops and waits. Sam must write new steps.
+H cooking-pot>copy A bread machine bakes the same loaf every day. Put in rice, and it still tries to bake bread.
+C car>gear A car-wash runs the same brushes over each car, even over one with an open window.
+N file-code>shield-check A template builds the same virtual firewall each time, exactly as people wrote it.
+T It works only while the old steps still match the real world. When the world changes, it gets stuck.
+R Steps in, repeats out.
+#autonomous-ops
+P You give a goal, and the system finds the best way to reach it while it is running.
+say user Maya, Keep the stadium online tonight | Maya gives a goal, no steps.
+pick path add power, path* move traffic, path lower quality | The system thinks of several ways and compares them.
+tip warning risky plan, shield-check safe plan | It weighs the good and the risk of each one.
+ok check-circle Stadium online | It picks one, does it and checks. No one wrote these steps before.
+H cooking-pot>fork-knife You tell a cook “something light, no nuts, in 20 minutes”. The cook looks in the fridge and decides.
+C first-aid>map-pin A rescue team hears “find the hiker before dark” and makes its own plan on the mountain.
+N flag-checkered>brain The system hears “keep the stadium online”, tries options, weighs the risk and chooses.
+T Ten thousand scripts still cannot handle a surprise. The difference is that this system can find a new answer.
+R Goal in, own plan out.
+#ml-trap
+P If people still decide what “good” means, a machine that learned from data is only a faster rule follower.
+send hard-hat Sam, brain Model, tag labels | Sam shows a model 10,000 cases and marks each one good or bad.
+ok brain Learned the rule | The model learns to copy Sam’s marks. Very fast, very neat.
+alert question Strange case, brain no idea | Then something new happens. The model cannot say what is better.
+pick brain* copies Sam, robot judges by itself | It looks smart, but Sam did the real deciding. So it is still automation.
+H student>check A pupil learns all old test answers by heart. A new kind of question comes, and the pupil is lost.
+C bird>chat-text A parrot says “good morning” perfectly. It does not know if the morning is good.
+N brain>arrow-clockwise A model learned when to restart cells, but engineers chose the limit and marked every example.
+T Learning helps, but ask one question: who decides what is better? If it is a person, it is still automation.
+R Who gives the marks? That one decides.
+#utility
+P A way to say which result is better for everyone, so a choice can be made.
+alert users Too many users, cell-tower full cell | The cell is full. Something must give.
+pick video lower quality for all, x-circle cut off 10 people | There are two options. Both hurt a little.
+tip x-circle 10 people lost, video slightly blurry | We weigh them: slightly blurry video is less bad for everyone.
+ok check-circle Better overall | Now the machine can choose, because it knows what “better” means.
+H airplane-tilt>coins You compare two flights. One is cheap but has 9 hours of waiting. You ask: which is better for us overall?
+C first-aid>users A hospital has one free bed and two patients. It needs a clear way to see who gains the most.
+N video>users Lower video quality for all, or cut off ten users? The system scores both and takes the better one.
+T Cost is only one part. Speed, safety and happy users count as well.
+R No scale, no choice.
+#delegation
+P You can give the work to a machine, but a person or company still answers for the result.
+send hard-hat Boss, robot Robo, toolbox the work | The company gives the repair work to Robo.
+alert robot Robo, warning mistake | Robo makes a mistake. Customers lose service.
+pick robot Robo?, buildings* The company | Who must explain and pay? Not Robo. The company.
+say buildings Company, Sorry. We will fix it. | A machine cannot say sorry or pay a fine. A company can.
+H dog>user Your dog bites the postman. The dog did it, but you must answer for it.
+C car>signature A chef’s helper burns the food. The guest complains to the restaurant, not to the helper.
+N robot>gavel The network repairs itself badly and customers go offline. The operator must answer to the regulator.
+T The machine only does the work. Answering for it always stays with a person or company.
+R Give away the work, keep the blame.
+#human-on-loop
+P The machine works by itself. A person watches from above and steps in only when needed.
+block robot Robo, wrench Repair, hourglass wait for Sam | Before: each repair had to wait for Sam to say yes.
+many check-circle, 12, 500 repairs | Now Robo does 500 repairs without waiting.
+send robot Robo, binoculars Sam watches, file-text report | Sam sits above it and reads the report.
+say hard-hat Sam, These two look odd. Stop. | Sam steps in on two strange ones only.
+H swimming-pool>eye A lifeguard does not swim for people. They watch and jump in only when someone is in trouble.
+C airplane-tilt>eye With autopilot on, the pilot watches the screens and is ready to take over.
+N check-circle>binoculars Staff read a list of 500 automatic repairs and step in on two strange ones.
+T “In” means the work stops and waits for a person. The modern, hands-off role is “on”: watching from above.
+R In = waiting. On = watching.
+#sliding-autonomy
+P Control can move between person and machine, task by task, whenever it makes sense.
+gauge Machine in control, 90, quiet night | On a quiet night, the machine does almost everything.
+alert cloud-lightning Big storm, hard-hat Sam | A big storm comes. It is a strange situation.
+gauge Machine in control, 40, storm | Sam moves the slider down and takes over the hard choices.
+gauge Machine in control, 90, storm is over | When the storm is over, the slider goes up again.
+H steering-wheel>car A learner drives on the quiet road. In heavy traffic the teacher takes the wheel, then gives it back.
+C airplane-tilt>hand Autopilot flies the long middle part. The pilot lands by hand in strong wind.
+N eye>hard-hat The system does all the watching by itself, while a person still makes the final choice.
+T Control can always come back. That is the whole idea of a slider: it moves both ways.
+R A slider, not a switch.
+#zero-x
+P The promise to customers: no waiting, no fuss and no trouble.
+send user Maya, cloud Operator, shopping-cart order | Maya orders internet for her new bakery.
+pop clock no waiting, hand no fuss, wrench no trouble | She does not wait, does not call and does not fix anything.
+ok storefront Bakery online | It just works before the first bread is baked.
+say user Maya, Was that all? | That feeling is the promise. All the work happens out of her sight.
+H lightbulb>smiley You press the switch and there is light. You do not wait, set up or repair anything.
+C train-simple>smiley At a great metro, you tap your card and walk in. No queue, no form, no broken gate.
+N shopping-cart>check-circle A shop orders a safe connection online. It works a few minutes later, with no visit.
+T It is what customers feel on the outside. The tools and work inside have another name: Self-X.
+R Zero is what the guest feels.
+#self-x
+P The network does its own chores inside: it sets itself up, repairs itself and improves itself.
+send user Maya, storefront Front desk, smiley happy | Outside, Maya only sees good service.
+hide storefront Front desk, gear busy machines | Behind the door a lot of work is going on.
+pop gear sets itself up, bandaids repairs itself, trend-up improves itself | The machines do each chore by themselves.
+send gear Inside work, smiley Happy Maya, lightning no wait | Because the inside runs itself, the outside feels easy.
+H oven>sparkle A self-cleaning oven burns off its own dirt. You only see a clean oven.
+C lightbulb>wrench Street lights that turn on, dim and report a broken bulb, with nobody driving around to check.
+N cell-tower>gear A new radio cell sets its own values, repairs small faults and tunes itself each day.
+T Customers do not see this. They see the result, which is called Zero-X.
+R Inside does it itSELF.
+#zero-wait
+P The customer gets the service now, not in days or weeks.
+send user Maya, cloud Operator, shopping-cart order | Maya opens a second bakery and orders a network.
+wait calendar Before, 6 weeks | Before, this took six weeks of forms and visits.
+swap calendar 6 weeks, lightning 5 minutes | Now software does each step at once.
+ok storefront Open today | She sells bread the same day.
+H film-slate>play You click on a film and it starts. You no longer drive to a shop to rent it.
+C coins>device-mobile You open a bank account on your phone in five minutes, not after three visits.
+N buildings>lightning A new branch office gets its network a few minutes after the order.
+T That is latency, a technical number. This promise is about the customer’s waiting time: order, delivery and help.
+R Order. Blink. Ready.
+#zero-touch
+P The system does its job without anyone’s hands: no typing, no visits, no manual setup.
+send package New box, plug Socket, hand plug in | A worker plugs in a new box and walks away.
+think hard-drives New box, Who am I? What do I do? | The box asks the network what its job is.
+send cloud Network, hard-drives New box, gear settings | It gets all its settings by itself.
+ok cell-tower Live | It works. Nobody typed a single command.
+H hand>drop A tap turns on when your hands are under it and off when you leave. You touch nothing.
+C car>ticket A parking garage reads your number plate, opens the gate and charges you. No ticket, no button.
+N plug>gear A new radio is plugged in. It finds the network, gets its settings and goes live alone.
+T Customers can still change what they like. It is the operator’s staff who no longer need to touch the machines.
+R Hands off, it runs.
+#zero-trouble
+P Problems are solved before the customer feels them.
+alert hard-drives Card 5, thermometer getting hot | A network card is slowly getting too hot.
+think robot Robo, It will fail in 20 minutes | Robo sees it coming.
+swap hard-drives hot card, hard-drives healthy card | Traffic moves to a healthy card in time.
+ok user Maya’s call goes on | Maya is on a call the whole time. She hears nothing.
+H tooth>smiley The dentist finds a tiny spot and fixes it before it ever hurts.
+C train-simple>wrench A metro changes a worn part at night. Morning passengers never know it was close to breaking.
+N hard-drives>path Traffic leaves a failing card minutes before the card dies. No call is dropped.
+T Things still break. The promise is that the customer does not feel it.
+R Fixed before felt.
+#zero-trust
+P Nobody is trusted just because they are already inside. Everyone proves who they are, every time.
+send user Partner app, castle-turret Old gate, key 1 check | Old way: check once at the gate, then walk anywhere.
+alert warning Thief inside, castle-turret open rooms | If a thief gets in, every room is open.
+pop door-open door 1, fingerprint check, door-open door 2, fingerprint check | New way: each door checks again.
+no warning Thief stopped | The thief gets no further than the first door.
+H key>fingerprint Your phone asks for your face when you open it, and again when you pay. Same phone, same owner.
+C buildings>identification-card In a bank, staff show a badge at each door, even after 20 years of work there.
+N code>fingerprint A partner’s app must prove who it is on every single request to the network.
+T It is not about customers’ feelings. It is a safety rule: check everyone and everything, each time.
+R Never “I know you”. Always “show me”.
+#zero-friction
+P Joining and connecting is easy, so new partners can start quickly.
+block cloud New partner, cell-tower Operator, wrench custom work | Old way: each new partner needs months of special work.
+send cell-tower Operator, plugs-connected Standard plug, book-open guide | The operator offers one standard way to connect.
+join cloud Cloud, factory Factory, code App maker, plugs-connected Standard plug | Everyone uses the same plug.
+ok handshake Joined in a day | A new partner starts the next day.
+H usb>device-mobile One type of charger fits your phone, tablet and headphones. No searching in the drawer.
+C credit-card>storefront Your bank card works in shops all over the world. The shop does not need to know your bank.
+N cloud>plugs-connected A cloud company joins the operator in one day by using standard open connections.
+T It has nothing to do with radio. It means that people and companies can join without a struggle.
+R Join like a USB plug.
+#sla-trio
+P Three things a customer is promised: it feels good, it is always there, and it is safe.
+say user Maya, What do I get? | Maya signs a contract. What exactly is promised?
+ok smiley It feels good | One: it is quick and fits her needs.
+ok sun It is always on | Two: it works day and night.
+ok lock It is safe | Three: no one can steal her data. Now each promise can be checked.
+H house>lock A good rented flat is pleasant to live in, always has water and light, and has a strong lock.
+C coins>clock A good bank app is easy to use, works at midnight and keeps your money safe.
+N file-text>check-square A contract promises quick service, 99.99% working time and protected data. All three can be measured.
+T Price and coverage matter too, but these three are about the quality you receive: experience, availability and security.
+R Smile, sun, lock.
+#self-serving
+P Customers and partners can plan, order and choose by themselves, without calling anyone.
+send user Maya, chat-dots Call centre, phone-call call | Before: Maya calls, waits and explains.
+wait phone-call On hold, 40 minutes | The music plays. Nothing happens.
+send user Maya, storefront Portal, shopping-cart order | Now Maya opens a page, designs her own package and orders it.
+ok check-circle Ordered in 3 minutes | No call. She did it when it suited her.
+H airplane-tilt>device-mobile You pick your own flight, seat and meal in an app, with no travel agent.
+C fork-knife>hand-pointing In a burger shop you tap your own order on a big screen and see the price at once.
+N factory>storefront A factory plans and orders its own private 5G package on a web page.
+T Repairing comes later, in self-assuring. This group is only the front part: plan, order and offer.
+R Serve yourSELF, like a buffet.
+#self-fulfilling
+P After the order, the system builds the service by itself.
+send storefront Order, robot Robo, file-text 1 office network | Maya’s order arrives.
+split robot Robo, hard-drives line, shield-check firewall, cloud cloud link | Robo picks the parts it needs.
+stack check Works together, gear Settings, squares-four Parts | It puts them together in the right order and sets them up.
+ok buildings Ready to use | The order has become a real service. No one built it by hand.
+H package>robot You order a pizza online, and a machine rolls, tops, bakes and boxes it.
+C car>gear In a car factory, robots turn your order for a red car with a sunroof into that exact car.
+N shopping-cart>stack An order becomes a line, a firewall and a cloud link, all set up in the right order by software.
+T Watching and reporting come later. This group is about building what was ordered.
+R Order in, built itSELF.
+#self-assuring
+P The system keeps a running service healthy: it watches, repairs and improves it.
+gauge Speed, 90, all good | Maya’s service is running. The system checks it all the time.
+gauge Speed, 45, too low | One day the speed drops.
+send robot Robo, hard-drives Link, bandaids repair | The system repairs it straight away.
+send robot Robo, user Maya, file-text report | And it writes a small report: fixed in 10 seconds.
+H thermometer>fire A smart heater keeps the room at 21 degrees, and cleans its own filter when air gets weak.
+C drop>wrench A city water system feels a leak, closes one valve and opens another before homes run dry.
+N gauge>bandaids A service sees its delay go up and tunes itself until it is good again.
+T Orders belong to self-serving. This group starts when the service is already running.
+R Watch it, fix it, tune it.
+#method
+P Start with what people need. Only then decide what to build.
+think hard-hat Sam, Let us build a cool machine! | Sam could start with a clever machine.
+no robot Nobody needs it | But then nobody wants it.
+say user Maya, My card payments must never stop | So first, we ask Maya what she needs.
+climb gear What to build, 4, stories, services, tests, plan | From her story we get the service, then the tests, then the shared plan.
+H pencil-ruler>cooking-pot Before you design a kitchen, you watch how the family cooks. Then you decide where the stove goes.
+C bridge>users A city asks where people want to cross the river, then builds the bridge there.
+N user>blueprint The story “a smart city” leads to services, then tests, then one shared list of needs.
+T It went the other way: from the user’s story down to the technology.
+R People first, pipes last.
+#user-stories
+P Seven real situations that show what the network must be able to do.
+pop buildings city, factory factory, car car | Imagine a smart city, a factory and self-driving cars.
+pop film-slate film and TV, siren rescue teams | Then a live TV show, and rescue teams in a storm.
+pop wrench automatic repair, lightbulb new services | The last two look inside the operator: quicker repair and quicker new services.
+gauge 7 stories, 71, 5 outside + 2 inside | Five come from outside and two from inside. Together they show what is needed.
+H house>list-checks Before buying a family car you imagine real trips: school, holiday, shopping. Each trip shows a need.
+C fire>map-trifold A fire team trains for a house fire, a car crash and a flood. Real cases show what they must buy.
+N star>ruler A rescue team in a storm shows that the network must be ready within minutes.
+T Only some touch people at home. Five are about industries and two are about the operator’s own work.
+R 5 windows out, 2 mirrors in.
+#an-services
+P Five things to offer: three that earn money and two that save money.
+pop cell-tower network services, cloud network + cloud, code digital tools | Three things can be sold to customers.
+rise coins Money coming in | They make the income grow.
+pop wrench automatic operations, lightning quick teamwork | Two things make the operator’s own work lighter.
+fall scissors Cost going down | They cut the cost.
+H cooking-pot>coins A baker can sell new cakes to earn more, and buy a better oven to spend less.
+C airplane-tilt>coins An airline earns more by selling extra seats, and saves by using less fuel.
+N trend-up>scissors Selling a self-running office network earns money. Automatic fault repair saves money.
+T Only two of them save money. The other three are there to earn new money.
+R 3 to earn, 2 to save.
+#roles
+P Clear names for who buys, who sells, who runs and who supplies.
+send user Customer, storefront Provider, shopping-cart order | Maya is the customer. She buys from the provider.
+send storefront Provider, cell-tower Operator, file-text task | The provider asks the operator, who runs the network.
+send hard-hat Supplier, cell-tower Operator, package equipment | The supplier brings equipment and software to the operator.
+in buildings One company, storefront provider, cell-tower operator | One company can have two of these jobs at once.
+H house>key When you rent: you are the tenant, the agent makes the deal, the owner runs the house, the plumber supplies repairs.
+C airplane-tilt>users On a trip: passenger, travel site, airline and plane builder. Four names, four jobs.
+N storefront>cell-tower Many phone companies both sell the service and run the network. That is two jobs in one company.
+T One company may have several. Many operators both sell to customers and run the network.
+R Buy, sell, run, supply.
+#as-a-service
+P You can sell the finished thing, or you can rent out the tools so others make their own thing.
+send storefront Operator, factory Factory, package finished network | A factory wants it ready to use. It buys the finished network.
+send storefront Operator, code App maker, toolbox tools | An app maker wants to build something new. It rents the tools.
+split toolbox Tools, game-controller game, car car app, first-aid health app | Many new things grow from the same tools.
+pick package* finished, toolbox* tools | The operator can offer both.
+H fork-knife>cooking-pot You can order a cake, or rent a kitchen and bake your own.
+C car>key You can take a taxi ride, or rent the car and drive where you like.
+N package>code A factory buys a ready private network. A developer uses the open functions to build an app.
+T That is only one way. Partners can also build their own products on the open base.
+R Buy the cake or rent the kitchen.
+#three-layers
+P The work is split into three floors: the deal, the service, and the equipment.
+stack handshake Deals, squares-four Services, hard-drives Equipment | Think of a building with three floors.
+send handshake Deals, squares-four Services, file-text Maya’s contract | The top floor makes the deal with Maya and passes it down.
+send squares-four Services, hard-drives Equipment, list-checks needs | The middle floor turns it into a service. The bottom floor makes it work.
+swap tag old price, tag-simple new price | When a price changes on top, the machines below do not even notice.
+H fork-knife>cooking-pot In a restaurant, the waiter handles guests, the kitchen makes dishes and the storeroom holds the food.
+C airplane-tilt>stack An airline sells tickets, plans flights and services planes. Three teams, three kinds of work.
+N tag>hard-drives A new price plan changes only the top floor. No radio has to be touched.
+T Those are parts of a network. These three are kinds of work: business, service and resource.
+R Deal, dish, pantry.
+#business-layer
+P The top floor. It talks with customers and partners, and takes care of contracts and money.
+send user Maya, handshake Business floor, chat-dots wish | Maya comes to the top floor and says what she wants.
+swap chat-dots wish, file-text contract | Here her wish becomes a contract with a price.
+send handshake Business floor, squares-four Service floor, file-text promise | The promise is passed one floor down.
+no hard-drives Router settings | This floor never touches a router. That is not its job.
+H storefront>handshake At a hotel, the front desk books your room, takes the money and hears your complaints.
+C car>signature The sales desk at a car shop agrees on the price and signs with you. It does not repair engines.
+N buildings>file-text The operator and a stadium sign a contract for good coverage on match days.
+T Machines are two floors below. This floor works with people, orders and money.
+R Top floor: handshakes.
+#service-layer
+P The middle floor. It turns promises into real services by putting the right parts together.
+send handshake Business floor, squares-four Service floor, file-text good video | A promise arrives: good video for Maya.
+split squares-four Good video, hard-drives fast line, shield-check firewall, cpu near server | This floor works out which parts are needed.
+send squares-four Service floor, hard-drives Equipment floor, list-checks needs | It asks the floor below for them.
+gauge Video quality, 95, promise kept | Then it checks if the finished video is as good as promised.
+H cooking-pot>fork-knife The kitchen takes “one pasta” from the waiter and turns boxes of food into a plate.
+C suitcase-rolling>map-trifold A travel planner turns “a week at the sea” into a flight, a hotel and a bus.
+N film-slate>stack Good video is built from a fast line, a firewall and a server close to the user.
+T Contracts are made one floor up. This floor turns the contract into something that works.
+R Middle floor: the kitchen.
+#resource-layer
+P The bottom floor. Here the real equipment is run: antennas, cables, routers.
+send squares-four Service floor, hard-drives Equipment floor, list-checks fast line please | A request comes down from the middle floor.
+pop broadcast antenna, plugs cable, hard-drives router | Here are the real things you could touch.
+swap cell-tower old angle, cell-tower new angle | An antenna turns a little, so the signal is better.
+send hard-drives Equipment floor, squares-four Service floor, check done | The floor reports back: done.
+H package>house In a house, this is the cellar with the pipes, wires and heater. You rarely see it, but all depends on it.
+C train-simple>wrench For a railway it is the tracks, signals and engines, not the tickets.
+N broadcast>sliders Antennas in one area are turned a little to give a better signal.
+T It never talks to customers. Customers belong to the top floor.
+R Bottom floor: the machines.
+#four-loops
+P Four circles of “do it, then check it”. One big one follows the customer and three smaller ones help.
+stack handshake Deals, squares-four Services, hard-drives Equipment | We have three floors. But floors alone do not talk.
+loop file-text ask, wrench do, eye check | So work goes round in circles: ask, do, check, and again.
+pop user user circle, handshake business circle, squares-four service circle, hard-drives resource circle | There are four of these circles.
+send user Maya, check-circle Proof, arrows-clockwise all 4 circles | Together they carry Maya’s wish down and bring the proof back up.
+H fork-knife>arrows-clockwise In a restaurant: guest and waiter check, waiter and kitchen check, kitchen and storeroom check.
+C package>arrows-clockwise A parcel company has one big track-and-trace circle for you, and small ones in each depot.
+N user>arrows-clockwise A customer asks for more speed. The wish goes down the floors and the proof comes back up.
+T There are four. The extra one is the user’s own circle, which runs through all three floors.
+R User, Business, Service, Resource: U Be SuRe.
+#user-loop
+P The big circle that follows the customer’s wish from start to proof, through all floors.
+say user Maya, My game must not lag | Maya has a wish.
+send user Maya, hard-drives Equipment, target wish | It travels down through all three floors.
+send hard-drives Equipment, user Maya, check-circle proof | The proof comes all the way back: your game has a low delay.
+loop user Maya, handshake deals, squares-four services, hard-drives equipment | If it gets worse, the circle runs again.
+H package>house You order shoes, follow each step on your phone, and confirm when they are at your door.
+C first-aid>user A patient’s path: tell the doctor, get tests, get treatment, and come back to see if it helped.
+N game-controller>check-circle A gamer asks for low delay and later sees the proof that it was delivered.
+T It runs through all three floors. That is why it is called the main thread.
+R One red ribbon, all floors.
+#business-loop
+P The circle between the deal and the service: does the service keep the promise?
+send handshake Deals, squares-four Services, file-text promise | The deals floor says: we promised Maya 99.9%.
+gauge Working time, 97, below the promise | The service floor measures: only 97% today.
+send squares-four Services, handshake Deals, warning not yet | It reports back: the promise is not kept.
+loop file-text promise, wrench improve, eye check | They improve it and check again until it is.
+H fork-knife>chat-dots The waiter asks the kitchen: is table 4’s dinner ready as I promised?
+C hammer>file-text The seller of a new house asks the building team each week: will it be ready on the date we signed?
+N file-text>gauge The contract says 99.9%. The service team reports the real number, and both sides act on it.
+T That is the next one down, the service circle. This one links the deals with the services.
+R Waiter to kitchen and back.
+#service-loop
+P The circle between the service and the equipment: do the machines give what the service needs?
+gauge Video quality, 50, choppy | The video service sees that the picture is choppy.
+send squares-four Service, hard-drives Equipment, path better route | It asks the equipment for a better route.
+ok hard-drives New route | The equipment changes the route.
+gauge Video quality, 95, smooth | The service looks again: smooth. Good.
+H cooking-pot>package The cook runs out of flour, asks the storeroom, gets it and goes on cooking.
+C film-slate>lightbulb A film director asks the lights team for more light, looks at the picture, and asks again.
+N video>path A video service asks the network for a better route and then checks if the picture improved.
+T It often needs several areas at once. A circle that stays inside one area is the resource circle.
+R Kitchen to pantry and back.
+#resource-loop
+P The smallest and fastest circle. The equipment fixes things inside its own area.
+alert cell-tower Cell A, users too full | One radio cell is too full.
+send cell-tower Cell A, cell-tower Cell B, users 20 users | In seconds, 20 users move to the next cell.
+gauge Cell A load, 60, fine | It checks: the load is fine again.
+no handshake Ask upstairs first | It did not ask the floors above. That would be too slow.
+H fire>hand-palm Your hand leaves the hot stove before you have even thought about it.
+C storefront>users In a supermarket, a team opens one more checkout when the line grows. They do not call head office.
+N cell-tower>cell-tower Radio cells in one area share their users again within seconds.
+T It acts alone inside its own fence. Asking upstairs each time would make it too slow.
+R Small wheel, stays in the yard.
+#decoupling
+P The floors are joined by a simple agreed link. One can change without breaking the other.
+join link Floor 1, link Floor 2, link Floor 3, warning One change shakes all | When all is tied together, one change shakes everything.
+swap link tied together, plug simple plug | So we put a simple plug between the floors.
+swap hard-drives old machine, hard-drives new machine | Now we can change the machine below.
+ok handshake Top floor notices nothing | The floor above still works. The plug stayed the same.
+H lamp>plug You buy a new lamp and plug it in. The wall and the power station do not change.
+C train-simple>package A shipping container fits on a ship, a train or a truck. Each can be replaced without repacking.
+N hard-drives>shopping-cart A new core network goes in, and the ordering system does not need a single change.
+T They still talk all the time, through one simple agreed link.
+R Plug, not glue.
+#four-tech
+P Four things a network needs before it can run itself.
+pop castle-turret own area | One: areas that look after themselves.
+pop castle-turret own area, target goals | Two: areas get goals, not commands.
+pop castle-turret own area, target goals, arrows-clockwise do and check | Three: circles that do and check by themselves.
+pop castle-turret own area, target goals, arrows-clockwise do and check, plug loose floors | Four: floors that can change alone. Take one away, and people must fill the gap.
+H car>wrench A car needs an engine, wheels, brakes and steering. Three out of four gets you nowhere.
+C football>users A football team needs a field, a goal, a game plan and players in clear positions.
+N robot>puzzle-piece A vendor has great AI but accepts only commands, no goals. One of the four is missing.
+T Learning software helps, but without areas, goals, circles and loose floors it has nothing to work with.
+R Fence, wish, wheel, rubber leg.
+#six-capabilities
+P Six abilities to build, starting with a simple and tidy network.
+swap wall messy network, cube tidy network | First make the network simple. A fast mess is still a mess.
+pop arrows-clockwise do and check, castle-turret own areas, target goals | Then add circles, areas and goals.
+pop bandaids self-care, brain AI everywhere | Last come self-care and AI on every floor.
+gauge Weakest ability, 30, start here | Score yourself on all six and start with the weakest one.
+H house>sparkle Before you buy a robot vacuum, pick your clothes up from the floor.
+C football>list-checks A football coach scores speed, passing, stamina and more, and then trains the weakest skill.
+N list-checks>trend-up An operator scores itself on six abilities and puts its money in the lowest one.
+T It means AI in many places: in the cloud, in the management tools and in the equipment.
+R Tidy up first, brain last.
+#design-operate
+P While you design something, already plan how it will run and what may go wrong.
+wait hammer Build first, 1 year | Old way: build first, think about running it later.
+alert warning It breaks, question no plan | Then it breaks, and nobody planned for that.
+think hard-hat Sam, What if this cable fails? | New way: Sam asks this on the drawing board.
+ok shield-check Second cable built in | The answer is built in from day one.
+H house>door-open You build a house with a small door to reach the pipes. When one leaks, you do not break the wall.
+C airplane-tilt>wrench Plane designers place parts so that a mechanic can change them in one hour.
+N warning>pencil-ruler Faults, surprises and tests are planned before the service goes live.
+T After launch is too late. Most of the cost comes then, so plan for it while you draw.
+R Draw it and run it, in one go.
+#innovative-lifecycle
+P Prepare a service in three parts: design it, test it hard, then let it run.
+pop pencil-ruler draw areas, question what if? | Design, 2 steps: draw the areas, then ask “what if?”
+pop code write answers, hammer break it, file-text set promise | Test, 3 steps: write the answers, break things on purpose, then set the promise.
+alert hammer Chaos test, link-break cut a cable | In the chaos test we cut a cable ourselves, before real life does it.
+pop play start, eye watch, trend-up improve | Run, 3 steps: start it, watch it, improve it. Two, three, three makes eight.
+H mask-happy>flask A play is written, practised with mistakes on purpose, and only then shown to guests.
+C fire>users A school plans its fire exits, holds a fire drill, and then is ready each day.
+N link-break>shield-check The team cuts a link on purpose in the test, to see if the service survives.
+T The breaking on purpose happens before launch, so real customers never feel it.
+R 2 design, 3 test, 3 run = 8.
+#an-framework
+P Four shared tools for the journey: a scoreboard, a staircase, a picture of the goal and a map.
+pop chart-bar scoreboard | The scoreboard shows if it pays off.
+pop chart-bar scoreboard, stairs staircase | The staircase shows how far you are: level 0 to 5.
+pop chart-bar scoreboard, stairs staircase, castle-turret goal picture | The picture shows what the finished network looks like.
+pop chart-bar scoreboard, stairs staircase, castle-turret goal picture, map-trifold map | The map shows the way to get there.
+H sneaker-move>flag-checkered For a marathon you use a stopwatch, training stages, a picture of the finish line and a weekly plan.
+C graduation-cap>map-trifold A school has marks, school years, a graduate profile and a timetable.
+N stairs>flag-checkered An operator says “we are at level 3 and want level 4”, and everybody knows what it means.
+T You cannot install it. It is a set of shared ideas to measure and plan with.
+R Score, stairs, castle, map.
+#closed-loop
+P Do something, look at the result, and correct it. Again and again, without a person.
+gauge Room, 40, too cold | It is too cold. The heater looks at the thermometer.
+send thermometer Thermometer, fire Heater, bell warmer please | It turns itself on.
+gauge Room, 70, just right | It looks again: warm enough, so it turns off.
+loop eye look, scales compare, brain decide, wrench correct | Look, compare, decide, correct. Nobody has to help.
+H thermometer>fire A heater measures the room, warms it, measures again and stops when it is right.
+C car>gauge Cruise control keeps looking at the speed and gives a bit more or less gas.
+N users>gauge A radio cell sees it is too full, moves some users away, then looks again.
+T It only means that no person is needed during the round. People still set the goal.
+R Do, look, fix, repeat.
+#open-loop
+P The round has a gap. It stops until a person says yes.
+think robot Robo, I would restart cell 9 | Robo finds a problem and has an idea.
+block robot Robo, cell-tower Cell 9, hourglass waiting | But Robo is not allowed to act alone.
+send hard-hat Sam, robot Robo, check yes | Sam looks at it and says yes.
+ok cell-tower Restarted | Now the round goes on. The gap was left there on purpose.
+H device-mobile>hand-pointing Your phone finds an update and asks “install now?”. Nothing happens until you tap.
+C coins>signature The bank’s computer finds a strange payment and waits until a worker approves it.
+N robot>hourglass The system suggests a repair and waits for an engineer to press OK.
+T It has nothing to do with APIs. “Open” here means there is a gap in the circle, where a person stands.
+R A gap for a human finger.
+#aade
+P Four steps for each problem: see it, understand it, choose, do it.
+alert eye 1. See, bell alarm | See: an alarm tells us that a link is slow.
+think magnifying-glass 2. Understand, The cable is damaged | Understand: we find the cause.
+pick wrench repair now, path* use another cable | Choose: we compare two answers and pick one.
+ok hammer 4. Do | Do: the traffic moves to another cable, and we check it.
+H stethoscope>first-aid-kit A doctor looks at you, finds out what you have, chooses a medicine and gives it.
+C fire>siren Firefighters see the smoke, find the source, choose a plan and put out the fire.
+N bell>path An alarm comes in, the cause is found, a repair is chosen, the repair is done.
+T The letters stand for Awareness, Analysis, Decision, Execution: see, understand, choose, do.
+R See, understand, choose, do.
+#awareness
+P Step 1: look around and collect the facts. What is going on?
+pop bell alarms, users traffic, cloud-rain weather | Facts come in from many places.
+join bell alarms, users traffic, cloud-rain weather, eye One picture | They are put together into one clear picture.
+say eye Watchman, Link 7 is slow since 9:00 | Now we know what is happening.
+no wrench Fix it now | We do not fix anything yet. First we only look.
+H cloud-rain>eye Before you choose your clothes, you open the curtains and look at the sky.
+C car>eye A driver checks the mirrors and the road before doing anything else.
+N bell>eye Alarms, traffic counts and weather are collected into one view of the network.
+T It only collects and shows the facts. Choosing the fix is step 3, decision.
+R Step 1: open your eyes.
+#analysis
+P Step 2: find out why it happens, and list what could help.
+many bell, 10, 10 alarms | We see ten alarms at once.
+join bell alarm, bell alarm, bell alarm, link-break One broken cable | A closer look shows that all of them have one cause.
+pop path use another cable, wrench repair it | Now we list what could help.
+no gavel Choose one | We do not choose yet. That is the next step.
+H thermometer>magnifying-glass The room is cold. You find an open window. You could close it or turn up the heat.
+C car>magnifying-glass A mechanic listens to the engine and says: it is one of these three parts.
+N bell>link-break Ten alarms are traced back to one broken cable, and two possible fixes are listed.
+T It ends with a list of options. Picking one is step 3.
+R Step 2: ask why.
+#decision
+P Step 3: compare the options and pick one.
+pop arrow-clockwise restart, path move traffic | Two options are on the table.
+tip warning restart: risky, shield-check move: safe | We compare: a restart may drop calls.
+pick arrow-clockwise restart, path* move traffic | So we pick “move the traffic”.
+no hammer Nothing done yet | It is only a choice so far. Doing it comes next.
+H map-trifold>hand-pointing Your map app shows three roads. You tap one of them.
+C football>path A football player with the ball sees two free team mates and picks one.
+N path>gavel The system picks “move the traffic” over “restart”, because it is less risky.
+T It comes late. Doing and seeing are handed to machines first, choosing later.
+R Step 3: pick one door.
+#execution
+P Step 4: do what was chosen, and check that it worked.
+send gavel Choice, hammer Action, file-text plan | The choice is made. Now it must be done.
+send hammer Action, hard-drives Router, gear new setting | The new setting is sent to the router.
+gauge Speed, 95, it worked | Then we test it: the speed is back.
+loop eye see, magnifying-glass understand, gavel choose, hammer do | The round is complete, and the next one starts.
+H map-trifold>steering-wheel You have picked the road. Now you turn the wheel and drive.
+C first-aid>heartbeat The surgeon operates as planned and then checks the pulse.
+N gear>check A new setting is sent to the router and tested at once.
+T It is the first to be automated, because repeating a clear action is the easiest part.
+R Step 4: hammer down.
+#mape-k
+P IBM’s famous circle: watch, study, plan, do. A shared notebook helps each step.
+alert hard-drives Too many computers, users too few people | In 2001, IBM saw that computers were getting too hard to look after.
+loop eye watch, magnifying-glass study, strategy plan, hammer do | So it drew a circle of four steps.
+send notebook Notebook, arrows-clockwise All 4 steps, lightbulb what we know | In the middle lies a notebook. All four steps read it and write in it.
+swap arrows-clockwise IBM’s circle, arrows-clockwise network’s circle | Later, the circle for networks was made from this one.
+H plant>notebook You look at your plant, work out it is dry, plan to water it each Monday, do it, and note it down.
+C first-aid>notebook Nurses watch, study, plan and treat, and all of them share one patient file.
+N database>sliders A database watches itself and changes its memory settings, using what it learned before.
+T The K is Knowledge: the notebook that all four steps share.
+R Watch, study, plan, do + notebook.
+#ooda
+P A circle from fighter pilots: see, make sense, choose, act. The faster one wins.
+alert airplane-tilt Pilot, warning enemy | A pilot sees another plane.
+loop eye see, compass make sense, gavel choose, airplane-tilt act | See, make sense, choose, act. Then again.
+tip hourglass slow circle, lightning fast circle | The pilot who goes round faster is always one step ahead.
+ok shield-check Fast wins | Security teams use it too: be quicker than the attacker.
+H football>lightning In tennis you see the ball, read the spin, choose a shot and hit. The quick player wins.
+C car>warning A child runs onto the road. The driver sees, understands, decides and brakes in one second.
+N shield-warning>lightning A security team sees a live attack, reads it, picks an answer and blocks it before the next move.
+T It comes from the military, from air combat. IBM made the other one, MAPE-K.
+R Fast circle beats strong punch.
+#focale
+P A circle for networks: compare how things ARE with how they SHOULD be, act, and learn from it.
+join hard-drives brand A, hard-drives brand B, hard-drives brand C, translate One language | Each brand of router speaks its own language. First, all is put into one.
+pick gauge* is: 40 ms, target* should be: 20 ms | Now we can compare what is with what should be.
+send hammer Fix, hard-drives Router, gear new route | They are different, so the system acts.
+send student Learner, notebook Notes, lightbulb it worked | And it writes down what worked, for next time.
+H music-notes>sliders You tune a guitar: listen to the string, compare it with the right note, turn, and get better at it.
+C house>ruler A builder compares the wall with the drawing, corrects it, and remembers the trick.
+N hard-drives>ruler A router’s real state is compared with the wanted state, and the gap is closed.
+T It has one. Learning and reasoning are part of this circle.
+R IS next to SHOULD BE.
+#gana
+P Small fast circles sit inside bigger slow circles, so the network is both quick and wise.
+alert hard-drives Router, lightning problem | A router has a problem and must react at once.
+loop eye see, lightning react | The small circle inside the router reacts in a moment.
+nest clock Big slow circle, gear middle circle, lightning small fast circle | Around it are bigger circles that see more and take more time.
+send clock Big circle, lightning Small circle, target better goal | The big one looks at the whole network and gives the small one better goals.
+H hand>brain Your hand pulls away from heat by reflex. Your brain later decides to buy a safer pan.
+C football>strategy Players react in a second. The coach changes the plan at half-time.
+N hard-drives>clock A router reacts in milliseconds, while a central function makes a new plan in minutes.
+T It is a plan for how to arrange control circles. It comes from ETSI, a European standards body.
+R Baby gear fast, grandpa gear wise.
+#fast-slow
+P Circles near the equipment are quick. Circles far away are slower but see more.
+alert broadcast Antenna, user moving user | A user runs past. The antenna must react now.
+swap broadcast beam left, broadcast beam right | The near circle turns the beam in milliseconds.
+wait chart-line Planning, 3 weeks | The far circle looks at weeks of data: where do we need new antennas?
+pop lightning near = quick, clock far = wise | We need both of them.
+H drop>calendar You wipe up spilled milk at once. You plan the new kitchen over months.
+C traffic-signal>map-trifold A traffic light changes in seconds. The city plans new roads over years.
+N broadcast>chart-line An antenna beam changes in milliseconds. Planning new capacity takes weeks.
+T Different jobs need different speeds. Near the action be quick, far away take your time.
+R Near is quick, far is wise.
+#inner-outer
+P One circle does the work. A second circle around it watches it and tells it what to aim for.
+loop eye look, wrench fix | The inside circle does the daily work.
+send binoculars Outside circle, arrows-clockwise Inside circle, target be calm tonight | The outside circle gives it a goal: tonight, stay stable.
+gauge Goal reached, 40, not good | It also checks if the inside circle still does a good job.
+no toggle-left Switched off | If not, it can change the goal or switch it off.
+H student>user A child does the homework. A parent sets the goal and looks at it, but does not write it.
+C airplane-tilt>broadcast The pilot flies the plane. The control tower tells the pilot which height to keep.
+N target>arrows-clockwise A service circle tells an equipment circle: tonight, stable is more important than fast.
+T It is the other way round. The outside one looks after the inside one.
+R Outside points, inside works.
+#cognitive-loop
+P A circle that remembers. Each round makes it a bit smarter.
+no arrow-clockwise Restart failed 3 times | A restart failed three times.
+send robot Robo, notebook Diary, lightbulb move traffic first | Robo writes in its diary: restart does not help here.
+alert cell-tower Same problem, notebook look it up | A week later the same problem comes back.
+ok path Moved at once | Robo reads the diary and does the right thing at once.
+H cooking-pot>notebook After each dinner you write in the recipe book: less salt next time.
+C map-trifold>car A taxi driver remembers which street was blocked last Friday and avoids it this Friday.
+N arrow-clockwise>path After three failed restarts, the system learns to move the traffic first.
+T It keeps its memory. That is the very thing that makes it special.
+R A circle with a diary.
+#slider
+P Each of the four steps has its own setting: how much is done by people, how much by the machine.
+gauge Do: machine part, 100, trusted | We trust the machine fully to do the work.
+gauge See: machine part, 80, almost | We trust it a lot to watch.
+gauge Choose: machine part, 20, careful | But for choosing, we still want people most of the time.
+pop eye see, magnifying-glass understand, gavel choose, hammer do | So there are four sliders and not one big switch.
+H cooking-pot>sliders Your child may wash and cut the vegetables alone, but you still use the hot oven.
+C film-slate>sliders A sound desk has one slider for each singer, not one for the whole band.
+N hammer>gavel Doing is 100% machine, but choosing is only 20% machine and 80% people.
+T Each step has its own setting. One can be fully machine while another is mostly human.
+R Four sliders, not one switch.
+#intervention
+P The system knows it cannot cope, and calls a person in time.
+send robot Robo, wrench Repairs, check fine | Robo handles most problems alone.
+alert robot Robo, question never seen before | Then comes a problem Robo does not understand.
+send robot Robo, hard-hat Sam, siren please take over | It does not guess. It calls Sam and gives all the facts.
+ok hard-hat Sam takes over | Sam solves it. Asking for help was the safe choice.
+H student>hand-palm A child on a bike says “I cannot do this hill, please help” before falling.
+C car>steering-wheel A self-driving car sees heavy snow and says: take the wheel now.
+N robot>siren The system finds no safe repair, so a person gets the case with all facts attached.
+T Hiding it is dangerous. A system that knows its limits is one you can trust.
+R The robot pulls the red cord.
+#loop-managed
+P You look after a circle like an app: make it, change it, switch it on, switch it off, delete it.
+send file-text Plan, copy Running copy, gear make | From one plan, we make a running copy.
+ok toggle-right Switched on | We switch it on. It starts saving energy each night.
+no toggle-left Off for New Year’s Eve | On New Year’s Eve all people call, so we switch it off.
+swap toggle-left off, toggle-right on again | The next day we switch it on again. If we no longer need it, we delete it.
+H device-mobile>toggle-right You install an app, change its settings, turn off its messages, and delete it later.
+C lightbulb>calendar A park’s sprinkler plan can be set up, changed for summer and switched off in winter.
+N leaf>toggle-left The energy-saving circle is switched off for New Year’s Eve and on again the next day.
+T It can be switched on and off, changed and deleted. People stay in charge of it.
+R A circle with an on/off button.

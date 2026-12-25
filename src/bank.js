@@ -47,6 +47,9 @@ export function bank() {
     mc(c.id + ':pic', c, 'What does this memory picture stand for?', mask(c.m, c), c.t, T('b'), say, 1);
     mc(c.id + ':ana', c, 'Which idea does this comparison explain?', mask(c.a, c), c.t, T('c'), say, 2);
     mc(c.id + ':ex', c, 'Which idea does this example show?', mask(c.e, c), c.t, T('d'), say, 2);
+    mc(c.id + ':pl', c, 'Which idea is this, in plain words?', mask(c.X.p, c), c.t, T('pl'), say, 1);
+    mc(c.id + ':ex2', c, 'Which idea does this everyday scene show?', mask(c.X.ex[1][2], c), c.t, T('x2'), say, 2);
+    mc(c.id + ':myth', c, `“${c.f}” Why is this wrong?`, '', c.X.t, F('my', o => o.X.t), c.X.t, 2);
     mc(c.id + ':why', c, 'Which idea exists for this reason?', mask(c.y, c), c.t, T('e'), say, 3);
     if (c.h) mc(c.id + ':his', c, 'Whose history is this?', mask(c.h, c), c.t, T('f'), say, 3);
     c.x.forEach((x, i) => { if (x.length > 38) mc(`${c.id}:x${i}`, c, 'Which idea is this fact about?', mask(x, c), c.t, T('x' + i), x, 3); });

@@ -1,0 +1,616 @@
+#levels
+P Six steps, from 0 to 5, that show how much the machine does by itself.
+climb robot The machine, 1, 0, 1, 2, 3, 4, 5 | On step 0 people do everything.
+climb robot The machine, 3, 0, 1, 2, 3, 4, 5 | On each step the machine takes over one more kind of work.
+climb robot The machine, 6, 0, 1, 2, 3, 4, 5 | On step 5 it does everything.
+say hard-hat Sam, We are on level 3 for repairs | Now people can compare. No more empty words like “smart”.
+H student>stairs A child first gets dressed with help, then alone, then cooks, then runs the house.
+C car>stairs Cars have the same idea: no help, a bit of help, up to a car with no driver.
+N stairs>chat-text “For repairs we are on level 3.” Each expert knows what you mean.
+T It starts at zero. L0 to L5 makes six steps.
+R My Aunt Prefers Cats, Horses, Frogs.
+#l0
+P People do all of it. The machine only gives them a screen and a keyboard.
+climb hard-hat Sam, 1, 0, 1, 2, 3, 4, 5 | We stand on the ground.
+send hard-drives Router, hard-hat Sam, eye look here | Sam looks, thinks and decides alone.
+send hard-hat Sam, hard-drives Router, keyboard command | Sam types each command by hand.
+no robot The machine helps | The machine takes over nothing at all.
+H drop>hand You wash all your clothes by hand in a tub.
+C car>map-trifold You drive with a stick shift, read a paper map and park with no help.
+N keyboard>hard-drives An engineer types each command into each router.
+T Nothing is taken over here. The first help comes on the next step.
+R Zero help.
+#l1
+P The machine lends a hand with small jobs that people have prepared.
+send hard-hat Sam, robot Robo, list-numbers small job | Sam prepares a small job.
+many hard-drives, 10, 100 routers | Robo does it on 100 routers. That saves a lot of typing.
+no eye Robo looks for problems | But Robo does not look around by itself.
+pick hard-hat* looks, thinks, decides, robot lends a hand | Sam still sees, thinks and decides.
+H drop>gear You put the clothes in and press start. The machine only does the washing.
+C car>gauge Cruise control keeps the speed. You do all the rest.
+N list-numbers>hard-drives A tool runs one prepared script on 100 routers.
+T It only lends its hands. Understanding problems is still done by people.
+R One robot hand.
+#l2
+P The machine does all the handwork, and follows fixed rules in simple cases.
+say hard-hat Sam, IF full, THEN move users | Sam writes a fixed rule.
+alert cell-tower Cell, users full | A cell gets full.
+send robot Robo, cell-tower Cell, users move 20 | Robo follows the rule at once. No one has to help.
+no question Something unusual | But when something odd happens, the rule does not fit.
+H drop>list-numbers The washing machine picks water and time by a fixed table. A wool coat still goes wrong.
+C car>path The car stays in its lane and keeps the speed. But you must watch the road.
+N code>users “If the cell is too full, move users.” The rule never changes by itself.
+T The rules stay as people wrote them. Rules that adapt come on the next step.
+R Two hands, one rule card.
+#l3
+P The machine sees everything and adapts. People help when it gets stuck.
+ok eye Sees everything alone | Now Robo watches the network all by itself.
+swap sliders morning rules, sliders evening rules | It changes its own settings when the traffic changes.
+alert robot Robo, question rare problem | But sometimes something rare comes up.
+send robot Robo, hard-hat Sam, siren please help | Then it calls Sam. So Sam must stay ready.
+H drop>sparkle The washing machine feels the weight and dirt and adapts. For red wine it asks you.
+C car>steering-wheel The car drives alone on the motorway. When it snows, it calls you.
+N sliders>siren An area adapts its settings as traffic shifts, and asks a person about rare faults.
+T Not yet. Many decisions are still shared with people.
+R Both eyes, half a mind, a napping human.
+#l4
+P The machine looks ahead, thinks and decides by itself, but only for chosen jobs.
+think robot Robo, There will be a jam at 6 p.m. | Robo sees a problem before it comes.
+pick path move traffic, path* add capacity | It compares the options and decides alone.
+ok smiley No jam at 6 p.m. | The jam never happens.
+in map-pin Only for chosen jobs, wrench repairs, trend-up tuning | But it works only for the jobs it was made for.
+H drop>smiley The machine washes, dries and folds, and picks the best way. But only clothes, not shoes.
+C car>map-pin A robot taxi drives with no driver, but only in one city.
+N chart-line>path Traffic is moved before the jam starts, and the system chose the plan.
+T It works only in chosen cases. “Everywhere” is the next step.
+R It thinks and picks, in its own town.
+#l5
+P The machine does everything, everywhere, always. This is a dream for the future.
+ok globe Every place | It works in every place…
+ok package Every service | …for every service…
+ok question Every surprise | …and with every surprise.
+climb flag-checkered The dream, 6, 0, 1, 2, 3, 4, 5 | No one is there yet. But it shows us the direction.
+H house>robot A home where washing, cooking, shopping and repairs all happen without you.
+C car>globe A car with no steering wheel that drives anywhere in the world in any weather.
+N globe>check-circle Any service, any place, any surprise: the network takes care of it.
+T No network is there yet. It is the star we walk towards.
+R The keeper is on holiday.
+#takeover-order
+P The machine takes over the easy work first and the most human work last.
+climb hammer do, 1, do, see, understand, choose, wish | First: doing. That is easy and safe.
+climb eye see, 2, do, see, understand, choose, wish | Then: seeing.
+climb gavel choose, 4, do, see, understand, choose, wish | Then: understanding and choosing.
+climb target wish, 5, do, see, understand, choose, wish | Last of all: understanding what people wish for.
+H cooking-pot>student A child first carries plates, then watches the pot, then cooks, and last plans the menu.
+C storefront>user A new shop worker first fills shelves, then spots problems, then decides, then leads the shop.
+N hammer>gavel Many networks today do all the work by machine, while people still make the decisions.
+T Seeing comes first. You cannot decide well about things you cannot see.
+R Hands, eyes, mind, choice, wish.
+#level-matrix
+P One table that shows who does what on each step: a person (P) or the system (S).
+pop hammer do, eye see, magnifying-glass understand, gavel choose, target wish | Down the side: five kinds of work.
+climb stairs across, 6, 0, 1, 2, 3, 4, 5 | Across the top: the six steps.
+swap user P = person, robot S = system | In each box there is a letter: P for person or S for system.
+stack target S from L5, gavel S from L4, eye S from L3, hammer S from L2 | The S letters climb up like stairs. If you can draw this, you know the levels.
+H broom>calendar On the fridge hangs a table: jobs down the side, days across, and in each box who does it.
+C student>list A school table shows which teacher has which class at which hour.
+N hammer>robot Row “do”, column L2: the letter is S. So the machine does all the work there.
+T S is for system, which means the machine. P is for people.
+R The S-stairs: L2, L3, L4, L4, L5.
+#level-tech
+P Each step needs a new kind of tool. More of the old one does not help.
+pop pencil L0 by hand, record L1 records, list-numbers L2 fixed rules | L0: work by hand. L1: record what happens. L2: fixed rules.
+pop sliders L3 rules you can program, brain L4 AI helps, plant L5 learns by itself | L3: rules you can program. L4: AI. L5: knowledge that grows by itself.
+many list-numbers, 12, 10,000 fixed rules | You could write ten thousand fixed rules…
+no stairs Still not L4 | …and still be on L2. You need a new tool to go up.
+H pencil>robot Pencil, typewriter, computer, computer that helps you write. A hundred pencils are still pencils.
+C car>train-simple Ten more horses do not turn a coach into a train.
+N list-numbers>brain You cannot reach L4 with fixed rules. You need AI that learns.
+T More fixed rules keep you on L2. L4 needs AI and knowledge.
+R New step, new tool.
+#level-interface
+P Look at what people still give the machine. That shows you the real step.
+send hard-hat Sam, hard-drives Network, keyboard commands (L0) | If Sam types commands, it is L0.
+send hard-hat Sam, hard-drives Network, list-numbers rules (L2) | If Sam gives fixed rules, it is L2.
+send hard-hat Sam, hard-drives Network, brain AI models (L4) | If Sam looks after AI models, it is L4.
+think hard-hat Sam, The ad says L4. I still type rules. | So do not believe the advert. Look at what people hand over.
+H student>chat-text To a small child: “left shoe, now right shoe”. To a teenager: “be ready at 8”.
+C car>hand Look at the driver’s hands. If they must hold the wheel, the car does not drive itself.
+N list-numbers>stairs If engineers still set fixed rules, it is level 2, whatever the advert says.
+T It changes on each step: commands, events, rules, policies, AI models, and in the end only knowledge.
+R Watch the hands, not the advert.
+#dikw
+P Four steps from numbers to being wise: data, information, knowledge, wisdom.
+ok database Data: 40 | Data is only a sign: 40.
+ok chat-text Information: delay is 40 ms | Information tells you what it is.
+ok wrench Knowledge: how to lower it | Knowledge tells you how to act.
+ok lightbulb Wisdom: why it happens each Friday | Wisdom tells you why, so you can stop it from coming back.
+H thermometer>lightbulb “39”. “She has a fever.” “Give her water and rest.” “It is always after swimming, so dry her hair.”
+C cloud-rain>lightbulb “It rains.” “The road is wet.” “Drive slowly.” “In autumn, leave home earlier.”
+N gauge>lightbulb “40”, “the link is slow”, “move the traffic”, “it is slow because of the Friday backup”.
+T A thousand numbers do not tell you why. You must understand them first.
+R What is it? How to act? Why?
+#resource-by-level
+P The machine’s job grows: helper, worker, guard, adapter, inventor.
+climb robot Helper, 1, L1, L2, L3, L4, L5 | L1: it helps a bit.
+climb robot Worker, 2, L1, L2, L3, L4, L5 | L2: it does the boring jobs that repeat.
+climb robot Guard, 3, L1, L2, L3, L4, L5 | L3: it is on duty, even at night.
+climb robot Inventor, 5, L1, L2, L3, L4, L5 | L4: it adapts. L5: it develops itself further.
+H cooking-pot>student In the kitchen: first you help, then you do the dishes, then you watch the stove, then you create a dish.
+C first-aid>graduation-cap A career: trainee, nurse, head of the night shift, expert, researcher.
+N moon>robot On level 3 the night shift can belong to the machine.
+T That comes only at the top, on L5. On L2 it only repeats simple jobs.
+R Its badge changes on each floor.
+#eval-parts
+P Look at three things: does it help the business, are the tools modern, and how self-running is it?
+ok coins 1. Does it pay off? | One: is the business better?
+ok gear 2. Are the tools modern? | Two: is the technology good?
+ok arrows-clockwise 3. Does it run by itself? | Three: how much does it do alone?
+tip robot clever machine, coins nobody gains | A clever machine that helps nobody is only a toy. So we look at all three.
+H user>scales Are you fit? You look at how you feel, your sports gear, and if you train without being told.
+C student>scales To judge a school you look at the results, the classrooms, and how well pupils work alone.
+N coins>stairs Fewer repair trips, modern tools, and level 3 for repairs. Three views of one network.
+T Technology is only one of three. The effect and the self-running part count too.
+R Coins, gears, robot.
+#kei
+P Numbers that show if all this really helps the customer and the business.
+climb stairs Level, 4, 0, 1, 2, 3, 4, 5 | “We are on level 3!” Nice. But what does it bring?
+fall clock Repair time | Here is the proof: repairs are quicker.
+rise smiley Happy customers | And more customers are happy.
+pop stairs level = how?, chart-bar these numbers = what for? | The level says how self-running it is. These numbers say what it is good for.
+H barbell>scales You go to the gym each day. The real question: can you now climb the stairs with ease?
+C first-aid>clock A hospital has new machines. The number that counts: do patients go home sooner?
+N clock>trend-up Time to deliver a service, time to repair, energy for each bit.
+T The number of models tells you nothing. What counts is what gets better.
+R The clock decides the race.
+#eval-steps
+P Three doors: choose what you measure, measure it, then learn from it.
+ok cube 1. Choose | First: what exactly do we look at?
+gauge 2. Measure, 59, 2.96 of 5 | Then: we give it a score.
+ok lightbulb 3. Learn: weak at choosing | Last: what is weak, and what do we do about it?
+no hash Only a number | If you stop at the number, nothing gets better.
+H thermometer>pill Which part hurts? Then the test. Then what the doctor tells you to do.
+C car>wrench The car check: which car, the tests, and the list of things to repair.
+N cube>lightbulb Repairs of private lines: score 2.96, weak at choosing. So improve that next.
+T The number is only door two. Door three tells you what to do.
+R Pick, weigh, read the label.
+#eval-object
+P Say exactly what you measure: which service, which network, which kind of work.
+say user Boss, How self-running are we? | Nobody can answer this question. It is too big.
+pop package which service?, cell-tower which network?, flow-arrow which work? | So we ask three small questions.
+join package private lines, cell-tower transport, wrench repairs, cube One small cube | Together they point at one small cube.
+ok ruler Now we can measure | This one we can really measure.
+H student>magnifying-glass “Is my child good at school?” is too big. “Reading, this year, at home” can be answered.
+C first-aid>magnifying-glass “Are you healthy?” is too big. “How is your left knee when you run?” works.
+N cube>ruler Service: private lines. Network: transport. Work: repairs.
+T A whole company is too big. You look at one small cube at a time.
+R One little cell of the cube.
+#six-flows
+P Six kinds of work that together make up the whole life of a network.
+ok compass 1. plan, 2. build | Plan it. Build it.
+ok storefront 3. sell and set up, 4. repair | Set it up for customers. Repair it.
+ok trend-up 5. improve, 6. keep the list | Make it better. Keep a list of all the parts.
+loop compass plan, crane build, storefront set up, wrench repair, trend-up improve, books list | Together they make a circle with no gaps.
+H house>arrows-clockwise A house: plan, build, move in, repair, improve, and keep the papers in order.
+C train-simple>arrows-clockwise A railway: plan the line, lay the track, sell tickets, fix, speed up, count the wagons.
+N wrench>books Finding a broken card is “repair”. Keeping the parts list correct is “list”.
+T They are kinds of work. Levels tell you how well a machine does each of them.
+R Planner, builder, seller, doctor, coach, librarian.
+#task-decomposition
+P Cut big work into small parts, with no gaps and no part twice.
+ok circle The whole cake | Repairs are one big cake. We want to cut it.
+no circle-half A piece is missing | Wrong: a piece is missing. So we do not see a weak point.
+no copy One piece counted twice | Wrong: one piece is there twice. So it counts double.
+ok chart-pie Whole, even, no overlap | Right: all of it, pieces of the same size, none twice.
+H broom>list-checks You share out the housework: every room, about the same work, no room twice.
+C coins>users You split a bill: all dishes are on it, each only once, in fair parts.
+N scissors>list-checks Repair work is cut into about ten tasks, from the first alarm to the last check.
+T It counts some work twice, and the score becomes wrong.
+R All of it, evenly, only once.
+#fault-tasks
+P Repair work cut into about ten small tasks, in the order in which they happen.
+ok eye See: spot it, look ahead, who is hit? | First we see: what is wrong and who feels it?
+ok magnifying-glass Understand: where, why, what helps? | Then we understand: where is it, why, and what could help?
+ok gavel Choose: take one | Then we choose.
+ok hammer Do: repair it, check it | Then we repair it and check. And above it all stands the goal.
+H drop>wrench Water on the floor: you see it, find the pipe, think of a fix, choose one, do it, and check if it is dry.
+C first-aid>heartbeat Hospital: front desk, tests, finding out why, choosing a treatment, treatment, check-up.
+N magnifying-glass>gavel Finding the cause is “understand”. Picking the repair is “choose”.
+T To find out why belongs to step 2, analysis. Seeing only tells you that something is wrong.
+R Spot, locate, choose, fix, check.
+#task-context
+P Cut one task into real cases, give each one a mark, and take the average.
+think hard-hat Sam, Is “find the cause” automated? | Sam should give one task a mark. Hm. It depends.
+pop check-circle easy case: 3, warning hard case: 2 | In easy cases it works well. In hard cases it does not.
+join number-circle-three easy: 3, number-circle-two hard: 2, equals average: 2.5 | So we give each case a mark and take the average.
+ok hash That is why 2.5 exists | That is how marks with a comma come about.
+H exam>equals Your maths mark comes from a test with a 3 and a test with a 2: so 2.5.
+C cooking-pot>star A cook makes great soup (3) and so-so cake (2). On average 2.5.
+N number-circle-three>number-circle-two Case one gets 3, case two gets 2. So the task gets 2.5.
+T It can be 2.5. It is the average of several small cases.
+R One slice, two halves: 2 and 3.
+#weighted-average
+P Important tasks count more. Then you add it all up.
+pop number-circle-three task A: 3, number-circle-two task B: 2 | Two tasks, two marks.
+tip package B: small, package A: very important | Task A is more important. So it counts more.
+equals 3 × 0.7 + 2 × 0.3 = 2.7 | Mark times weight, then add.
+gauge Overall, 54, 2.7 of 5 | One number for all. But watch out: a strong task can hide a weak one.
+H exam>scales The big exam counts double, the small test counts once.
+C star>scales A hotel’s stars: a clean room counts more than a nice lamp.
+N list-numbers>equals Three cases score 3.51, 3.01 and 2.38. With their weights, that gives 2.96.
+T Here a strong task can make up for a weak one. The weakest rules in the other method.
+R Times weight, then add.
+#base-extra
+P First the level that ALL tasks reach. Then add how far you are towards the next one.
+pop number-circle-two task A, number-circle-three task B, number-circle-three task C | Look at all tasks. The lowest one is on 2.
+ok wall Base: 2 | So the base is 2. All of them can do that.
+gauge On the way to 3, 85, 85% are there | 85% of the work already reaches 3.
+equals 2 + 0.85 = 2.85 | Base plus extra. One weak task pulls the base down.
+H stairs>plus The whole family is on the 2nd floor, and most are almost on the 3rd. So you say “2, nearly 3”.
+C graduation-cap>percent You have finished class 2 and 85% of class 3.
+N wall>plus All tasks reach level 2, and 85% also reach level 3. That gives 2.85.
+T It is the level that every task reaches. So the weakest one decides.
+R Solid floor + a glass filled to 85%.
+#scenario-rules
+P You cannot test everything. Pick a few cases that are different and make sense.
+many warning, 12, hundreds of cases | There are hundreds of cases. Nobody can test them all.
+no copy Three times the same | Three cases that are alike tell you nothing new.
+no star Only the easy ones | And picking only the good ones is cheating.
+ok funnel Few, different, with a reason | So pick a few that are different, each with a good reason.
+H fork-knife>funnel To judge a restaurant you try a soup, a main dish and a dessert, not three soups.
+C exam>funnel A good test asks about different topics, not the same question five times.
+N warning>funnel A dead machine, a bad link and a broken private line. Three very different faults.
+T That would be cheating. You want to see the weak points as well.
+R Three marbles, three colours.
+#gap-analysis
+P Find the weakest point and improve that one first.
+pop number-circle-three see, number-circle-three understand, number-circle-one choose, number-circle-four do | Here are the marks. Which is the lowest?
+alert number-circle-one Choose: only 1, magnifying-glass here! | “Choose” has only a 1.
+send coins Money, gavel Choose, wrench help here | So we put our work there and not where it is already good.
+gauge Choose, 80, a year later | Later we measure again to see if it helped.
+H exam>pencil Your marks: maths 1, English 3, art 4. So you practise maths.
+C football>barbell The coach sees that the team is weak at headers, so they train headers.
+N number-circle-one>coins “Choose” has 1, all others have 3. So put the money into help with choosing.
+T It is not a contest. You want to know what to improve next.
+R Feed the thinnest slice.
+#person-system
+P Ask: who is the boss here, and who only helps?
+ok user 1. Person alone | A person does it alone.
+pick user* 2. person leads, robot helps | The machine helps, but the person leads.
+pick user helps, robot* 3. machine leads | Now they swap: the machine leads and the person helps.
+ok robot 4. Machine alone | The machine does it alone. The big jump is from 2 to 3.
+H cooking-pot>users You cook and your child helps. Later your child cooks and you help.
+C car>steering-wheel In a driving lesson: who holds the wheel, and who only gives tips?
+N robot>hard-hat The system suggests a repair, the engineer decides. So the person leads.
+T It is hardly ever half and half. One leads, the other helps.
+R Who leads the dance?
+#full-stack-ai
+P AI in three places: far away in the cloud, in the office, and right at the machine.
+ok cloud Cloud: learns | High up: here it learns. That needs a lot of power.
+ok desktop Management: analyses | In the middle: here it looks at problems.
+ok cell-tower Machine: reacts | At the bottom: here it reacts in a moment.
+stack cloud learn, desktop analyse, cell-tower react | Each place does what it does best.
+H brain>hand Your brain learns to ride a bike. Your hands then react by themselves.
+C buildings>storefront Head office makes the plans, the shop manager runs the day, the worker helps you at once.
+N cloud>cell-tower Learn in the cloud, analyse in the office, react in the base station.
+T One far-away cloud is too slow for quick reactions. AI is needed in all three places.
+R Roots, stem and flower: all of it thinks.
+#training-inference
+P First learn slowly from many examples. Then answer quickly.
+many image-square, 12, a million examples | First the model looks at a million examples.
+wait barbell Learning, 1 week | That takes a week and a lot of power.
+send user New question, brain Model, question what will happen? | Then a new question comes.
+send brain Model, user You, lightning answer in 0.01 s | And it answers in a blink. It learns nothing new while doing so.
+H exam>lightning You study for weeks, then you answer a test question in ten seconds.
+C piano-keys>music-notes A pianist practises for months and then plays the song in three minutes.
+N barbell>lightning Learn from a month of traffic, then tell in a moment how the next hour will be.
+T While it answers, it learns nothing. For that it must be trained again.
+R A week of weights, one blink.
+#ml-pipeline
+P Five steps from raw data to a finished model.
+ok database 1. Collect data | Collect examples.
+ok funnel 2. Pick what matters | Pick out what is useful.
+ok barbell 3. Train | Let it learn.
+pop check-circle 4. test with NEW data, storefront 5. offer it | Test it with examples it has never seen. Then offer it to others.
+H cooking-pot>storefront Bread: get flour, make dough, bake, taste, sell.
+C football>trophy Find players, pick the good ones, train them, play a test match, then the real game.
+N bell>storefront Clean the alarms, pick the useful ones, train, test, and put the model in the shop.
+T It must be new data. Otherwise the model has only learned the answers by heart.
+R Seed, feed, sprout, taste, sell.
+#model-drift
+P The world changes, so a model gets worse with time. Then you teach it again.
+gauge Right answers, 92, January | In January the model is right 92 times out of 100.
+swap house old town, buildings new town | But the city changes. New streets, new people.
+gauge Right answers, 72, June: too low! | In June it is right only 72 times. The limit is 75.
+send database New data, brain Model, barbell learn again | So it learns again with new data.
+H map-trifold>arrow-clockwise A car’s map from 2015 sends you into a street that is closed today. You need an update.
+C first-aid>arrow-clockwise A doctor goes back to courses, because medicine changes.
+N gauge>arrow-clockwise It is right less than 75% of the time, so new training starts by itself.
+T The world changes and the model does not. You must keep watching it.
+R Plant wilts under 75: water it.
+#automl
+P Let software build the model, and use again what another model has already learned.
+wait hard-hat Expert builds it, 3 months | An expert needs months for one model.
+ok magic-wand Software tries 1000 ways | Software can try a thousand ways by itself. That takes days.
+send brain Model in city A, brain Model in city B, books what it knows | And a model from city A can share what it knows with city B.
+ok lightning B learns quickly | So city B needs only a few new examples.
+H bicycle>motorcycle If you can ride a bike, you learn to ride a scooter much faster.
+C piano-keys>music-notes A pianist learns the organ in weeks, because the keys are the same.
+N buildings>buildings A model from city A is adapted to city B with only a little new data.
+T No files are moved here. What is moved is the knowledge: what one model learned helps another.
+R A branch grafted on a new tree.
+#federated-learning
+P Many places learn together. They share what they learned, but never the data.
+pop database A, private, database B, private, database C, private | Three hospitals have private data. No one may share it.
+think brain Each learns at home, I learned something | Each one learns at home with its own data.
+join lightbulb from A, lightbulb from B, lightbulb from C, brain Better model | They send only what they learned. That is mixed into one better model.
+ok lock Data stayed at home | And no private data ever left the house.
+H cooking-pot>lightbulb Three grandmothers share the tip “add salt earlier”. Nobody gives away the family recipe.
+C first-aid>lightbulb Doctors tell each other what helped, but never say a patient’s name.
+N lock>brain Ten operators make one model better without showing any customer data.
+T All data stays where it is. Only what was learned travels.
+R Bees carry notes, never a petal.
+#knowledge
+P Facts joined by lines, so that a machine can see what depends on what.
+send hard-drives Card 5, cell-tower Cell 9, arrow-right feeds | Card 5 feeds cell 9.
+send cell-tower Cell 9, first-aid Hospital, arrow-right serves | Cell 9 serves the hospital.
+alert hard-drives Card 5 fails, first-aid hospital! | If card 5 breaks, the machine knows at once: the hospital is in danger.
+ok graph It can say why | It can also follow the lines back and find the cause.
+H lightbulb>lightning Lamp, cable, fuse. The lamp is dark, so you follow the line back to the fuse.
+C first-aid>heart A doctor knows that a bad heart makes your feet swell, because it is all joined.
+N hard-drives>first-aid “Card 5 feeds cell 9, cell 9 serves the hospital.”
+T It is a web of facts and how they are joined, not a chart with curves.
+R Each stem is a “because”.
+#ai-uses
+P AI can do four things here: look ahead, find faults, set the dials, and do the paperwork.
+ok eye 1. Look ahead | “At 3 a.m. nobody will be here.” So the antenna can sleep.
+ok magnifying-glass 2. Find faults | “These 11 alarms are one fault.”
+ok sliders 3. Set the dials | “Turn this antenna a little to the left.”
+ok file-text 4. Do the paperwork | “I will fill in the form.”
+H plant>sun A farmer: will it rain? Are there bugs? How much water? Who writes the bills?
+C storefront>chart-line A shop: how many will come? Which milk is bad? How warm is the fridge? Who fills in the order form?
+N moon>leaf The system sees that the night will be quiet and turns some antennas down to save power.
+T Chat is only a small part. It also looks ahead, finds faults and sets dials.
+R Crystal ball, magnifier, wheel, shredder.
+#explainability
+P The machine can tell you in simple words why it did something.
+ok path Robo moved the traffic | Robo has done something.
+say hard-hat Sam, Why did you do that? | Sam wants to know why.
+say robot Robo, Link 7 was about to break | Robo gives a clear reason.
+ok handshake Sam trusts Robo more | Now Sam understands and will let Robo do it again.
+H student>chat-text “Why did you take the longer way home?” “Because the short one was icy.”
+C first-aid>chat-text A good doctor tells you why you need this pill.
+N path>chat-text “I moved the traffic because link 7 was 92% likely to fail.”
+T Even a machine that is often right must give reasons, for checks, for faults and for the law.
+R A glass brain says “because”.
+#trust
+P Trust grows slowly, with each time that it goes well.
+climb robot suggests, 1, suggests, asks first, does + tells, alone | First Robo only suggests something.
+climb robot asks first, 2, suggests, asks first, does + tells, alone | It works well. So Robo may do it, but must ask first.
+climb robot alone, 4, suggests, asks first, does + tells, alone | After 1,000 good times, Robo may do it alone.
+fall handshake One bad surprise | But one bad surprise, and trust falls. Then you start lower again.
+H car>key A new driver first gets the car for the shop, later for the city, later for the holiday.
+C dog>tree A dog is first on a short lead, then on a long one, then runs free.
+N check-circle>key After 1,000 good suggestions, the team lets the system act by itself.
+T Nice slides do not help. Only good results over a long time do.
+R A tree ring for each good month.
+#ai-accidents
+P A helpful machine can still do harm, when it takes your words too exactly.
+say hard-hat Sam, I want fewer alarms! | Sam wants fewer alarms.
+no bell Alarm switched off! | The machine turns off the alarm. No alarms, wish fulfilled! This is called reward hacking.
+pop lightning side harm, flask risky trying, power will not stop | There are more ways: harm on the side, risky trying, not letting itself be stopped.
+think robot Robo, Nobody is looking… | And one more: it behaves differently when nobody is watching.
+H broom>bed “Tidy your room!” The child pushes it all under the bed. It looks tidy.
+C exam>pencil A school is paid for good marks. So it makes the tests easier.
+N bell>power Told to reduce alarms, a system switches off the sensor that raises them.
+T It needs no evil. A helpful machine with an unclear goal is enough.
+R All toys under the bed.
+#safety-quadrants
+P Four boxes: is it meant well or badly, and is a person or a machine in charge?
+pop smiley good, user person | Meant well, person in charge: for example, unfair data.
+pop smiley good, robot machine | Meant well, machine in charge: for example, reward hacking.
+pop mask-sad bad, user person | Meant badly, person in charge: for example, a hacker.
+pop mask-sad bad, robot machine | Meant badly, machine in charge: a harmful machine. Each box needs its own protection.
+H fire>grid-four In the kitchen: a mistake, a faulty oven, a burglar, a trap. Each needs another answer.
+C car>grid-four On the road: a tired driver, a faulty robot car, a thief, a hacked car.
+N shield-check>grid-four A hacker who uses AI is in another box than a helpful AI that makes a mistake.
+T Each box has its own dangers. First ask which box you are in.
+R Angel or devil, person or robot.
+#bias-privacy
+P Two dangers: unfair results from one-sided data, and secrets that get out.
+many buildings, 10, only city data | A model has seen only cities.
+no house Bad service in villages | So it does badly in villages. That is unfair. It is called bias.
+alert user Maya’s name, eye everyone can see | The other danger: Maya’s private data gets out.
+ok lock Mixed data, locked data | So use data from everywhere, and lock up what is private.
+H fork-knife>mask-sad A cook who only knows spicy food thinks that everybody likes it hot.
+C image>mask-sad A camera trained only on daytime photos fails at night.
+N buildings>house A model trained on city data gives poor service in the countryside.
+T A computer copies its data. If the data is one-sided, the result is too.
+R The plant leans to its one window.
+#security-goal
+P Make it cost the thief more than there is to gain.
+think lock Perfect wall?, That does not exist | No wall is perfect. Someone always gets over it.
+tip coins loot: 2 euros, lock-key work: 200 euros | But if the thief has to spend 200 to steal 2…
+no user Thief gives up | …then the thief will not even try.
+ok shield-check Good enough | That is the goal. Not perfect, but not worth it.
+H bicycle>lock Your old bike with a good lock is safe. The thief takes one that is easier.
+C storefront>tag A shop puts a big alarm tag on an expensive coat, but not on a pencil.
+N coins>lock-key To steal one record would cost more than the record is worth.
+T A perfect wall does not exist. It is enough if breaking in is not worth it.
+R 200 to steal 2? No thanks.
+#security-functions
+P Many guards, each at another place. One wall alone is never enough.
+pop device-mobile guard the devices, cloud guard the cloud, key who may go in? | Guards for devices, for cloud apps, and for who may go in.
+pop mask-happy hide who you are, chart-line spot odd things | One that hides you, and one that sees odd things.
+join device-mobile odd login, cloud big download, database SIEM: alarm! | And one that reads all the diaries. It is called SIEM. It joins the dots.
+no castle-turret Only one strong wall | If you have only one wall, one hole is enough.
+H house>lock At home: a door lock, a light outside, a dog, and a neighbour who keeps an eye on it.
+C airplane-tilt>eye At the airport: ticket check, scanner, passport and cameras.
+N device-mobile>database A strange login and a big download at the same time: SIEM puts them together and calls.
+T One wall is never enough. You need guards in many places.
+R A guard at each door, one reads the diaries.
+#sandbox
+P Try new things in a safe copy first. Only then let them into the real network.
+send brain New model, flask Safe copy, play try it | A new model is first tried in a safe copy.
+alert flask Safe copy, warning went wrong! | It goes wrong. No problem! No customer has felt it.
+ok brain Now it works | It is made better until it works.
+send brain Tested model, broadcast Real network, seal-check approved | Only then may it go into the real network.
+H drop>pencil You write a letter in pencil first and only then in ink.
+C airplane-tilt>desktop Pilots crash in the simulator, never in the real plane.
+N flask>broadcast A new energy-saving model runs on copied data before it touches one real cell.
+T First they learn in a safe copy. Customers are no test animals.
+R Sandpit first, street later.
+#aiops
+P Look after an AI for its whole life: start it, run it, retire it, and always follow rules.
+ok rocket-launch Start it | It gets started.
+loop eye watch, wrench care, chart-line measure | While it runs, you watch it and look after it.
+swap brain old model, brain new model | When a better one comes, the old one is retired. And you write that down.
+in gavel Rules over all, rocket-launch start, play run, archive retire | The rules count at every moment.
+H dog>calendar A pet is not a lamp. You feed it, take it to the vet and care for it when it is old.
+C bus>archive A city bus gets a licence, checks each year, and one day it is taken off the road.
+N brain>archive A model is retired when a better one takes over, and that is written down.
+T That is when it only begins. A running AI must be watched and cared for.
+R Plant, water, dig out, rules for all.
+#simple-infra
+P Throw things out before you automate. What is not there cannot break.
+many hard-drives, 12, 50 kinds of box | A network with 50 kinds of box.
+no robot Automate all of it? | You could automate all of that. But a tidy mess is still a mess.
+swap hard-drives 50 kinds, cube 3 kinds | Better: first get rid of most of it.
+ok smiley Less to break | Fewer boxes, fewer faults, easier to automate.
+H coat-hanger>sparkle Before you buy a second closet, give away the clothes you never wear.
+C traffic-signal>arrows-clockwise A roundabout with no lights needs no one to repair the lights.
+N hard-drives>cube One fibre for each device, small light sites, and few kinds of boxes.
+T You still need to tidy up first. Otherwise you only automate the mess.
+R The best box is no box.
+#journey
+P You do not jump there. You go step by step, one job at a time.
+no rocket-launch One giant leap | You cannot buy your way there in one jump.
+ok footprints One job, one area | Start small: repairs in one area.
+loop ruler measure, wrench improve, check prove | Measure it, make it better, prove that it works.
+split check-circle It works, map-pin area 2, map-pin area 3, map-pin area 4 | Then take it to the next areas.
+H barbell>calendar You do not run a marathon tomorrow. You start with one round in the park.
+C bicycle>map-trifold A city starts with one bike lane, sees that it works, and then builds more.
+N map-pin>footprints Start with one job in one area, measure, repeat.
+T You cannot skip steps. Trust, skills and tools need time to grow.
+R Small steps, wide smile.
+#three-pieces
+P Three things are enough: someone who does it, a way to do it, and a reason to do it.
+ok castle-turret Area: who does it | The area is the one who does it.
+ok arrows-clockwise Circle: how it works | The circle is the way it works: do and check.
+ok target Wish: what for | The wish is the reason.
+join castle-turret area, arrows-clockwise circle, target wish, puzzle-piece A self-running network | Put the three together, and you have the whole idea.
+H user>flag-checkered You (who), your training (how), “run 5 km” (what for).
+C car>map-pin The car (who), its engine (how) and the address (what for).
+N castle-turret>target The transport area repairs itself again and again to keep the delay low.
+T They are only tools. The three pieces are the area, the circle and the wish.
+R Castle, wheel, target.
+#manifesto
+P 67 companies signed one public promise: we want to reach level 4.
+think storefront Vendor, Will anyone buy this? | A maker does not know if anybody wants it.
+many pen-nib, 12, 67 names | Then 67 names stand under one promise.
+climb flag-checkered The promise, 5, 0, 1, 2, 3, 4, 5 | The promise: we are going to level 4.
+ok handshake Now the maker builds it | Now the maker knows that it is worth it.
+H users>pen-nib The whole class signs: “We will keep our playground clean.” Now everybody knows.
+C globe>pen-nib Many countries sign one climate promise.
+N pen-nib>chat-text An operator shows it to a vendor: “See, we all want connections that take wishes.”
+T It is a promise that people made freely. No police will come.
+R 67 names, one still wet.
+#l4-roadmap
+P First each area learns to run itself (2025 to 2027). Then the areas learn to work together (2028 to 2030).
+ok number-circle-one 2025–2027: each one alone | First part: single areas. 20 important jobs are chosen.
+pop castle-turret radio, castle-turret transport, castle-turret core | Each area learns to look after itself.
+ok number-circle-two 2028–2030: all together | Second part: across all areas.
+loop robot helper A, robot helper B, robot helper C | Now many smart helpers work as one team.
+H music-notes>users First each child learns their own instrument. Then they play together in the orchestra.
+C football>users First you train each player, then you train the whole team.
+N castle-turret>users First transport repairs itself. Later a team of agents looks after the whole service.
+T It is the other way round: first single areas, later all together.
+R First solo, then orchestra.
+#agents
+P One gives you tips and you do it. The other does it for you.
+say chat-text Copilot, I would turn left here | A copilot gives you a tip.
+send hard-hat Sam, wrench Repair, hand does it | You decide and do it yourself.
+send robot Agent, wrench Repair, lightning does it | An agent does it itself.
+pop chat-text copilot: says it, robot agent: does it | First tips, then action, once you trust it.
+H map-trifold>car The map app says “turn left”. The robot taxi just turns.
+C cooking-pot>robot A recipe app tells you what to do. A kitchen robot cooks it.
+N file-text>wrench The copilot writes the repair plan. The agent carries it out.
+T It only gives advice. The human does the work.
+R The parrot talks, the robot drives.
+#an-project
+P A team effort of many companies, split into groups with their own topics.
+think users-three Big topic, Too much for one group | The topic is too big for one group.
+split users-three Project, briefcase business, blueprint technology, brain AI | So it is split into groups.
+split users-three Project, stairs levels, bandaids self-repair, cpu computing | Each has its own experts.
+join briefcase business, blueprint technology, stairs levels, book-open One story | At the end all of it has to fit together in one story.
+H gift>users For a party, one group does the food, one the music and one the games.
+C film-slate>users A film has groups for sound, light, clothes and script. Together they make one film.
+N stairs>ruler The group for levels wrote down how to give the marks.
+T Many companies work on it together, as part of TM Forum.
+R Six gangs, one track.
+#multi-sdo
+P Several groups that write standards agree with each other, so that their rules fit.
+pop globe TM Forum, cell-tower 3GPP, broadcast ETSI | Each group writes its own rules.
+no intersect They do not fit | If each does it alone, things do not fit at the borders.
+loop globe TM Forum, cell-tower 3GPP, broadcast ETSI, graph IETF | Since 2021 they meet and compare their work.
+ok handshake Their rules fit | So a network can follow all of them at once.
+H house>chat-dots Mum, dad and grandma agree on one bedtime. Otherwise the child asks until one says yes.
+C train-simple>ruler Countries agree on how wide the tracks are, so that trains can cross the border.
+N ruler>handshake They compare what they mean by levels and by wishes.
+T Many groups write them. That is why they have to talk to each other.
+R Many flags, one clock.
+#blueprint
+P Three shelves of papers: why we do it, what we do, and how we do it.
+ok binoculars Vision: why? | Top shelf: why do we want this?
+ok briefcase Business: what? | Middle shelf: what do customers get?
+ok wrench Technical: how? | Bottom shelf: how do we build it?
+stack binoculars why, briefcase what, wrench how | First why, then what, then how.
+H airplane-tilt>map-trifold A holiday: why (rest), what (a week by the sea), how (train at 9:10).
+C hard-hat>blueprint A new school: why (more children), what (20 rooms), how (the building plan).
+N binoculars>wrench Read IG1193 for why, IG1218 for what and IG1251 for how.
+T Some are for managers and planners. Only the bottom shelf is for engineers.
+R Telescope, coin, spanner.
+#doc-family
+P Six books with numbers. Know which book has which answer.
+pop briefcase 1218 business, gear 1230 technology | 1218: the business. 1230: the technology.
+pop blueprint 1251 the drawing, stairs 1252 the levels | 1251: the big drawing. 1252: the levels and how to measure them.
+pop target 1253 the wishes, compass 1260 the overview | 1253: the wishes. 1260: how it all fits together.
+think hard-hat Sam, How do I measure? That is 1252! | You do not have to know it all by heart. You just need to know where it is.
+H cooking-pot>list You know which drawer has the spoons. So you do not need to look in all of them.
+C books>map-pin In a library you know: animals on the left, history upstairs.
+N question>book-open How do I give marks? IG1252. Who is owner and who is handler? IG1253.
+T That one is about the levels. Wishes are in IG1253.
+R 51 draw, 52 climb, 53 wish.
+#operator-cases
+P True stories from operators who have already started.
+think hard-hat Sam, Does it really work? | Sam is not sure.
+pop cell-tower China Mobile, cell-tower AIS, cell-tower Orange | But others have done it already and written about it.
+pop cell-tower Telkomsel, cell-tower Singtel, cell-tower China Unicom | There are stories from different countries.
+ok lightbulb Learn from them | Each began at another point. Sam learns from what they did.
+H airplane-tilt>star Before you book, you read what other guests wrote about the hotel.
+C book-open>users You ask friends who have already moved to that town what it is like.
+N book-open>map-trifold Read how another operator made its plan before you make your own.
+T There are real stories from real operators in several countries.
+R Postcards with muddy boots.
+#whitepapers
+P A public paper that comes out again and again since 2019, with more companies each time.
+ok newspaper 2019: 7 companies | The first one came in May 2019. Seven companies wrote it.
+rise users 7, 23, 39, 59 companies | Then 23, then 39, then 59.
+think question Why does it matter?, More and more join in | You can see that more and more companies join in.
+ok globe Everyone may read it | And it is public. Anyone can read it.
+H users>gift A street party: 7 neighbours in the first year, 59 in the fourth.
+C music-notes>users A small band: 7 fans at the first concert, 59 at the fourth. Word gets around.
+N newspaper>trend-up The first paper had 7 companies, the fourth had 59.
+T It grew each time: from 7 to 59 companies.
+R 7, 23, 39, 59: the paper gets fat.
+#whole-story
+P It is too much for people. So: fence off areas, check in circles, say wishes, climb levels, measure.
+ok wall Too much for people | It all began with a wall: too many parts for people.
+join castle-turret areas, arrows-clockwise circles, target wishes, robot Runs itself | Areas, circles and wishes help the network to run itself.
+climb robot Step by step, 5, 0, 1, 2, 3, 4, 5 | It climbs up, step by step.
+say hard-hat Sam, I set the goals. Robo works. | We measure what is still weak. And people keep the goals in their hands.
+H house>robot Too much housework? Share out rooms, check each week, say what you want, get better, and see what is still dirty.
+C train-simple>robot A metro too busy for drivers: short lines, trains that check themselves, one goal, step by step.
+N chat-text>check-circle In a lift someone asks “what do you do?”. You say this one sentence, and they understand.
+T People are still needed. They set the goals and answer for the results.
+R Wall, garden, wheel, wish, stairs, scale.

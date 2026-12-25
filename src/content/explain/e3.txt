@@ -1,0 +1,605 @@
+#set-remove-report
+P Three messages are enough: “please do this”, “here is how it goes”, and “please stop”.
+send user Owner, wrench Handler, envelope SET | SET: please do this. It also changes an old wish.
+send wrench Handler, user Owner, file-text REPORT | REPORT: here is how it goes.
+send wrench Handler, user Owner, file-text REPORT | More reports follow. The owner does not have to ask.
+send user Owner, wrench Handler, trash REMOVE | REMOVE: please stop now. That is all you must know.
+H newspaper>x-circle You order a magazine, it arrives each month, and one day you cancel it.
+C drop>trash You ask the milkman to come, he leaves milk each morning, and later you say “no more, thanks”.
+N envelope>trash Ask for a slice, get a report each hour, and end it when the event is over.
+T The handler sends reports by itself. The owner can sit back and read.
+R Please do. It goes well. Please stop.
+#probe
+P Ask “could you do this?” before you really ask for it. Nothing changes yet.
+send user Owner, wrench Handler, question 5 ms possible? | The owner asks: could you do 5 ms?
+think wrench Handler, Let me work it out… | The handler only thinks. It does not touch the network.
+send wrench Handler, user Owner, chat-text about 8 ms | The answer is a guess: about 8 ms.
+no gear Nothing has changed | The network is still the same. It was only a question.
+H tag>question You ask “how much would this cost?” before you buy.
+C hammer>chat-text You ask a builder “could you be done by May?” Nobody picks up a hammer yet.
+N question>chat-text “Could you do 5 ms here?” “I think 8.” And the network stays as it is.
+T It changes nothing. It is only a “what if” question.
+R A toy boat tests the water.
+#best
+P Ask “what is the best you can do?” and let the expert make an offer.
+think user Owner, I do not know what to ask | The owner does not know which number is possible.
+send user Owner, wrench Handler, question your best? | So the owner asks: what is your best delay here?
+send wrench Handler, user Owner, trophy 7 ms | The handler knows its own machines: 7 ms.
+pick check-circle* take it, x-circle leave it | It is an offer. It only counts when the owner really asks for it with SET.
+H clock>fork-knife You ask a restaurant “what is your earliest free table tonight?” They say “half past eight”.
+C car>tag You ask the seller “what is your best price?” and do not guess numbers.
+N question>trophy “What is the lowest delay in this area?” “7 ms.”
+T It does not compare handlers. It asks one handler for its best possible value.
+R Show me your biggest fish.
+#judge
+P The handler shows a few possible results and asks the owner: which one do you like more?
+alert wrench Handler, warning not all possible | Tonight the handler cannot fulfil everything.
+send wrench Handler, user Owner, scales A or B? | It asks: blurry video for all (A), or cut off ten people (B)?
+pick video* A: a bit blurry, x-circle B: ten cut off | The owner thinks and picks A.
+send user Owner, wrench Handler, thumbs-up A please | Now the handler knows what hurts less.
+H scissors>chat-dots The tailor asks: “A bit tighter, or a bit longer? Both is not possible.”
+C airplane-tilt>chat-dots Your flight is full. The airline asks: “An earlier flight, or a night in a hotel?”
+N video>chat-dots “Lower quality for all, or drop ten users?” The owner answers what they would rather have.
+T No one is punished. The handler asks for the owner’s opinion.
+R Which dent do you mind less?
+#preference
+P The owner says “I like this result more than that one”, without giving orders.
+pop phone-disconnect A: call is lost, video B: picture a bit blurry | There are two possible results.
+tip phone-disconnect lost call, video blurry picture | For the owner, a blurry picture is much less bad.
+send user Owner, wrench Handler, thumbs-up rather B | The owner tells this to the handler.
+think wrench Handler, Then I know how to choose | The handler still chooses the way alone, but now it knows what the owner likes.
+H airplane-tilt>thumbs-up “Rather the beach than the mountains.” The family still plans the trip together.
+C fork-knife>thumbs-up “If there is no fish, I would rather have chicken than beef.”
+N video>thumbs-up “I would rather have a short drop in quality than a lost call.”
+T It contains no steps. It only says what is nicer. The handler still finds the way.
+R A thumb on parcel B.
+#producer-consumer
+P The one who handles wishes offers a service. The one who sends the wish uses it.
+think question Who sells here?, Owner or handler? | It is easy to mix this up. What is being offered here?
+say wrench Handler, I take care of your wishes! | The handler offers the service “I take care of wishes”.
+send user Owner, wrench Handler, target wish | The owner uses that service.
+pop wrench Handler = producer, user Owner = consumer | So the handler is the producer, and the owner is the consumer.
+H broom>sparkle You bring dirty laundry. The laundry shop is the producer, because it offers the washing.
+C first-aid>user You tell the doctor your problem. The doctor offers the service, and you use it.
+N cell-tower>target The radio area offers “I handle wishes”. The service part uses it.
+T It is the other way round. The owner uses the service, so the owner is the consumer.
+R Who washes the shirt is the producer.
+#intent-scope
+P The piece of work that one manager looks after. Each piece has exactly one manager.
+pop cube north, cube middle, cube south | The network is cut into pieces.
+no users Two managers for the north | With two managers for one piece, they fight.
+no question No manager for the south | With no manager, wishes get lost.
+ok user-check One piece, one manager | So each piece gets exactly one.
+H broom>user Each child looks after one room. No room has two, and no room has none.
+C map-pin>envelope Each street belongs to one post office. So every letter finds its way.
+N map-trifold>user-check “Transport network, region north” belongs to exactly one handler.
+T Overlap makes two managers pull in different directions. Each piece has exactly one.
+R One berth, one harbour master.
+#registry
+P An address book where you look up who can do what.
+send wrench Handler A, address-book Address book, identification-card my card | Each manager puts its card in the address book.
+send user Owner, address-book Address book, question who does slices, north? | The owner asks: who can do slices in the north?
+send address-book Address book, user Owner, identification-card Handler A | The book answers: Handler A.
+send user Owner, wrench Handler A, target wish | Now the owner talks to Handler A directly.
+H phone-call>wrench Your pipe is broken. You search “plumber near me” and call the one you find.
+C buildings>list The board in a big office tells you which company sits on which floor.
+N question>identification-card “Who handles slices in the north?” One name comes back.
+T It only tells you who can do it. It does no work itself, like a phone book.
+R The phone book on the harbour wall.
+#capability-profile
+P A business card for a manager: where to find me, what I can do, which languages I speak.
+think user Owner, Will they understand me? | Before you ask, you want to know if the other one understands you.
+pop at where, crosshair for what, translate languages, books words I know | The card tells you all of this.
+swap identification-card January, identification-card June | A manager can learn new things. Then the card changes.
+ok eye Look again now and then | So it is wise to look at the card again from time to time.
+H identification-card>chat-dots A babysitter’s card: speaks English and Spanish, free at weekends, good with babies.
+C first-aid>identification-card A doctor’s sign: skin doctor, open 9 to 5, first floor, speaks French.
+N identification-card>envelope “Handler for transport north. Understands SET, REMOVE, REPORT and PROBE.”
+T It says what the manager can do, and not what it is doing right now.
+R The captain’s card on a string.
+#model-support
+P Say it the short way: “all, except these” or “nothing, except these”.
+many book, 12, 100 words | There are 100 words. Which of them do you understand?
+ok circle All, except 2 | FULL: I know all of them, and I list the 2 I do not know.
+ok circle-half None, except 3 | PARTIAL: I know none of them, only the 3 on my list.
+pop circle FULL list = what is missing, circle-half PARTIAL list = what is there | So look first: is this the list of what is missing or what is there?
+H fork-knife>list “I eat everything except fish” or “I eat nothing except pasta”. Both lists are short.
+C storefront>calendar “Open each day except Sunday” or “open only on Sunday”.
+N books>list In the full list you read what does NOT work. In the partial list you read what DOES work.
+T It has nothing to do with speed. It means that only the listed parts are understood.
+R All but shark. Only cod.
+#tmf921
+P Numbers for the standard connections. The most important one: 921 carries wishes.
+ok target 921 = wishes | 921 is the door for wishes.
+ok brain 919 = AI models | 919 is the door for AI models.
+pop play 640 = start a service, gauge 628 = measure how good | 640 starts services. 628 brings measured numbers.
+send user Owner, wrench Handler, target through 921 | So a wish always travels through door 921.
+H bus>map-pin You do not learn all bus lines. You learn the 42 to school and the 7 to grandma.
+C phone-call>siren Everybody knows the short number for the police and the one for the fire brigade.
+N target>door-open An owner sends a wish through 921, and gets measured numbers through 628.
+T Bills have another number. 921 is for wishes.
+R 921: wishes on the run. 919: brains in line.
+#open-api
+P A standard door that everyone can use in the same way.
+many plugs, 12, a special cable for each pair | When each pair of companies builds its own link, you soon need dozens.
+swap plugs many special cables, plugs-connected one standard door | So they agree on one kind of door.
+join storefront operator, cloud cloud, code app maker, door-open Standard door | Now everyone can connect in the same way.
+ok lock Still with a lock | Open means “everybody knows how it works”. There is still a lock on it.
+H plug>lamp All lamps in your country fit all wall sockets, because the shape is agreed.
+C credit-card>storefront Any bank card works in any cash machine, because all follow the same rules.
+N shopping-cart>door-open An ordering system from one company talks to a network from another, with no special work.
+T The way to connect is public. You still need a key to get in.
+R USB for companies.
+#triple
+P A fact in three parts: who, does what, to what.
+ok user Anna | Part 1: who is it about? Anna.
+pop user Anna, heart likes | Part 2: what is the link? Likes.
+pop user Anna, heart likes, coffee tea | Part 3: what is linked? Tea. Now it is a full fact.
+send cell-tower Slice 1, first-aid Hospital, arrow-right serves | It works for networks too: Slice 1, serves, hospital.
+H dog>house “Rex lives in the garden house.” Rex, lives in, garden house. Three parts.
+C globe>map-pin “Paris is in France.” Paris, is in, France.
+N hard-drives>cell-tower “Router 5 feeds cell 9.” Router 5, feeds, cell 9.
+T It is about one fact with three parts, not about three wishes.
+R Anna – likes – tea.
+#rdf
+P Many small facts joined together like a web, so you can always add one more.
+send user Anna, coffee Tea, heart likes | Start with one fact: Anna likes tea.
+send coffee Tea, globe India, arrow-right comes from | Add another: tea comes from India.
+split coffee Tea, user Anna, globe India, storefront Shop | Facts share things, so they grow into a web.
+ok graph Just add one more | You never have to build it again. You just add the next fact.
+H users>graph A family tree: when a baby is born, you add one line. The rest stays.
+C magnifying-glass>graph A detective pins photos on a wall and joins them with strings. New clue? One more string.
+N target>graph A wish, its goals and its limits are all points in one web of facts.
+T It is a way to describe things. You can write it down in several formats.
+R Photos and strings on a wall.
+#iri
+P A name that exists only once in the whole world.
+pop hard-drives Company A: “Slice1”, hard-drives Company B: “Slice1” | Two companies both use the name “Slice1”.
+alert question Which Slice1?, warning mix-up | When they work together, nobody knows which one is meant.
+swap hash Slice1, fingerprint companyA.com/north/slice1 | So the name gets longer: company, place, own name.
+ok fingerprint Only one on earth | Now nobody can mix them up.
+H envelope>map-pin “Anna’s house” is not enough for a letter. Street, town and country make it the only one.
+C car>identification-card There are many red cars, but each number plate exists only once.
+N fingerprint>hard-drives “example.org/north/slice1” can only mean this one slice.
+T It only has to be a name that exists once. No page has to open.
+R A fingerprint, not a nickname.
+#turtle
+P A short way to write facts as text, so that people can read them too.
+send user Anna, coffee tea, heart likes | We have a fact. How do we write it down?
+say file-text Text, Anna likes tea . | Just like this. A full stop ends the fact.
+say file-text Text, Anna likes tea , milk . | A comma: same person, same link, one more thing.
+say file-text Text, Anna likes tea ; lives in Rome . | A semicolon: same person, but a new link.
+H shopping-cart>pencil On a shopping list you write “milk, eggs” and not “please buy milk, please buy eggs”.
+C first-aid>pencil Doctors use short notes for long sentences. Those who know the rules can read them.
+N code>file-text “ex:I1 a icm:Intent .” means: I1 is an intent.
+T It is a way to write facts. It gives no orders to any machine.
+R Comma: more things. Semicolon: more links. Stop: done.
+#blank-node
+P Something without a name of its own, used only here, in this one text.
+ok fingerprint Slice 1 has a name | Important things get a world-wide name.
+ok circle-dashed “a limit of 10 ms” has none | A small helper used only once does not need a name.
+think user Reader, I see it only here | In this text you can see and use it.
+no megaphone Report on it from outside | But from outside nobody can point to it. It has no name to call.
+H user>hand-pointing “That man over there” works while you both see him. Tomorrow on the phone it does not.
+C ticket>clock A cloakroom number works only tonight and only in this theatre.
+N ruler>circle-dashed “Under 10 ms” is written inside the wish and gets no name of its own.
+T Nothing is missing. It has no name on purpose, because it is needed only once.
+R A book with an empty cover.
+#ontology
+P An agreed list of words: what things there are, what they mean and how they belong together.
+say user Company A, By “line” I mean a cable | Two companies use the same word.
+say user Company B, By “line” I mean a contract | But they mean different things.
+stack package Service, cell-tower Slice is a kind of service, clock A slice has a delay | So they agree on the words and how they belong together.
+ok robot Machines understand it | Now even machines understand and can draw conclusions.
+H users>tree-structure In a family, all know what “aunt” means: the sister of a parent. So you can work out who she is.
+C football>book-open The rule book says what a goal is. So players from all countries can play together.
+N package>clock “A slice is a kind of service, and it can have a delay.” Both companies agree on it.
+T It holds words and their meaning. A list of customers is just data.
+R The family tree on the ceiling.
+#class-property
+P Kinds of things (nouns) and the links between them (verbs).
+pop dog Dog, user Person, house House | Kinds of things: dog, person, house. They start with a Capital letter.
+pop heart loves, key owns, map-pin livesIn | Links: loves, owns, livesIn. They start with a small letter.
+send user Person, dog Dog, key owns | Put them together: Person, owns, Dog.
+send target Intent, ruler Expectation, arrow-right hasExpectation | The same with wishes: Intent, hasExpectation, Expectation.
+H package>tag Toy boxes have labels: Cars, Animals. A string between a car and its garage says “parks in”.
+C football>users Player and Team are kinds. “playsFor” joins them.
+N target>ruler Intent and Expectation are kinds. “hasExpectation” joins them.
+T Here it means something else: which kind of thing may stand at the start of the link.
+R Capital = thing. Small = link.
+#inference
+P Put known facts and rules together, and get a new fact for free.
+ok dog Rex is a dog | We know: Rex is a dog.
+ok paw-print All dogs bark | And we know a rule: all dogs bark.
+join dog Rex is a dog, paw-print all dogs bark, lightbulb Rex barks! | Together they give a new fact. Nobody wrote it down.
+join wrench X handles a wish, books rule: handlers are managers, lightbulb X is a manager | In networks it works in the same way.
+H drop>umbrella The street is wet and people carry umbrellas. So it has rained, even if you did not see it.
+C key>user Only teachers have this key. Kim has this key. So Kim is a teacher.
+N wrench>lightbulb X handles a wish. Only managers handle wishes. So X is a manager.
+T Nothing is guessed. If the facts and rules are true, the new fact is true for certain.
+R Two books touch, a third pops out.
+#open-world
+P “Nobody told me” means “I do not know”, and not “no”.
+think question Is the data protected?, It says nothing about it | A paper about a service says nothing about protection.
+ok lock Closed: “Not written, so NO” | The strict way: what is not written is false.
+ok globe Open: “Not written, so I DON’T KNOW” | The open way: what is not written is simply unknown.
+split globe Open is better here, buildings company A, buildings company B, buildings company C | Between many companies nobody knows everything, so the open way is safer.
+H user>question Your friend never told you about a brother. That does not mean there is none.
+C airplane-tilt>list A passenger list is closed: not on it, not on board. A list of nice cafés is open: there may be more.
+N lock>question The profile says nothing about encryption. Then ask, and do not think “no”.
+T It treats them as unknown. Ordinary databases are the ones that say “false”.
+R Not here YET.
+#owl
+P A language to write down rules about words, so machines can think with them.
+stack graph Facts | At the bottom: plain facts. “Slice 1 has an owner.”
+stack tag Kinds and links, graph Facts | Above: kinds of things and links.
+stack bird Rules, tag Kinds and links, graph Facts | On top: rules. “Each wish has exactly one owner.”
+alert warning 2 owners?!, bird that cannot be | Now a machine can say: two owners? Something is wrong here.
+H users>calendar “A person has exactly one birthday.” If you find two, you know there is a mistake.
+C football>warning “A team has at most 11 players on the field.” Count 12, and the referee knows at once.
+N user>warning “Each wish has exactly one owner.” The computer finds the wish that has two.
+T It draws nothing. It writes rules about meaning. Drawing software is a job for UML.
+R The owl hoots: “therefore!”
+#sparql
+P Ask a question with a gap in it, and get back all that fits in the gap.
+split graph Web of facts, user Anna, coffee tea, globe India | We have a big web of facts.
+say magnifying-glass Question, WHO likes tea? | We write a sentence with a gap.
+many user, 3, Anna, Ben, Mia | Back come all the things that fit.
+say magnifying-glass Question, WHO handles slices north? | In networks we ask the address book in the same way.
+H puzzle-piece>magnifying-glass “___ has my blue pen.” You go round the family until a name fits.
+C books>magnifying-glass You ask the library: “books by ___ about whales, for children”. A list comes back.
+N address-book>magnifying-glass “Which managers can do slices in this region?”
+T It draws no pictures. It asks questions of a web of facts.
+R A sentence with a hole.
+#uml-vs-owl
+P One draws how software is built. The other explains what words mean. You can use both.
+ok blueprint UML: how to build it | This one is like the plan of a house.
+ok bird OWL: what it means | That one is like a book that explains the words.
+pick envelope the envelope: UML, file-text the letter: OWL | UML describes the envelope. The other one describes the letter inside.
+join blueprint UML, bird OWL, handshake Both | They are friends. You use each for its own job.
+H house>book-open A plan shows where the walls are. A family story tells you who lives there and why.
+C globe>map-trifold A road map helps you drive. A travel guide tells you what you see there.
+N envelope>file-text Use one for the door that carries wishes, and the other for the wish inside.
+T It is still very useful for building software. Each has its own job.
+R Hat draws the door, owl explains the room.
+#common-model
+P The small set of words that everyone must know.
+say user Visitor, Hello! Intent? Report? | Two systems meet for the first time.
+ok book-bookmark Same basic words | Both know the basic words: intent, target, report.
+nest books Special words, puzzle-piece extra words, book-bookmark basic words | The basic words lie in the middle. All others are built around them.
+ok handshake They can always talk | So any two systems can always start to talk.
+H chat-dots>handshake On holiday, “hello, please, thank you, how much?” is enough to get started.
+C airplane-tilt>chat-text All pilots in the world know the same basic words for talking to the tower.
+N book-bookmark>target “Intent, expectation, target, report”: each system must know these.
+T Nobody makes their own. The point is that all share the same one.
+R The one book you must read.
+#extension-model
+P Extra words for special wishes. Not everyone needs them.
+ok book-bookmark Basic words stay small | The basic book stays thin, so everybody can learn it.
+send users Energy group, book-bookmark Basic book, puzzle-piece extra words | A group needs new words about saving energy. It adds them on the side.
+pick user* knows the extra words, user knows only basics | Some systems learn them, others do not.
+no pencil Change a basic word | But nobody may change what a basic word means.
+H cooking-pot>puzzle-piece All cooks know “boil” and “fry”. Only bakers need “knead” and “proof”.
+C first-aid>book-open Everyone speaks English at the hospital. Doctors add special words for sick parts.
+N leaf>puzzle-piece One group adds a new kind of wish for saving energy.
+T The basic words keep their meaning. New words are only added next to them.
+R Puzzle pieces around the marble book.
+#information-model
+P Words that already exist in a special field. We borrow them and do not invent new ones.
+think user Owner, How do I say “delay” exactly? | The owner needs an exact word for a delay in radio.
+send cell-tower Radio experts, user Owner, book-open their word | Radio experts already have one. So we borrow it.
+split target My wish, cell-tower radio words, cloud cloud words, leaf energy words | One wish can borrow words from many fields.
+ok recycle No new words needed | That saves work, and everyone means the same thing.
+H cooking-pot>book-open You order a “cappuccino” and not “coffee with foamy milk”. The coffee world made the word.
+C car>wrench You tell the garage “the clutch slips”. The word comes from the world of cars.
+N cell-tower>clock 3GPP already has names for delay and speed. A wish can simply use them.
+T They come from many places, such as 3GPP for radio. We only borrow the words.
+R Borrow the word, bring it back.
+#model-federation
+P Two systems talk with the words that both of them know.
+pop crown Owner: core + radio + energy, wrench Handler: core + radio | The owner knows three sets of words, the handler only two.
+pick book-bookmark* core, broadcast* radio, leaf energy | They look for what both know: core and radio.
+send crown Owner, wrench Handler, target only core + radio | The owner uses only those words.
+ok handshake They understand each other | Energy must wait. All the rest works today.
+H chat-dots>handshake You speak English and Dutch. They speak English and Thai. So you speak English.
+C music-notes>users Two musicians who never met play a song that both of them know.
+N books>intersect The owner knows core, radio and energy; the handler knows core and radio. They use core and radio.
+T It is enough if some words are the same. The basic words always are.
+R Read where the two lamps overlap.
+#expectation
+P One small piece of a big wish that you can check on its own.
+say user Maya, I want a good network | A big wish is hard to check.
+split target Big wish, package 1. a slice, ruler 2. delay 25 ms, file-text 3. a report each hour | So we cut it into small wishes.
+pick check-circle* 1 done, check-circle* 2 done, x-circle 3 missing | Each one can be checked on its own.
+ok magnifying-glass We see what is missing | Now we know exactly what still has to be done.
+H shopping-cart>check-square “Dinner for friends” is a list: pasta, wine, candles. You tick each one off.
+C car>list-checks Buying a car: red, five doors, under 10,000. You check each point.
+N ruler>check-square “Delay under 25 ms for slice 1” is one of four points in a wish.
+T There can be many of them. Most wishes have several.
+R One line on the shopping list.
+#target-params
+P Two halves: WHO is it for, and WHAT exactly do you want.
+say question Hm?, Under 25 ms! | “Under 25 ms!” But for what?
+ok crosshair Who: slice 1 | First half: who or what is it about? Slice 1.
+ok tag What: 25 ms at most | Second half: what exactly? 25 ms at most.
+join crosshair slice 1, tag 25 ms at most, check-circle Complete | Only together do they make a full wish.
+H envelope>package A parcel needs an address (who) and something inside (what).
+C fork-knife>user “Table 4: tomato soup.” Without the table, the waiter is lost.
+N crosshair>tag Who: slice 1. What: a delay of 25 ms at most.
+T The target is the thing the wish is about, such as slice 1. The number goes into the params.
+R Dart = to whom. Price tag = what.
+#delivery-exp
+P A wish that something should exist at all: “I want one of these”.
+no question Nothing is there yet | Maya’s bakery has no network.
+say user Maya, I want a network slice | First she asks for the thing itself.
+swap circle-dashed nothing, cell-tower slice 1 | Now it is there and has a name.
+send user Maya, cell-tower Slice 1, ruler make it fast | Only now can she say how good it should be.
+H gift>dog “I want a dog.” How big or how quiet it should be comes later.
+C fork-knife>package “One pizza, please.” First there must be a pizza before you can ask for more cheese.
+N plus-circle>cell-tower “Give me a network slice of this type.”
+T It is not about parcels or dates. It asks for something to be there.
+R Knock, knock: let there be a slice.
+#property-exp
+P A wish about how good something should be, mostly with numbers.
+ok cell-tower Slice 1 is there | The slice is there. But is it any good?
+say user Maya, Fast and always on, please | Maya says how it should be.
+pop clock delay at most 25, gauge speed at least 4 | That becomes numbers: at most and at least.
+gauge Delay, 60, 19 of 25: fine | Now we can measure if it is good enough.
+H dog>ruler You have a dog. Now you want it to be clean, quiet and healthy.
+C fork-knife>thermometer The pizza is there. Now it should be hot, crispy and not too salty.
+N ruler>gauge “Delay at most 25 ms, speed at least 4 Mbit/s.”
+T It says how good something should be, not who owns it.
+R The ruler jumps out and measures.
+#min-max
+P “At least this much” or “at most this much”.
+gauge Speed, 80, at least 50 | Speed: more is better. So we set a floor, a minimum.
+gauge Delay, 20, at most 50 | Delay: less is better. So we set a ceiling, a maximum.
+pop arrow-line-up speed, working time, arrow-line-down delay, lost data | Good things get a floor. Bad things get a ceiling.
+ok smiley Better is always fine | Nobody complains when it is even better.
+H user>ruler For the big slide you must be at least 1.20 m tall. In the lift, at most 4 people.
+C car>gauge The road sign says at most 50. The savings account says at least 100 euros.
+N arrow-line-up>arrow-line-down Speed at least 4. Delay at most 25.
+T Low delay is good, so you say “at most”. It gets a maximum.
+R Good gets a floor, bad gets a roof.
+#allocation-exp
+P A wish about WHERE something must be, or which machine it must use.
+say gavel Law, This data stays in the country | The law says: this data may not leave the country.
+pick buildings* centre in the country, buildings centre abroad | So the place matters.
+send package Function, buildings This centre, map-pin put it here | The wish says where it must run.
+no arrows-out Too many of these | Use it only when you need it. Each one takes away some freedom.
+H airplane-tilt>map-pin “A window seat, please.” You say where, not only that you want to fly.
+C first-aid>map-pin The baby must be born in the city hospital, not just in any hospital.
+N package>map-pin “Run this in a data centre inside the country.”
+T It is not about money. It is about the place or the machine.
+R A pin in the map: HERE!
+#coexistence-exp
+P A wish that things must be together, or must stay apart.
+join package function A, package function B, map-pin Same place | Two parts talk a lot. Put them in the same place.
+pop hard-drives main copy, hard-drives spare copy | A main copy and a spare copy…
+alert fire Fire, buildings both copies here | …should never be in the same building. One fire would take both.
+pick arrows-in* together, arrows-out* apart | So you can wish for both: together or apart.
+H users>chair At a wedding you seat old friends together and keep two rivals apart.
+C key>house You keep the spare key at a neighbour’s and not next to your own.
+N package>map-pin “Keep these two parts on the same site.”
+T It is not about users. It is about which things stand together or apart.
+R Dolls: hold hands, or opposite corners.
+#sharing-exp
+P A wish that says if others may use the same thing too.
+split cell-tower One antenna, user Maya, user Ben, user factory | Normally many people share one antenna. That is cheap.
+say factory Factory, Nobody else on mine, please | But this factory wants its own.
+ok lock Only for the factory | So the wish says: do not share it.
+pop users-three shared = cheaper, lock alone = safer | If you say nothing, sharing is allowed.
+H car>users A taxi shared with others is cheaper. A taxi all to yourself costs more.
+C first-aid>door-open A hospital room with four beds, or a room just for you.
+N cell-tower>lock “This slice may not use shared radio units.”
+T It is the other way round. If you say nothing, sharing is fine.
+R One cup, two straws?
+#connection-exp
+P A wish that two or more points should be joined.
+pop factory factory, cloud cloud | There are two points: a factory and a cloud.
+send factory Factory, cloud Cloud, link join us | The wish says: join these two.
+pick path north road, path south road | It does not say which way. The network may choose.
+ok plugs-connected Joined | The only thing that counts: they are joined.
+H phone-call>user You call grandma. You do not care which wires your voice goes through.
+C bridge>train-simple “We need a train from A to B.” The engineers find the best line.
+N factory>cloud “Connect the factory with the cloud site.”
+T It only names the ends. The network finds the way in between.
+R Tie two lamps together: both light up.
+#reporting-exp
+P A wish about being told: what should be in the message, and when it should come.
+think user Maya, I hear nothing… is it OK? | If you do not ask for news, you may hear nothing.
+ok clock Every hour | You can ask for news at fixed times.
+ok bell-ringing When something breaks | Or when something happens. Or both.
+send wrench Handler, user Maya, megaphone all fine | Now Maya always knows how things are.
+H airplane-tilt>chat-text “Text me when you land, and call if you are late.”
+C student>file-text The school sends marks twice a year, and calls at once if your child is ill.
+N clock>bell-ringing “A report each hour, and at once if something is wrong.”
+T The owner decides what to hear and when. It is part of the wish.
+R Megaphone with an alarm clock.
+#context
+P The wish counts only when, where or for whom you say.
+say user Maya, Extra speed on match days | Maya wants extra speed, but only on match days.
+ok calendar Saturday: match | Saturday is a match day. The wish is awake.
+no calendar Monday: no match | On Monday the wish sleeps, and costs nothing.
+in lamp Only on match days, ruler delay at most 25 ms | It is like a lampshade over the wish: it says where the light falls.
+H umbrella>cloud-rain “Take the umbrella if it rains.” On a sunny day the sentence does not matter.
+C ticket>clock “Half price for children on Sundays.” It counts only for them and only then.
+N crown>map-pin “Only for gold customers in the city centre.”
+T It asks for nothing. It only says when the wish counts.
+R Lamp off, wish sleeps.
+#placeholder
+P A pretend name for something that is not there yet. Later the real name takes its place.
+say user Maya, Give me a slice, call it X | The slice does not exist yet. So Maya calls it X.
+send user Maya, wrench Handler, puzzle-piece X | The wish is sent with X in it.
+swap puzzle-piece X, cell-tower slice-4711 | The handler builds the real one. It is called slice-4711.
+send wrench Handler, user Maya, file-text X is slice-4711 | The report tells Maya: your X is slice-4711.
+H user>gift Before the birth, all say “the bump”. Later the baby gets a real name.
+C ticket>chair The ticket says “seat given at the gate”. At the gate you get 14C.
+N puzzle-piece>cell-tower The wish says “slice X”. The report says “slice-4711”.
+T It is there on purpose. You can talk about something before it exists.
+R A cardboard robot keeps the seat.
+#metric
+P A thing you can measure, with a name and a unit.
+say user Maya, It is slow | “Slow” is a feeling.
+ok clock Name: delay | A measured thing has a name…
+ok ruler Unit: milliseconds | …and a unit.
+gauge Delay in ms, 40, 19 ms | Now everybody can read the same number.
+H thermometer>ruler “I feel hot” is a feeling. “38.5 degrees” is a number with a unit.
+C car>gauge Speed in kilometres per hour, fuel in litres. Each dial has a name and a unit.
+N clock>ruler Delay in ms, speed in Mbit/s, working time in %.
+T This is only the thing you measure. The goal you set for it is something else.
+R Name first, unit next, then the number.
+#sla
+P Four steps from promise to number: contract, technical part, one goal, measured value.
+nest file-text SLA: the contract | On the outside: the contract. “You get premium.”
+nest file-text SLA: contract, list-checks SLS: technical part | Inside: the technical part. All the quality rules.
+nest file-text SLA, list-checks SLS, flag-checkered SLO: under 25 ms | Inside that: one single goal. “Delay under 25 ms.”
+gauge KPI: delay now, 60, 19 ms | And in the middle: the number we measure right now. 19 ms.
+H barbell>scales The gym contract (SLA), its training plan (SLS), your goal “70 kg” (SLO), the scale says 73 (KPI).
+C train-simple>clock The ticket (SLA), the timetable rules (SLS), “arrive by 9:00” (SLO), it arrives at 8:58 (KPI).
+N file-text>gauge “Premium”, the quality rules, “delay under 25 ms”, and “19 ms now”.
+T The first is a contract with a customer. The last is only a measured number.
+R Doll in doll: Agreement, Specification, Objective, number.
+#reporting
+P A message from the handler to the owner: this is how your wish is going.
+think user Owner, Is it working? | The owner has sent a wish and wants to know how it goes.
+send wrench Handler, user Owner, file-text report 1: good | The handler sends a report by itself: all is good.
+send wrench Handler, user Owner, warning report 2: problem | Later: there is a problem.
+send wrench Handler, user Owner, file-text report 3: good again | And then: good again. So trust stays.
+H package>device-mobile The parcel app tells you: packed, on its way, at your door.
+C hard-hat>file-text The builder sends you photos each Friday: walls are up, windows are late.
+N wrench>file-text “Slice 1 is there, delay 19 ms, but it was offline for a moment.”
+T It comes from the handler. The owner reads it.
+R The mirror speaks to you.
+#mirror-report
+P The answer looks just like the wish, but with real names and real numbers filled in.
+pop puzzle-piece a slice, clock at most 25, sun at least 99.9 | This is the wish.
+swap puzzle-piece “a slice”, cell-tower slice-4711 | In the answer, the pretend name becomes the real name.
+swap ruler “at most 25”, gauge 19 | The limit becomes the measured number.
+ok flip-horizontal Easy to compare | Same shape on both sides. So you see at once what fits.
+H file-text>pencil An empty form and the same form filled in. You compare it line by line.
+C shopping-cart>check-square Your shopping list, and next to it the receipt in the same order.
+N ruler>gauge “At most 25” becomes “19”. “A slice” becomes “slice-4711”.
+T It leaves that part out. The owner already knows when the wish counts.
+R You hold up 25, the mirror shows 19.
+#handling-state
+P One lamp: green if every part is fulfilled, orange if even one is not.
+pick check-circle* delay, check-circle* speed, check-circle* safety | All three wishes are fulfilled.
+ok check-circle Green: compliant | The lamp is green. The word is “compliant”.
+pick check-circle* delay, x-circle speed, check-circle* safety | Now one of them fails.
+alert warning Orange: degraded, traffic-signal one missed | The whole lamp turns orange. The word is “degraded”.
+H car>warning Four tyres, one flat. The car is not OK, even though three are fine.
+C exam>x-circle A pilot must pass all tests. Nine out of ten is not enough to fly.
+N check-circle>warning Three goals are fine and one is missed: the whole is orange.
+T One miss is enough. The lamp is green only if every part is fulfilled.
+R One sour apple: orange lamp.
+#update-state
+P A small lamp that shows if a change of the wish is still being worked on.
+ok check Nothing changing | At rest it says: no update.
+swap target under 20 ms, target under 10 ms | The owner changes the wish.
+loop gear working on it | Now the lamp shows: I am working on your change.
+ok check No update again | When it is done, the lamp rests again.
+H device-mobile>gear Your phone shows “installing update…”. When it is done, the words go away.
+C fork-knife>chat-text You changed your order. The waiter says “I am telling the kitchen”, and later “all done”.
+N pencil>gear The owner lowers the limit. For a while the handler is still busy with the change.
+T It is about a change of the wish, and not about new software.
+R A second small lamp: changing or resting.
+#result-flag
+P A plain yes or no next to each part.
+pop check-circle delay: yes, check-circle lost data: yes, x-circle working time: no | Each part gets a yes or a no.
+join check-circle yes, check-circle yes, x-circle no, x-circle Whole wish: no | One “no” makes the whole wish a “no”.
+think question Yes = good?, Not always | Careful: at a condition, yes only means “it is so”.
+say question Is it raining?, Yes | “Is it raining? Yes.” That is neither good nor bad.
+H exam>check-square Each homework question gets a tick or a cross.
+C first-aid>check-square The nurse ticks: fever, yes; cough, no. “Yes” only means it is there.
+N check-circle>x-circle Delay is a yes, working time is a no. So the whole wish is a no.
+T For a condition, true only means “it is so”. It does not say whether that is good.
+R Smile or frown, nothing between.
+#report-number
+P Each report has a number and a time, so you can put them in order.
+pop number-circle-one 9:00, number-circle-two 10:00, number-circle-four 12:00 | Reports come with a number and a time.
+think user Owner, Where is number 3? | Number 3 is not there.
+ok check Maybe it was not for me | That is not a fault. A gap can happen.
+swap shuffle 2, 1, 4, list-numbers 1, 2, 4 | The numbers help you put them in the right order.
+H book-open>hash Page numbers help you when the pages fall on the floor.
+C ticket>hash At the bakery you pull number 57. The number on the wall jumps from 55 to 57. That is fine.
+N file-text>hash Report 7 comes after report 5. One may be missing, or it was not sent to you.
+T A gap is allowed. It does not mean that something broke.
+R Clunk: 1, 2… 4. Shrug.
+#report-scope
+P You choose which things should be in the report. All others are left out.
+many cell-tower, 12, 5,000 things | There are thousands of things in the network.
+in selection My frame, cell-tower slice 1, cell-tower slice 2 | You put a frame around the ones that matter to you.
+send wrench Handler, user Owner, file-text only 1 and 2 | The report tells you only about these.
+no cell-tower Slice 3 | Slice 3 is outside the frame, so it is not in there.
+H camera>selection You take a photo. Only what is inside the frame is in the picture.
+C student>file-text The school sends you the marks of your own children, not of the whole class.
+N selection>file-text You ask for slices 1 and 2. So slice 3 is not in the report.
+T If a thing cannot be reached, it counts as not fulfilled. It is not just left out.
+R Only what is in the frame.
+#target-report
+P Name each thing if there are few. Just count them if there are many.
+pop cell-tower slice A, cell-tower slice B, cell-tower slice C | Three slices: name each one.
+many cell-tower, 12, 10,000 cells | Ten thousand cells: nobody wants to read all the names.
+say hash Report, 10,000 cells | So the report just gives the number.
+pick check-circle* 9 are fine, x-circle 1 is not | If one is different, it gets its own line.
+H gift>users “Anna, Ben and Mia are coming.” But at a concert you say “12,000 people came”.
+C egg>hash Ten eggs, one is broken. You say “nine are fine, this one is not”.
+N hash>x-circle Nine of ten slices are fine. The tenth is shown on its own, with its own result.
+T They can be different. Then the report is split into parts.
+R Few: read the names. Many: shout the number.
+#observation
+P One measured number with its name and time. It is the proof.
+say wrench Handler, It was fine | “It was fine”, says the handler. Can you believe it?
+say user Owner, Show me | The owner wants to see proof.
+gauge Delay at 10:15, 40, 8 ms, limit 10 | Here it is: delay, 8 ms, at 10:15.
+ok check-circle Proved | One name, one number, one time. Now it is proved.
+H thermometer>clock “38.2 degrees at 7 p.m.” tells the doctor more than “she felt warm”.
+C car>camera The speed camera shows: this car, 62 km/h, 14:05.
+N clock>gauge Delay, 8 ms, limit 10 ms: fulfilled.
+T It is a measured fact, not an opinion.
+R What, how much, when.
+#report-events
+P Something happens, and a report goes out at once.
+wait clock Next report, in 50 minutes | The next planned report is still 50 minutes away.
+alert traffic-signal Green to orange, bell now! | But the lamp turns orange right now.
+send wrench Handler, user Owner, megaphone at once! | So a report goes out at once.
+pop clock at fixed times, bell-ringing when it happens | You can have both: fixed times and at once.
+H fire>bell The smoke alarm does not wait for the yearly check. It rings now.
+C student>phone-call The school sends marks twice a year, but calls you at once if your child falls.
+N traffic-signal>megaphone The state turns to “degraded”, and a report leaves within seconds.
+T Fixed times are only one way. Events can send a report at any moment.
+R The bell rings itself.
+#tio-family
+P All the word books for wishes and reports. They sit on three shelves.
+stack puzzle-piece 291, book-bookmark 290, cube 292 | Three shelves with three numbers.
+ok book-bookmark 290: the main book | 290 is the core: how a wish and a report look.
+ok puzzle-piece 291: the extras | 291 holds extras, such as asking first or saying what you like more.
+ok cube 292: the basics | 292 holds the building blocks: numbers, sets, logic, time.
+H cooking-pot>books One main cookbook, a few special ones for cakes and soups, and one that explains cups and grams.
+C car>books The driving book, extra books for trucks and buses, and one with all the road signs.
+N book-bookmark>cube A wish takes its shape from 290 and its numbers from 292.
+T It has nothing to do with training. It is a set of word books.
+R 290 heart, 291 extras, 292 bricks.
+#tio-prefixes
+P Short letters before a word that tell you which word book it comes from.
+think question “Intent”?, Which book is it from? | A word alone is not clear.
+say tag Short code, icm:Intent | So we put a short code in front.
+pop book-bookmark icm = common model, wrench imo = management | icm is the main book. imo is about managing wishes.
+pop ruler quan = quantities, gauge met = metrics, circles-three set = sets | Others tell you: numbers, measured things, sets.
+H phone-call>globe +44 in front of a phone number tells you: this is a number in Britain.
+C train-simple>tag “S3” or “U3”: one letter tells you if it is a city train or an underground.
+N tag>book-bookmark “icm:Intent” is the word Intent from the common model.
+T Here it means the Intent Common Model. The other one belongs to the internet.
+R icm: I See the coMmon model.
+#tio-version
+P Three numbers that tell you how big a change is.
+pop number-circle-three 3, number-circle-six 6, number-circle-zero 0 | A version looks like this: 3.6.0.
+ok hammer First number: careful! | If the first one changes, old things may stop working.
+ok plus-circle Second number: safe | If the second one changes, something was added. Old things still work.
+ok eraser Third number: tiny | If the third one changes, only the text is clearer.
+H book-open>pencil A whole new book, one more chapter, or just a typo fixed.
+C house>hammer You tear down a wall, you add a shelf, or you clean a window.
+N number-circle-three>check From 3.5.0 to 3.6.0 is safe. From 3 to 4 you must check first.
+T Only the first number may break things. The other two are safe.
+R Hammer, plus, eraser.
