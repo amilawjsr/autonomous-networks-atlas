@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each person can reach exactly one record: their own.
+    match /users/{uid} {
+      function mine() { return request.auth != null && request.auth.uid == uid; }
+      allow get, delete: if mine();
+      allow create, update: if mine()
+        && request.resource.data.keys().hasOnly(['v', 'progress', 'saved']) && request.resource.data.keys().hasAll(['v', 'progress', 'saved'])
+        && request.resource.data.v == 1 && request.resource.data.progress is string && request.resource.data.progress.size() < 900001
+        && request.resource.data.saved == request.time;
+    }
+  }
+}

@@ -16,7 +16,8 @@
     "@fontsource-variable/figtree": "^5.3.1",
     "@phosphor-icons/core": "^2.1.1",
     "@resvg/resvg-js": "^2.6.2",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "firebase": "^13.5.1"
   },
   "private": true
 }

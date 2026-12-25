@@ -16,7 +16,8 @@ A visual walk through Autonomous Networks, from first principles to Level 4. It 
 - **Step-by-step walk** with quick checks, expanding look-backs (one stop ago, three stops ago, an earlier place) and a gate test (80%) after each place. Nothing is locked.
 - **11,136 question cards**, generated on the device from the hand-written knowledge base. New cards always come first.
 - **Exploration map** and scores per place, spaced reviews (10 minutes to 4 days), flash cards, mixed exams, and recall from memory.
-- Progress stays on the device. Backups can be saved and loaded.
+- **Documents, start anywhere, everyday examples.** Ten document guides with chapter pages, a start page by question, job or document, and three before-and-after examples per place.
+- Progress stays on the device. Backups can be saved and loaded. Signing in is optional and keeps several devices the same.
 
 ## Build
 
@@ -27,6 +28,10 @@ npm run build
 ```
 
 Plain JavaScript, no framework. `src/content/` holds the knowledge, `src/content/explain/*.txt` holds the stories and examples (checked and compiled by `tools/explain.mjs`), `src/movie.js` plays the stories, `src/bank.js` makes the questions, `src/diagram.js` draws the diagrams. The built files are committed, so GitHub Pages can serve the folder as it is.
+
+## Sign-in and syncing
+
+`src/account.js` is the page, `src/sync.js` and `src/merge.js` join the progress of several devices, `src/cloud.js` is the only file that talks to Firebase, and `firestore.rules` lets each person reach only their own record. The public project identifiers go in `src/cloud-config.js`; while they are empty, no sign-in buttons are shown. Safari needs the Firebase sign-in helper on the same domain as the app, so its files are served from `https://amilawjsr.github.io/__/auth/`.
 
 ## Sources and credits
 
