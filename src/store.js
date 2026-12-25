@@ -2,7 +2,7 @@
 import { CONCEPTS, STAGES } from './content/index.js';
 const KEY = 'atlas-progress-1', M = 60e3, H = 60 * M, D = 24 * H;
 export const GAPS = [0, 10 * M, H, 8 * H, D, 2 * D, 4 * D];
-const fresh = () => ({ v: 1, c: {}, q: {}, quizzes: [], gates: {}, walk: {}, day0: 0, days: {}, theme: 'auto' });
+const fresh = () => ({ v: 1, c: {}, q: {}, quizzes: [], gates: {}, walk: {}, read: {}, day0: 0, days: {}, theme: 'auto' });
 export const isBackup = o => !!o && o.v === 1 && ['c', 'q', 'gates', 'walk', 'days'].every(k => o[k] && typeof o[k] === 'object' && !Array.isArray(o[k])) && Array.isArray(o.quizzes)
   && Object.values(o.c).every(x => x && ['seen', 'box', 'due', 'r', 'w'].every(k => Number.isFinite(x[k]))) && o.quizzes.every(x => x && typeof x.name === 'string' && ['t', 'n', 'ok'].every(k => Number.isFinite(x[k])));
 export let db = fresh(); export let saveFailed = false;

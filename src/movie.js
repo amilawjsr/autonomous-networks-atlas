@@ -17,8 +17,8 @@ const mark = (ok, d = .6) => `<b class="mk ${ok ? 'y' : 'n'}" style="--d:${d}s">
 const line = p => `<svg class="ln2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${p}</svg>`;
 const row = (n, k, i) => { const r = n > 3 ? 2 : 1, per = Math.ceil(n / r), q = Math.floor(i / per), c = q ? n - per : per; return [((i % per) + .5) / c * 92 + 4, r === 1 ? 50 : q ? 76 : 27]; };
 const V = {
-  send: ([a, b, x]) => line('<path d="M24 42H76"/>') + ob(a, 14, 47) + ob(b, 86, 47, .15, 'hit') + `<div class="go2" style="--d:.5s"><i>${ic(x[0])}</i><span>${esc(x[1])}</span></div>`,
-  block: ([a, b, x]) => line('<path d="M24 42H44"/>') + ob(a, 14, 47) + ob(b, 86, 47, .1, 'dim') + ob(x, 54, 47, .3, 'stopg') + '<div class="ball"></div>',
+  send: ([a, b, x]) => line('<path d="M27 43H73"/>') + ob(a, 14, 47) + ob(b, 86, 47, .15, 'hit') + `<div class="glab">${esc(x[1])}</div><div class="go2" style="--d:.5s"><i>${ic(x[0])}</i></div>`,
+  block: ([a, b, x]) => line('<path d="M26 43H42"/>') + ob(a, 14, 47) + ob(b, 86, 47, .1, 'dim') + ob(x, 54, 47, .3, 'stopg') + '<div class="ball"></div>',
   swap: ([a, b]) => ob(a, 24, 50, 0, 'old') + `<div class="arw">${ic('arrow-fat-lines-right')}</div>` + ob(b, 76, 50, 1.1, 'new'),
   pick: l => l.map((x, i) => { const [p, y] = row(l.length, 1, i); return ob(x, p, y, i * .15, x[2] ? 'won' : 'lost'); }).join(''),
   pop: l => l.map((x, i) => { const [p, y] = row(l.length, 1, i); return ob(x, p, y, .1 + i * .55, 'wob'); }).join(''),
@@ -38,7 +38,7 @@ const V = {
   stack: l => `<div class="stk">${l.map((x, i) => chip(x, (l.length - 1 - i) * .5)).join('')}</div>`,
   hide: ([a, b]) => ob(a, 50, 25, .8, 'wob') + `<div class="box">${chip(b, 0)}<div class="lid">${ic('eye-slash')}</div></div>`,
   many: ([a], t, n) => `<div class="mny" style="--c:${n > 8 ? 6 : n > 4 ? 5 : n}">${Array.from({ length: n }, (_, i) => `<i style="--d:${i * .12}s">${ic(a[0])}</i>`).join('')}</div><div class="mt2">${esc(t)}</div>`,
-  climb: ([a], s, k) => { const n = s.length, w = 92 / n, h = i => 16 + i * (n > 4 ? 8 : 11); return s.map((x, i) => `<div class="stp ${i < k ? 'on' : ''}" style="left:${4 + i * w}%;width:${w - 1}%;height:${h(i)}%"><span>${esc(x)}</span></div>`).join('') + `<div class="clm ${k === 1 ? 'fst' : k === n ? 'lst' : ''}" style="left:${4 + (k - .5) * w}%;bottom:${h(k - 1)}%;--x:${-(k - 1) * 100}%;--y:${(k - 1) * 9}px"><i>${pic(...a)}</i><span>${esc(a[1])}</span></div>`; },
+  climb: ([a], s, k) => { const n = s.length, w = 92 / n, h = i => 16 + i * (n > 4 ? 8 : 11); return s.map((x, i) => `<div class="stp ${i < k ? 'on' : ''}" style="left:${4 + i * w}%;width:${w - 1}%;height:${h(i)}%"><span>${esc(x)}</span></div>`).join('') + `<div class="cln">${esc(a[1])}</div><div class="clm ${n > 4 ? 'sml' : ''}" style="left:${4 + (k - .5) * w}%;bottom:${h(k - 1)}%;--fl:${4 + w / 2}%;--fb:${h(0)}%"><i>${pic(...a)}</i></div>`; },
   rise: ([a]) => bars(a, [22, 36, 52, 70, 90]), fall: ([a]) => bars(a, [90, 70, 52, 36, 22]),
   equals: (_, t) => `<div class="eq">${esc(t).split(/ (?=[+=])/).map((x, i) => `<span style="--d:${i * .7}s">${x}</span>`).join(' ')}</div>`,
 };
@@ -50,7 +50,7 @@ export const movie = c => `<section class="mv" data-mv="${c.id}" aria-label="Ani
   <div class="mctl"><button data-m="-1" aria-label="Previous scene">${ic('caret-left')}</button><button data-m="0" aria-label="Play or pause"></button><button data-m="1" aria-label="Next scene">${ic('caret-right')}</button></div></section>`;
 const time = q => 2400 + q[1].split(' ').length * 260; // time to watch, then to read calmly
 export function wire(root, byId) {
-  for (const el of root.querySelectorAll('[data-mv]')) { const s = byId[el.dataset.mv].X.s, st = el.querySelector('.stage'), cap = el.querySelector('.cap'), seg = [...el.querySelectorAll('.mbar i')], pb = el.querySelector('[data-m="0"]'); let i = 0, on = false, T = 0;
+  for (const el of root.querySelectorAll('section[data-mv]')) { const it = byId[el.dataset.mv]; if (!it) continue; const s = it.X.s, st = el.querySelector('.stage'), cap = el.querySelector('.cap'), seg = [...el.querySelectorAll('.mbar i')], pb = el.querySelector('[data-m="0"]'); let i = 0, on = false, T = 0, held = false;
     const face = () => { const end = !on && i === s.length - 1 && el.dataset.end; pb.innerHTML = ic(on ? 'pause' : end ? 'arrow-counter-clockwise' : 'play') + `<span>${on ? 'Pause' : end ? 'Again' : 'Play'}</span>`; el.classList.toggle('paused', !on && !still.matches && !el.dataset.end); };
     const show = () => { clearTimeout(T); st.innerHTML = `<div class="sc v-${s[i][0]}">${sceneHtml(s[i])}</div>`; cap.textContent = s[i][1]; seg.forEach((e, k) => { e.className = k < i ? 'past' : k === i ? 'now' : ''; e.style.setProperty('--dur', time(s[i]) + 'ms'); }); if (on) T = setTimeout(next, time(s[i])); face(); };
     const next = () => { if (!el.isConnected) return; if (i < s.length - 1) { i++; if (i === s.length - 1 && !on) el.dataset.end = 1; show(); } else { on = false; el.dataset.end = 1; face(); } };
@@ -58,7 +58,8 @@ export function wire(root, byId) {
     const pause = () => { on = false; clearTimeout(T); face(); };
     pb.onclick = () => on ? pause() : play(); el.querySelector('[data-m="1"]').onclick = () => { on = false; next(); }; el.querySelector('[data-m="-1"]').onclick = () => { on = false; delete el.dataset.end; i = Math.max(0, i - 1); show(); };
     show(); let first = true;
-    if (!still.matches) new IntersectionObserver((e, o) => { if (!el.isConnected) return o.disconnect(); if (e[0].isIntersecting) { if (first) { first = false; play(); } } else if (on) pause(); }, { threshold: .55 }).observe(el); }
-  // Pictures further down start moving when you reach them.
-  const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('seen'); io.unobserve(x.target); } }), { threshold: .25 }); root.querySelectorAll('.dia,.exs li').forEach(e => io.observe(e));
+    if (!still.matches) new IntersectionObserver((e, o) => { if (!el.isConnected) return o.disconnect(); if (e[0].isIntersecting) { if (first || held) { first = held = false; play(); } } else if (on) { pause(); held = true; } }, { threshold: .55 }).observe(el); }
+  watch(root);
 }
+// Pictures are always visible. They only start to move while they are on the screen.
+export function watch(root) { const io = new IntersectionObserver(e => e.forEach(x => { if (!x.target.isConnected) return io.unobserve(x.target); x.target.classList.toggle('live', x.isIntersecting); if (x.isIntersecting) x.target.classList.add('seen'); }), { threshold: .15 }); root.querySelectorAll('.dia,.exs li').forEach(e => io.observe(e)); }

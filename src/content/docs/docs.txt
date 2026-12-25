@@ -1,0 +1,301 @@
+#IG1260 | Autonomous Networks Project Deliverables Guide | The map | 5.0.0 | 35 | #8A6A12 #FBE7A8 #33270A | compass
+Q Which document do I open for which question?
+P It is the map on the wall: it lists every guide, says what each one is for, and shows the road to Level 4.
+A Like the big map at the entrance of a zoo. It has no animals in it, but it tells you where each one lives.
+alert user Maya, books so many guides | There are dozens of guides. Where do you even begin?
+send map-trifold This guide, user Maya, compass the way | This one is only a map. It tells you which guide answers which question.
+climb flag Level 4, 2, 2025–2027, 2028–2030 | It also shows the road: first single parts of the network, then all parts together.
+ok check-circle You know where to look | Now you can open the right guide first.
+G tree:[map-trifold]IG1260, the map|[eye]Vision: where we go|[handshake]Business: why and what|[bridge]Technical: how it is built|[chart-bar]Levels: how far we are|[robot]AI and other groups
+C 5-7 | puzzle-piece | The idea in three pieces | An autonomous network needs three pieces. A domain is a part that looks after itself. A closed loop is how it stays on goal. An intent is how you tell it what you want. | A robot vacuum: the room is its area, look-and-clean is its loop, and “clean the kitchen by six” is the wish. | three-pieces manifesto whole-story
+G triple:Domain|is the|system;Closed loop|is the|mechanism;Intent|carries the|wish
+C 7-8 | squares-four | Four tools to steer the change | The project offers four shared tools. Effect numbers show if it pays off. Levels show how far you are. A target architecture shows what to build. A map shows where to begin. | To get fit you need a reason, a scale, a training plan and a calendar. | an-framework
+G hub:[compass]AN framework|[trend-up]Effect numbers|[stairs]Levels|[blueprint]Target architecture|[map-trifold]Map
+C 9-10 | mountains | The road to Level 4 | The road has two parts. From 2025 to 2027, single parts of the network learn to run themselves in 20 valuable scenarios. From 2028 to 2030 these parts learn to work together. | First each player learns the instrument. Then the orchestra plays together. | l4-roadmap agents
+G time:2025 Single domains, 20 scenarios|2027 First part complete|2028 Domains work together|2030 End of the second part
+C 11-15 | users-three | Who does the work | Teams called workstreams each take one topic, such as business, technology, AI or level testing. Other standards bodies join, so that the rules fit together. | Building a house: a plumber, an electrician and a carpenter each do one part, with one shared plan. | an-project multi-sdo
+G hub:[users-three]AN project|[handshake]Business|[bridge]Technical|[brain]AI|[chart-bar]Level tests|[bandaids]Self-healing|[cloud]Computing networks
+C 16-17 | blueprint | Three shelves for all guides | Every guide sits on one of three shelves. Vision says where to go. Business says why and what. Technical says how. | A trip: first dream of the beach, then set the budget, then book the train. | blueprint doc-family
+G stack:[eye]Vision: where to go|[handshake]Business: why and what|[bridge]Technical: how
+C 17-28 | books | The full list | Here is the long list: each guide with its number, its version and a few lines about it. It includes real stories from operators such as China Mobile, AIS, Orange and Telkomsel. | A menu with a short line under each dish. You read the lines, not the whole kitchen book. | operator-cases
+G vs:[book-open]Guides: rules; models; methods|[buildings]Operator stories: what was tried; what worked; what comes next
+C 29-35 | clock-clockwise | What comes next | The last part lists guides that are still being written, for example about AI agents, and the public white papers that began in 2019. | The “coming soon” page of a cinema. | whitepapers
+G flow:[file-text]Published today>[pencil-line]Being written>[megaphone]White papers for everyone
+K It is a map, not a textbook. Use it to choose, then go to the real guide.
+K Three shelves: vision, business, technical.
+K Two steps to Level 4: single parts first (2025–2027), then together (2028–2030).
+F You must read all the guides from the first number to the last.
+T No. Pick your question first. The map then tells you the one or two guides that answer it.
+D IG1218 IG1230 IG1252
+
+#IG1218 | Autonomous Networks – Business requirements and architecture | The why | 3.0.0 | 37 | #C2410C #FFD9BF #3B1705 | handshake
+Q Why should anyone want this, and what must it deliver?
+P It explains the promise to customers, and the work that must run by itself behind the scenes to keep it.
+A Like the owner’s plan for a restaurant: who the guests are, what they expect, and what the kitchen must be able to do.
+say user Maya, I just want it to work. | Maya does not care about boxes. She wants no waiting, no touching and no trouble.
+send user Maya, buildings Operator, heart the promise | The operator promises exactly this. The document calls it Zero-X.
+in buildings Operator, bell takes orders itself, wrench builds itself, bandaids repairs itself | To keep the promise, the work inside must run by itself. That is called Self-X.
+stack handshake Business floor, gear Service floor, hard-drives Resource floor | The work is cut into three floors, so each can run on its own.
+ok user Maya is happy | The promise outside and the work inside belong together.
+G pyr:[heart]Zero-X: what customers feel|[robot]Self-X: work that does itself|[stack]Three floors, four loops|[puzzle-piece]Six key abilities
+C 6-10 | footprints | Start with people, not machines | The method goes from the top down. First collect real user stories, then find the services they need, then the cases, and only then build a common frame. | A good tailor first asks where you will wear the suit. The cutting comes later. | method
+G flow:[user]User stories>[gift]Services>[briefcase]Cases>[squares-four]Common frame
+C 11-13 | sparkle | The promise and the engine | Outside, the customer feels no wait, no touch and no trouble. Inside, the operator serves, fulfils and assures by itself. New ways to earn money come from selling the outcome or opening the platform. | In a good hotel you see calm. Behind the door the staff work like a clock. | zero-x self-x zero-wait zero-touch zero-trouble zero-trust zero-friction sla-trio self-serving self-fulfilling self-assuring roles as-a-service
+G vs:[heart]Outside, Zero-X: no wait; no touch; no trouble|[gear]Inside, Self-X: serve; fulfil; assure
+C 14-18 | film-strip | Seven stories, five services | Five stories come from customers: smart city, smart factory, self-driving vehicles, media, and public safety. Two are about the operator’s own efficiency. They lead to five kinds of service. | Before you open a shop you watch seven typical customers for a day. | user-stories an-services
+G vs:[trend-up]Three services to grow: network services; autonomous ICT; digital enabling|[lightning]Two to save effort: automated operations; agile operations
+C 19-21 | stack | Three floors, four loops | Business, service and resource are three floors. Four loops tie them together. The user loop runs through all of them, like a red thread. | In a restaurant the waiter, the cook and the storeroom each have one job. Your order runs through all three. | three-layers business-layer service-layer resource-layer four-loops user-loop business-loop service-loop resource-loop
+G stack:[handshake]Business: customers, orders|[gear]Service: design, run, check|[hard-drives]Resource: the equipment
+C 22-28 | puzzle-piece | Six abilities you need | The document names six: simple infrastructure, closed loops, domains, intent, Self-X and AI at every level. The simple part comes first, because a fast mess is still a mess. | Before you buy a robot to tidy your room, throw away what you do not need. | six-capabilities domain-principles
+G hub:[puzzle-piece]Six abilities|[broom]Simple infrastructure|[arrows-clockwise]Closed loops|[castle-turret]Domains|[target]Intent|[robot]Self-X|[brain]AI everywhere
+C 29 | toolbox | The toolbox for the change | Four shared elements guide an operator: effect numbers, levels, a target architecture and a map. Then come the operator’s own plan and a fair outside check. | A coach gives you a goal, a scale, a plan and a test day. | an-framework journey
+G steps:[trend-up]Effect numbers|[stairs]Levels|[blueprint]Target architecture|[map-trifold]Map
+C 30-34 | arrows-clockwise | How a service lives | Existing services are improved step by step. New services are designed so that they can run themselves: design with what-if questions, test with surprise failures, then run. | A fire drill: you plan, you practise with a surprise alarm, and then you are ready for a real fire. | design-operate innovative-lifecycle
+G flow:[pencil-ruler]Design: ask “what if?”>[lightning]Test: cause surprise failures>[play]Run: watch and improve
+K Zero-X is what the customer feels. Self-X is what makes it possible.
+K Three floors (business, service, resource) and four loops.
+K Start with user stories and simplify first.
+F This is only a technical plan for engineers.
+T It is the business document. It begins with people and their needs, and only then asks what technology must do.
+D IG1260 IG1230 IG1252
+
+#IG1230 | Autonomous Networks Technical Architecture | The how | 1.1.1 | 90 | #0F766E #BDE8DF #08312D | gear
+Q How does a network that runs itself actually work?
+P It explains each working part: freedom with limits, areas that look after themselves, loops, wishes and AI.
+A Like the big book about how a car works: engine, brakes and steering, each in its own chapter.
+alert hard-hat Sam, bell too many alarms | People cannot steer every part by hand any more.
+in castle-turret One domain, eye notice, brain decide, hand fix | So each part gets a wall around it and a loop inside.
+send user Maya, castle-turret Domain, target a wish | You no longer send commands. You send a wish.
+gauge Machine in control, 60, people set the limits | People keep a slider: how much may the machine decide alone?
+ok shield-check Safe and calm | Trust, safety and security are part of the design, not an extra.
+G hub:[gear]How it works|[scales]Principles|[castle-turret]Domains|[target]Intent|[arrows-clockwise]Loops|[brain]AI|[stairs]Levels
+C 10-20 | wall | The problem and the idea | Networks grew too complex to run by hand. Fixed scripts help, but break at each surprise. The next step is to give a goal and let the system find the way. | Doing the dishes by hand, then a dishwasher with fixed programs, then a helper who sees what is dirty. | complexity abstraction manual-ops automated-ops autonomous-ops autonomous-network four-tech
+G steps:[hand]Manual: people do it|[gear]Automated: steps repeat|[target]Autonomous: goal in, own plan out
+C 21-29 | shield-check | Freedom, trust and safety | A machine can get more or less freedom, like a slider. People keep the final responsibility. The system must explain itself, avoid harm and be costly to attack. | You give a new driver the car key, but also rules, a seat belt and insurance. | autonomy automatic autonomic autonomous ml-trap sliding-autonomy delegation human-on-loop utility trust explainability ai-accidents safety-quadrants bias-privacy security-goal security-functions
+G gauge:Who decides?|person|both|machine@1
+C 30-40 | bridge | How the parts fit | The parts are simple blocks that can be combined. Layers know only each other’s front door. Small translators let old systems join in. | Toy bricks: few shapes, one kind of stud, and you can build a castle. | decoupling service-categories adapters zsm open-api platform
+G flow:[hard-drives]Old system>[translate]Translator>[castle-turret]New domain
+C 41-47 | stairs | How far are you? | The guide describes six levels, 0 to 5. For each task you ask: is it the person, the system, or both? | Learning to swim: the teacher holds you, then only watches, then stays at home. | person-system dikw
+G steps:[user]Person alone|[hand]System helps person|[handshake]Person helps system|[robot]System alone
+C 48-52 | castle-turret | Areas that look after themselves | A domain is a part with a clear wall. Inside, it runs itself. Outside, it shows a menu of services. Domains can sit inside each other or stand side by side. | A flat in a building: you ring the bell. You do not walk in and move the furniture. | domain domain-boundary domain-services nested-domain federated-domain self-healing
+G nest:[buildings]The whole network>[castle-turret]One domain>[arrows-clockwise]Its own loop
+C 53-63 | target | Wishes instead of commands | An intent says what must be true, not how to do it. The guide shows how the word changed since 2015 and why such networks cannot do without it. | “To the airport by five” instead of “turn left, then right”. | intent intent-history
+G vs:[list-numbers]Command: how; one step; for one box|[target]Intent: what; stays valid; for any box
+C 64-71 | arrows-clockwise | Loops that never sleep | Each loop notices, thinks, chooses and acts, then looks again. Loops can be fast or slow, sit inside each other, and be switched on and off. | You ride a bicycle: look, feel, steer, look again, many times a minute. | closed-loop open-loop aade awareness analysis decision execution fast-slow inner-outer slider intervention loop-managed mape-k focale ooda cognitive-loop
+G loop:[eye]Awareness>[magnifying-glass]Analysis>[scales]Decision>[wrench]Execution@Goal
+C 72-80 | brain | Where the intelligence lives | AI sits in three places: the cloud, the management systems and the equipment. Models are trained in a safe area, used in the live network, and trained again when they get worse. | A chef tests a new dish on friends before it goes on the menu. | full-stack-ai sandbox training-inference ml-pipeline model-drift automl federated-learning knowledge ai-uses aiops
+G stack:[cloud]Cloud: learns from much data|[monitor]Management: decides|[cell-tower]Equipment: reacts at once
+C 81-84 | broom | Simpler equipment | Fewer boxes, smaller sites and equipment that can sense its own state. A simple network is easier to run by itself. | A tidy kitchen makes cooking easy, whoever cooks. | simple-infra
+G flow:[package]Fewer boxes>[eye]Equipment that senses>[robot]Easier to run alone
+K A domain hides the inside, a loop keeps it on goal, and an intent tells it the goal.
+K Freedom is a slider. The final responsibility stays with people.
+K AI is a helper inside the loops. It is not the whole idea.
+F Autonomous simply means: a lot of automation.
+T Automation repeats steps that people wrote. Autonomy gets a goal and finds its own way, even in a new situation.
+D IG1218 IG1251 IG1253
+
+#IG1251 | Autonomous Networks Reference Architecture | The blueprint | 1.0.1 | 36 | #2B5FA8 #C9DDF7 #0D2344 | bridge
+Q What are the standard parts, and where do they connect?
+P It is one shared drawing: three floors, a side brain, and nine named places where things connect.
+A Like the drawing of a house that shows every wall socket. Any lamp from any shop will fit.
+alert plug Different plugs, warning nothing fits | If each supplier invents its own connection, nothing fits together.
+stack handshake Business, gear Service, hard-drives Resource | So the drawing begins with three floors.
+send stack Three floors, brain Shared brain, lightbulb knowledge | On the side stands a shared brain that all floors can use.
+many plugs-connected, 9, nine named connections | Nine places have a name: three down, three across, three to the brain.
+ok check-circle Everything fits | Now different suppliers can build parts that work together.
+G stack:[handshake]Business: I1 in, F1 across, K1|[gear]Service: I2 in, F2 across, K2|[hard-drives]Resource: I3 in, F3 across, K3
+C 8-11 | blueprint | A drawing, not a product | It shows parts and connections for any vendor and any technology. You cannot install it. You check your own design against it. | A road atlas does not drive you. But everybody can agree on it. | ref-arch
+G vs:[blueprint]It is: a shared drawing; free of vendors; a way to compare|[package]It is not: a product; one technology; a finished system
+C 12-14 | scales | Seven rules | Separate the floors. Speak in wishes. Close the loop. Build intelligence in. Let domains run alone. Let them work together. Accept that not all are equally far. | House rules on a fridge: short, and valid for everyone. | arch-principles
+G hub:[scales]Seven rules|[stack]Separate floors|[target]Use wishes|[arrows-clockwise]Close loops|[brain]Built-in AI|[castle-turret]Alone inside|[handshake]Together outside|[stairs]Mixed levels
+C 15-17 | list-checks | What it must be able to do | The needs come in three groups: needs of the whole architecture, of the people and companies who use it, and of the domains. | For a new school you ask the city, the pupils and the teachers. | an-consumers arch-requirements
+G tree:[list-checks]Requirements|[bridge]ARC: the architecture|[users]ANC: the users|[castle-turret]DOM: the domains
+C 18-22 | castle-turret | The building blocks | The basic block is the domain. A simple one stands alone. Several can form a bigger one, or work side by side as equals. | One flat, a house with many flats, and a street of houses with a shared party. | atomic-composite federated-domain
+G nest:[buildings]Composite domain>[castle-turret]Atomic domain>[arrows-clockwise]Loop inside
+C 23-25 | brain | Three organs and a side brain | Each floor has the same three organs: one that understands wishes, one that knows, and one that runs the loop. A shared brain trains models for everyone. | Each shop has its own staff. The head office trains them all. | function-blocks domain-intelligence site-intelligence ki-plane
+G hub:[stack]In each floor|[target]IM: understands wishes|[lightbulb]DI: knows|[arrows-clockwise]CLM: runs the loop|[brain]Shared brain helps
+C 25-27 | plugs-connected | Nine connections | I1 to I3 carry wishes down. F1 to F3 join neighbours on the same floor. K1 to K3 join each floor to the shared brain. | In a house: stairs, doors between rooms, and one power line to each floor. | reference-points i-points f-points k-points
+G table:Letter,Direction,It carries|I1 I2 I3,down,wishes and reports|F1 F2 F3,across,help between equals|K1 K2 K3,to the brain,samples and models
+C 28 | globe | How it fits other standards | The drawing can be laid over other frameworks, such as ETSI ZSM. The same floors and domains appear there under other names. | A “lift” and an “elevator”: two words, one machine. | gana zsm
+G flow:[bridge]This drawing>[equals]Same parts, other names>[globe]ETSI ZSM
+C 29-33 | path | One wish travels through it all | The document follows one wish in 30 steps: down three floors, into action, and back up with a report. | You order a cake. The note goes to the kitchen, then to the storeroom. The cake and the bill come back. | call-flow
+G seq:Business,Service,Resource|Business>Service wish|Service>Resource smaller wish|Resource>Service report|Service>Business report
+K Three floors, one shared brain, nine connections.
+K I goes down, F goes across, K goes to the brain.
+K It is a drawing for comparing. Nobody can buy or install it.
+F If you follow this drawing, you must buy from one supplier.
+T It is the opposite. Named connections let parts from many suppliers fit together.
+D IG1230 IG1218 IG1253
+
+#IG1253 | Intent in Autonomous Networks | The wish | 1.3.0 | 104 | #7A3E9D #E8D2F3 #2C1240 | target
+Q How do I tell a machine what I want, without telling it how?
+P It explains the wish: what it is, who asks, who delivers, how it travels, and how it is written.
+A Like ordering in a restaurant. You say what you want, the kitchen decides how, and the waiter tells you when it is ready.
+say user Maya, Smooth video for 500 guests, please. | Maya says what she needs. She names no box and no setting.
+send user Owner, robot Handler, target the wish | One side owns the wish. The other side handles it.
+pick path way A, path* way B, path way C | The handler is free to choose the best way.
+send robot Handler, user Owner, file-text report | It reports back: is the wish met or not?
+ok target Met until you remove it | A wish stays valid. It is not a one-time order.
+G flow:[user]Someone needs something>[target]The wish is written>[robot]A handler works on it>[file-text]A report comes back
+C 12-17 | question | Why wishes? | With fixed rules, people must write a new rule for each new situation. Even a machine that learned from examples only copies what people marked as good. A wish lets the system adapt by itself. | A child who learned “stop at red” is lost when the light is broken. A child who learned “be safe” is not. | old-interfaces
+G steps:[hand]People do it|[gear]Rules do it|[target]Wishes guide it
+C 18-20 | target | What it is, and what it is not | An intent is the full statement of what is expected: requirements, goals and limits. It is not a rule, not a process and not a start button. | “I want to be warm” is a wish. “Switch on heater 2” is a command. | intent intent-history not-policy
+G vs:[list-numbers]Policy: if this, do that; one reaction|[target]Intent: this must be true; any way is fine
+C 21-23 | check-square | Marks of a good wish | It says what, not how. It can be added to other wishes. It stays until removed. It works with any supplier. It can be measured. | “Dinner at seven, no nuts” is good. “Something nice” cannot be checked. | intent-properties persistent portable measurable composable
+G hub:[target]Good wish|[flag-checkered]Says what|[plus]Can be added|[clock]Stays valid|[package]Fits any supplier|[ruler]Can be measured
+C 24-32 | list-checks | What can you wish for? | Almost anything: a contract, a service, the behaviour of equipment, the rules of a regulator, a margin, even how the system itself should behave. | At home you wish for dinner, for quiet after ten, and for a low power bill. | specific-agnostic behaviour-intent margin-intent intent-layers sla
+G stack:[handshake]Business wish: contract, margin|[gear]Service wish: speed, delay|[hard-drives]Resource wish: the slice, the function
+C 33-36 | users | Two sides of every wish | An intent manager is the part that deals with wishes. It can own a wish, handle one, or do both. A chain of them carries a need through the network. | A builder takes your order, then orders windows from someone else. | imf range-of-states
+G flow:[user]Owner>[robot]Handler, and owner of the next>[robot]Next handler
+C 37-39 | arrows-clockwise | The five steps of a wish | Notice a need. Check what is possible. Write it down. Send it. Live with it. The last step is the longest. | Planning a holiday: feel tired, look at prices, choose, book, enjoy. | intent-lifecycle detection investigation definition distribution operation terminal-instrumental
+G flow:[eye]Detection>[magnifying-glass]Investigation>[pen-nib]Definition>[paper-plane-tilt]Distribution>[play]Operation
+C 40-47 | identification-card | Who does what | Each wish has one owner and one handler. A chart shows who works, who answers for it, who is asked and who is told. A machine can do the work. Only a person or company can answer for it. | In a school play: one director, one actor for each role, and parents who are told the date. | raci intent-owner intent-handler one-one beneficiaries
+G table:Letter,Question,Can it be a machine?|R,Who does it?,yes|A,Who answers for it?,no|C,Who is asked?,yes|I,Who is told?,yes
+C 48-55 | chat-text | The words between them | Three messages are a must: set, remove and report. Others are extra: try it first, ask for the best you can get, or ask which result is nicer. | At the baker’s: “one cake, please”, “cancel it”, “it is ready”. And sometimes: “what is the biggest you can do?” | set-remove-report probe best judge preference producer-consumer
+G seq:Owner,Handler|Owner>Handler set|Handler>Owner report|Owner>Handler remove|Handler>Owner final report
+C 56-64 | books | Words that machines share | Wishes are read by machines, not by people. So the words must have one exact meaning. The guide uses facts in threes and an agreed dictionary. | “Football” means two different games. Two machines may not guess which one. | rdf triple owl ontology class-property open-world uml-vs-owl inference iri turtle
+G triple:Slice|has delay below|10 ms;Slice|serves|Stadium;Stadium|is a|Place
+C 65-76 | puzzle-piece | Many dictionaries, one core | Nobody can write one dictionary for everything. So there is a small core that all must know. Each field adds its own words. | Doctors and cooks both speak English. Each also has special words. | model-federation extension-model information-model
+G venn:[cell-tower]Radio words|[cloud]Cloud words|Core words
+C 77-80 | infinity | Loops around the manager | One loop runs between owner and handler. One runs inside the manager. Others run to the things it controls. Very fast control stays with special controllers. | A coach talks to the club, thinks alone, and guides the players. The players react to the ball alone. | three-manager-loops
+G nest:[handshake]Loop with the owner>[brain]Loop inside the manager>[lightning]Fast loops of the equipment
+C 81-88 | translate | Human language at the edge | People may speak in their own words. An interpreter at the edge turns them into the exact form. Inside the network only the exact form is used. | At a big meeting you may speak your own language. The interpreter sits at the door, not in every seat. | natural-language intent-conflict
+G flow:[chat-text]“Make the video smooth”>[translate]Interpreter>[target]Exact wish
+K An intent says what must be true. It never says how.
+K One owner, one handler. Set, remove, report.
+K It stays valid until the owner removes it.
+F An intent is just a friendly sentence that you type to a chatbot.
+T A sentence can be the start. But machines exchange an exact, checkable form, so that both sides understand the same.
+D IG1253A IG1253D TR292
+
+#IG1253A | Intent Modeling | The pen | 1.0.0 | 25 | #A8325E #F8D0DE #3B0D1F | pen-nib
+Q What do I write inside a wish?
+P It shows how to fill in a wish: a box of expectations, each saying about what, and what exactly.
+A Like the order form of a cake shop: which cake, how big, what must not be in it, when and where.
+say user Maya, A good line for my shop. | “Good” is too vague. A machine cannot check it.
+in package One wish, gift deliver a line, ruler delay under 25, megaphone report each hour | So the wish becomes a box with small, clear expectations.
+send target Expectation, magnifying-glass Check, ruler a number | Each one can be checked alone, because it has a target and a value.
+ok file-text Now it is exact | The report later has the same shape as the wish.
+G tree:[package]Intent|[gift]Expectation: what must exist|[ruler]Expectation: how good it must be|[megaphone]Expectation: when to report|[globe]Context: when it applies
+C 8-9 | package | The box and its parts | An intent is a box. Inside are expectations. Each has a target, which says about what, and params, which say what exactly. A context can say when it counts. | “The cake (target) must be for 20 people (params), if it rains (context).” | common-model expectation target-params placeholder context
+G triple:Intent|has|expectation;Expectation|has a|target;Expectation|has|params
+C 10-17 | squares-four | The kinds of expectation | There is a small set: deliver something, limit a value, place it, keep things together or apart, share or not, connect, and report. | Moving house: bring the sofa, no scratches, into the living room, not next to the heater, and call me when done. | delivery-exp property-exp min-max allocation-exp coexistence-exp sharing-exp connection-exp reporting-exp
+G hub:[package]Kinds|[gift]Deliver|[ruler]Limit|[map-pin]Place|[users]Together|[share-network]Share|[plugs-connected]Connect|[megaphone]Report
+C 18-20 | file-text | The mirror | The report has the same shape as the wish. Empty names are filled with the real thing, and wanted values with measured ones. | You order “a table for four”. The note comes back: “table 7, four chairs”. | mirror-report
+G vs:[target]The wish: any slice; delay at most 25|[file-text]The report: slice 0001; delay 18
+C 21-23 | code | A complete example | The last pages show one full wish: an app for a factory and the network slice that connects it. It has limits for delay, loss, speed and availability, and an hourly report. | A filled-in form at the town hall, hanging next to the empty ones. | 
+G nest:[package]One wish>[cloud]An app in the cloud>[path]A slice that connects it>[ruler]Limits and an hourly report
+K A wish is a box of expectations.
+K Target says about what. Params say what exactly.
+K The newer TR290 documents replace this model. The idea stays the same.
+F One wish can hold only one requirement.
+T It can hold many. In the example, one wish has about ten expectations.
+D IG1253 TR290B TR292
+
+#IG1253D | Intent Manager Capability Profiles | The contacts | 1.0.0 | 32 | #3F6B2A #D3EBC2 #142A0B | address-book
+Q Who can handle my wish, and what do they understand?
+P It gives every intent manager one clear area and a business card, and puts all cards into one address book.
+A Like the contacts in your phone: name, job, address, and which languages the person speaks.
+think user Owner, Who can do this for me? | The wish is ready. But who can handle it?
+send identification-card Business card, address-book Registry, tray-arrow-down register | Each manager puts a card in the address book.
+send user Owner, address-book Registry, magnifying-glass who does radio? | The owner searches the book.
+ok identification-card Found the right one | The card shows the area, the address and the words it knows.
+G flow:[robot]Manager>[identification-card]Its card>[address-book]Registry>[user]Owner finds it
+C 10-14 | map-trifold | One area, one manager | Each manager is in charge of one clear area. Areas do not overlap, so two managers never pull at the same thing. | In a team each player has a position. Two goalkeepers would only collide. | intent-scope
+G vs:[check-circle]Clear areas: radio has one manager; cloud has another|[x-circle]Overlap: two managers; two orders; a fight
+C 15 | identification-card | What the card says | The card lists the area, the address, the roles, the optional messages it can use and the vocabularies it knows. | “Plumber, north side, speaks Spanish and English, also works at night.” | capability-profile
+G hub:[identification-card]Profile|[map-pin]Address|[map-trifold]Area|[user]Roles|[chat-text]Messages|[books]Vocabularies
+C 16-17 | address-book | Put in, look up | The registry has two doors. At one, managers hand in their cards. At the other, anyone can search. Cards may change, so look again from time to time. | A phone book that corrects itself when someone moves. | registry sparql
+G seq:Manager,Registry,Owner|Manager>Registry here is my card|Owner>Registry who does radio?|Registry>Owner this one
+C 18-28 | list-checks | “I know all of it, except …” | A card can say that a vocabulary is fully known, with a few exceptions. Or only partly known, with a list of the known words. | “I eat everything except fish.” Or: “I eat only bread and cheese.” | model-support
+G vs:[check-circle]Full: everything; minus a short list|[list-checks]Partial: nothing; plus a short list
+K One area, one manager, no overlap.
+K The card says where, what and in which words.
+K The registry has two doors: hand in and look up.
+F There must be a central boss who sends each wish to the right place.
+T No boss is needed. The registry is only an address book. The owner looks there and then talks to the manager directly.
+D IG1253 TR292 IG1251
+
+#TR292 | TM Forum Intent Ontology (TIO) | The dictionary | 3.6.0 | 15 | #0369A1 #C4E6F8 #06283D | books
+Q Where do all the words of a wish come from?
+P It is the table of contents of the shared dictionary in which wishes and reports are written.
+A Like the shelf of dictionaries in a library: one for everyday words, others for numbers, time or law.
+pick chat-text delay?, chat-text latency?, chat-text lag? | Three companies use three words for the same thing.
+send books One dictionary, robot Both machines, chat-text one word | So both sides use the words of one dictionary.
+in books TIO, book core words, ruler numbers, clock time | It is a family of small books, one for each kind of word.
+ok handshake Same words, same meaning | Now a wish means the same on both sides.
+G tree:[books]TIO|[book]TR290: the core words|[puzzle-piece]TR291: extra words|[toolbox]TR292: base words, numbers, logic|[list-checks]TR299: rules for good wishes
+C 6-8 | puzzle-piece | A core and extras | Every system must know the core. Extras are free to choose. Two systems talk only with words that both know. No central boss is needed. | Tourists from two countries meet and use the 500 English words they both know. | tio-family tmf921
+G venn:[robot]System A|[robot]System B|Shared words
+C 9 | number-square-three | Reading the version number | It has three numbers. The first may break old things. The second adds things. The third only makes the text clearer. | A new house, a new room, a fresh coat of paint. | tio-version
+G flow:[house]3: a new house>[door-open]6: a new room>[paint-brush]0: fresh paint
+C 10-11 | books | The books on the shelf | The base series has books for management, states, functions, quantities, logic, sets, metrics, maths and security. The core has one book for wishes and one for reports. | A cookbook series: soups, breads, cakes. You take down only the one you need. | metric
+G stack:[puzzle-piece]Extras: validity, trying, preference|[book]Core: wish and report|[toolbox]Base: numbers, logic, sets, metrics
+C 14-15 | text-aa | The short codes | A code before the colon shows which book a word comes from: icm for the core, met for metrics, quan for quantities, log for logic. | Phone numbers: the first digits tell you the country. | tio-prefixes
+G table:Code,Book|icm,core words|imo,intent management|met,metrics|quan,quantities|log,logic|t,time
+K TIO is one dictionary made of many small books.
+K The core is a must. The extras are free.
+K The code before the colon tells you the book.
+F Every company must learn the whole dictionary.
+T Only the core is a must. For the rest, two systems use the words that both of them know.
+D IG1253 TR290B IG1253A
+
+#TR290B | Intent Common Model – Intent Reporting | The answer | 3.6.0 | 28 | #B0413E #FAD3CC #3C0F0E | file-text
+Q How does the owner learn if the wish came true?
+P It describes the report: the verdict, the reasons and the measured values, in the same shape as the wish.
+A Like a school report: passed or not, each subject with its mark, the date, and a short comment.
+send robot Handler, user Owner, file-text report | The handler writes. The owner does not need to ask.
+equals wanted under 10 + measured 8 = met | It puts the wish next to the real value.
+pick check-circle* compliant, warning degraded | Then it gives a clear verdict for the whole wish.
+alert bell It got worse, file-text new report | If something changes, a new report goes out at once.
+ok user Owner knows | No guessing. The owner can act or relax.
+G tree:[file-text]Intent report|[check-circle]Verdict: compliant or degraded|[list-checks]One report for each expectation|[ruler]Measured values|[clock]Number and time
+C 6-12 | tree-structure | The same shape as the wish | A report has a part for the wish, one for each expectation and one for each condition. Each part says which part of the wish it is about, and where its verdict comes from. | In a corrected test, each answer has its own tick or cross. | reporting blank-node
+G vs:[target]Wish: expectation 1; expectation 2; condition|[file-text]Report: result 1; result 2; true or false
+C 13-15 | funnel | What goes in | The wish itself says what should be in the report. Only things with a name can appear. The rest is left out. | You ask the baby-sitter: “Tell me about dinner and sleep”. You do not get a list of every toy. | report-scope
+G flow:[list-checks]Everything in the wish>[funnel]What you asked to hear>[file-text]The report
+C 16-20 | check-circle | Verdict, reason, state | Each part gets true or false, and can carry a reason. The whole wish is compliant or degraded. A number and a time put reports in order. | A parcel message: “Delivered. Tuesday, 10:42. Message 3.” | result-flag report-number handling-state update-state
+G table:Line,Example|Number,3|Time,Tuesday 10:42|Verdict,compliant|Update,none running
+C 20-22 | stack | Many targets, different results | If a thousand sites do well, the report just counts them. If some fail, it splits into groups, so you can see which ones. | “28 pupils passed. These two need help.” | target-report
+G tree:[cell-tower]1,000 sites|[check-circle]998 are fine: only counted|[x-circle]2 are not: listed by name
+C 22-24 | bell | News and numbers | A report can come at fixed times or when something happens, such as “accepted” or “got worse”. It can also show the last measured value as proof. | A weather app: a forecast each morning, and an alarm when a storm comes. | report-events observation
+G vs:[clock]At fixed times: each hour; each day|[bell]When it happens: accepted; got worse; fine again
+C 26 | globe | When the conditions change | If a wish counts only in some situations, the report can say if that situation is true now. | “The rain plan is not in use today. It is sunny.” | context
+G flow:[cloud-rain]If it rains>[question]Is it raining now?>[file-text]The report tells you
+K The report is a mirror: same shape, real values.
+K One failed expectation is enough for “degraded”.
+K Reports come by themselves, by the clock or by an event.
+F A report only comes when the owner asks for it.
+T The handler sends it by itself. The wish says when: at fixed times, or when something happens.
+D IG1253A TR292 IG1253
+
+#IG1252 | Autonomous Networks Levels Evaluation Methodology | The scale | 1.2.0 | 54 | #B7791F #FCE3B4 #3D2806 | scales
+Q How far are we, and what should we fix next?
+P It shows how to give an honest score from 0 to 5: cut the work into tasks, score each, and add them up.
+A Like a school report. Not “she is smart”, but a mark for each subject, and a hint about where to practise.
+say buildings Company, Our network is smart! | Anyone can say that. But how smart?
+split file-text One job, eye notice, magnifying-glass find the cause, wrench repair | Cut the job into small tasks.
+climb robot Repair task, 3, L0, L1, L2, L3, L4, L5 | Give each task its own step.
+alert warning Lowest score, wrench fix this first | The lowest task shows what to improve next.
+ok chart-bar A fair number | Now you can compare, and prove that you got better.
+G flow:[target]Choose what to test>[scissors]Cut into tasks>[stairs]Score each task>[calculator]Add up>[wrench]Fix the lowest
+C 7-9 | question | Why measure at all | Without a scale nobody knows what to improve. The method looks at three things: the effect for the business, how mature the technology is, and how well the equipment loop runs alone. | A doctor asks how you feel, looks at your blood test, and then checks your heart. | eval-parts kei
+G hub:[scales]Three views|[trend-up]Business effect|[gear]Mature technology|[arrows-clockwise]Equipment loop
+C 10-13 | stairs | The six levels | From 0, where people do all, to 5, where the system does all. The system takes over in a fixed order: doing, watching, thinking and choosing, and last of all the wish. | Learning to cook: first you stir, then you watch the pot, then you choose the dish. | levels l0 l1 l2 l3 l4 l5 takeover-order level-matrix level-tech level-interface resource-by-level
+G table:Task,0,1,2,3,4,5|Do,P,PS,S,S,S,S|Watch,P,P,PS,S,S,S|Analyse,P,P,P,PS,S,S|Decide,P,P,P,PS,S,S|Wish,P,P,P,P,PS,S
+C 14-15 | crosshair | What exactly do we test? | Choose three things: which service, which network, and which kind of work. Then score and draw conclusions. | Not “is this car good?”, but “how good are the brakes on a wet road?” | eval-steps eval-object
+G flow:[crosshair]Choose>[stairs]Score>[lightbulb]Conclude
+C 16-36 | scissors | Six kinds of work, cut into tasks | The work of an operator has six flows: planning, building, providing, repairing, improving and keeping the list of equipment. Each is cut into small tasks. | Running a bakery: plan, build the oven, serve, repair, improve the recipe, count the flour. | six-flows task-decomposition fault-tasks
+G hub:[path]Six flows|[calendar]Planning|[hard-hat]Deployment|[gift]Providing|[wrench]Maintenance|[trend-up]Optimisation|[list-checks]Inventory
+C 36-39 | ruler | The smallest thing you score | A task is still too wide. So you look at one concrete case, for example one kind of fault in one kind of network, and give it a score from 1.0 to 5.0. | You do not grade “sport”. You grade the 100-metre run. | task-context
+G nest:[path]Flow: repair>[list-checks]Task: find the cause>[crosshair]Case: broken cable in radio
+C 40-50 | calculator | A worked example | The guide scores fault repair in full and shows two ways to add up. One takes a weighted average. The other starts at the level that all tasks reach and adds a bit for the better ones. | Two ways to rate a team: by the average player, or by the weakest player plus a bonus. | weighted-average base-extra scenario-rules gap-analysis
+G vs:[calculator]Average: smooth; shows small steps; can hide a weak task|[stairs]Base plus extra: strict; the weakest task counts; example 2.6
+C 51 | brain | From data to wisdom | The last page explains the ladder behind the levels: from raw data, to information, to knowledge, to wisdom. | 38 is data. “38 degrees” is information. “That is a fever” is knowledge. “Stay in bed” is wisdom. | dikw
+G pyr:[sparkle]Wisdom|[lightbulb]Knowledge|[chat-text]Information|[number-circle-one]Data
+K A level belongs to one job in one place, never to a whole company.
+K Order of the handover: do, watch, think and choose, wish.
+K The lowest score is the most useful one. It tells you what to fix.
+F A company can simply say: “We are Level 4.”
+T A level is only true for one scenario. Ask at once: Level 4 for which work, in which network?
+D IG1218 IG1230 IG1260
