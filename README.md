@@ -1,0 +1,35 @@
+# Autonomous Networks Atlas
+
+A visual walk through Autonomous Networks, from first principles to Level 4. It is an installable web app for iPhone and works offline.
+
+**Open it:** https://amilawjsr.github.io/autonomous-networks-atlas/
+
+## Install on iPhone
+
+1. Open the link in **Safari**.
+2. Tap **Share**, then **Add to Home Screen**, then **Add**.
+3. Start learning from the new icon. The installed app keeps its own progress, separate from Safari.
+
+## What is inside
+
+- **16 places, 229 ideas.** Each idea has a definition, a diagram, a reason to exist, a memory picture, a comparison, an example, deeper facts, a common mistake and links to related ideas.
+- **Step-by-step walk** with quick checks, look-backs at earlier places and a gate test (80%) after each place. Nothing is locked.
+- **10,449 question cards**, generated on the device from the hand-written knowledge base. New cards always come first.
+- **Exploration map** and scores per place, spaced reviews, mixed exams, and recall from memory.
+- Progress stays on the device. Backups can be saved and loaded.
+
+## Build
+
+```bash
+npm install
+npm test
+npm run build
+```
+
+Plain JavaScript, no framework. `src/content/` holds the knowledge, `src/bank.js` makes the questions, `src/diagram.js` draws the diagrams. The built files are committed, so GitHub Pages can serve the folder as it is.
+
+## Sources and credits
+
+An unofficial study guide written in original words, based on TM Forum IG1218, IG1230, IG1251, IG1252, IG1253, IG1253A, IG1253D, IG1260, TR290B and TR292. It is not affiliated with or endorsed by TM Forum, and the documents themselves are not included. Memory pictures and comparisons are inventions to help you remember.
+
+Icons: [Phosphor](https://phosphoricons.com) (MIT). Fonts: Bricolage Grotesque and Figtree (SIL Open Font License).

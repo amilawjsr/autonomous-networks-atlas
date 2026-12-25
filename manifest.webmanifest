@@ -1,0 +1,2 @@
+{ "id": "./", "name": "Autonomous Networks Atlas", "short_name": "AN Atlas", "description": "A visual walk through Autonomous Networks, from first principles to Level 4.", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#eef3f0", "theme_color": "#eef3f0",
+  "icons": [ { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ] }

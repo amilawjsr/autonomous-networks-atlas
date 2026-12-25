@@ -1,0 +1,17 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { existsSync } from 'node:fs';
+import { STAGES, CONCEPTS } from '../src/content/index.js'; import { bank, mask } from '../src/bank.js'; import { parse } from '../src/dsl.js';
+const icon = i => existsSync(new URL(`../node_modules/@phosphor-icons/core/assets/duotone/${i}-duotone.svg`, import.meta.url));
+test('concepts are complete, unique and use real icons', () => {
+  assert.equal(new Set(CONCEPTS.map(c => c.id)).size, CONCEPTS.length); assert.equal(new Set(CONCEPTS.map(c => c.t)).size, CONCEPTS.length); const bad = [];
+  for (const c of CONCEPTS) { for (const k of 't i d y m a e f s g'.split(' ')) if (!c[k]) bad.push(c.id + ' lacks ' + k); if (c.x.length < 1) bad.push(c.id + ' facts'); if (!icon(c.i)) bad.push(`${c.id} icon ${c.i}`);
+    for (const m of c.g.matchAll(/\[([a-z0-9-]+)\]/g)) if (!icon(m[1])) bad.push(`${c.id} diagram icon ${m[1]}`);
+    const g = parse(c.g); for (const n of g.nodes || []) if (!n.t) bad.push(c.id + ' empty node'); if (g.type === 'table') for (const r of g.rows) if (r.length !== g.head.length) bad.push(c.id + ' table row ' + r[0]);
+    if (g.type === 'triple') for (const r of g.rows) if (r.length !== 3) bad.push(c.id + ' triple');
+    const w = c.t.replace(/^The /, '').toLowerCase(); if (c.d.toLowerCase().includes(w)) bad.push(`${c.id} definition contains its own term`); }
+  for (const s of STAGES) if (!icon(s.icon)) bad.push(s.id + ' icon'); assert.deepEqual(bad, []); });
+test('the bank has 10,000+ unique, valid cards', () => { const b = bank(), kinds = {}; const bad = [];
+  assert.equal(new Set(b.map(c => c.id)).size, b.length); for (const c of b) { kinds[c.k] = (kinds[c.k] || 0) + 1; if (!(c.s >= 0 && c.s < 16)) bad.push(c.id + ' stage');
+    if (c.k === 'mc' || c.k === 'tf') { if (new Set(c.o.map(x => x.toLowerCase())).size !== c.o.length || !(c.a >= 0 && c.a < c.o.length)) bad.push(c.id + ' options ' + c.o); } }
+  assert.deepEqual(bad, []); assert.equal(new Set(b.map(c => [c.q, c.ctx, c.k, ...(c.o || c.seq || c.pairs)].join('|'))).size, b.length); console.log(b.length, kinds); assert.ok(b.length >= 10000, String(b.length)); });
+test('clues do not give the answer away', () => { const leak = bank().filter(c => c.c && c.k === 'mc' && /:(def|pic|ana|ex|why|his|x\d)$/.test(c.id) && c.ctx.toLowerCase().includes(c.o[c.a].toLowerCase())); assert.deepEqual(leak.map(c => c.id), []); });
+test('one prompt never has two different right answers', () => { const m = new Map(), bad = []; for (const c of bank()) if (c.k === 'mc' && c.ctx && !/:(nx|pv|vs|ln|hb|od|tx|tb|tr|sq|tp)/.test(c.id)) { const k = c.q + c.ctx, v = c.o[c.a]; if (m.has(k) && m.get(k) !== v) bad.push([c.id, k]); m.set(k, v); } assert.deepEqual(bad, []); });

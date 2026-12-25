@@ -1,0 +1,7 @@
+// Finds the page in the source document that best matches each concept, so the app can say "around page N". Needs the private text; only page numbers are written.
+import { readFileSync, writeFileSync } from 'node:fs'; import { CONCEPTS } from '../src/content/index.js';
+const dir = process.argv[2], docs = {}, tok = s => (s.toLowerCase().match(/[a-z0-9]{3,}/g) || []).map(w => w.replace(/(ing|ed|es|s)$/, ''));
+const load = d => docs[d] ||= (() => { const p = readFileSync(`${dir}/${d}.r`, 'utf8').split(/\[p(\d+)\]/).slice(1), pages = []; for (let i = 0; i < p.length; i += 2) pages.push({ n: +p[i], w: tok(p[i + 1]), raw: p[i + 1].toLowerCase() }); const df = {}; pages.forEach(x => new Set(x.w).forEach(w => df[w] = (df[w] || 0) + 1)); return { pages, df }; })();
+const out = {}; for (const c of CONCEPTS) { const { pages, df } = load(c.s), q = [...new Set(tok([c.t, c.t, c.d, ...c.x].join(' ')))], term = c.t.toLowerCase().replace(/^the /, ''); let best = [0, 0];
+  for (const p of pages.filter(p => p.n > 6)) { const L = p.w.length; let s = p.raw.includes(term) ? 4 : 0; for (const w of q) { const f = p.w.filter(x => x === w).length; if (f) s += Math.log(1 + pages.length / df[w]) * f * 2.2 / (f + 1.2 * (.3 + .7 * L / 400)); } if (s > best[0]) best = [s, p.n]; } out[c.id] = best[1]; }
+writeFileSync('src/content/pages.js', 'export const PAGES = ' + JSON.stringify(out) + ';\n'); console.log(Object.keys(out).length);
