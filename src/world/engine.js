@@ -1,11 +1,11 @@
 // The 3D stage: one renderer, one camera, one scene at a time.
 import * as T from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'; import { Kit, C } from './kit.js'; import { SCENES, use } from './scenes.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'; import { Kit, C } from './kit.js'; import { SCENES, use } from './scenes.js'; import { SCENES2, use2 } from './scenes2.js';
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const FMAX = 760;
 
 export function createWorld(canvas, layer, { onPick, onZoom = () => {}, name = () => '', data }) {
-  use(data);
+  use(data); use2(data); const ALL = { ...SCENES }; for (const [n, f] of Object.entries(SCENES2)) ALL[n] = k => (f(k), k);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); R.setClearColor(0, 0); R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.06; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(36, 1, .1, 200); scene.fog = new T.Fog(0x0a171c, 26, 70);
@@ -19,14 +19,16 @@ export function createWorld(canvas, layer, { onPick, onZoom = () => {}, name = (
 
   let cur = null, beat = null, old = [], W = 1, H = 1, ins = { t: 0, r: 0, b: 0, l: 0 }, insT = ins, running = false, raf = 0, last = 0, time = 0, spin = true, tags = [], dets = [], dpr = Math.min(2, devicePixelRatio || 1), hotTag = null;
   const view = { az: .5, el: .4, d: 16, x: 0, y: 0, z: 0 }, goal = { ...view }, user = { az: 0, el: 0, z: 1, zt: 1, vx: 0, x: 0, y: 0, xt: 0, yt: 0 }, lead = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); lead.setAttribute('class', 'leads'); layer.append(lead);
-  const cache = {}, make = n => cache[n] ||= SCENES[n](new Kit(n));
+  const cache = {}, make = n => cache[n] ||= (n.startsWith('tree:') && trees(n), ALL[n.split(':')[0]](new Kit(n))), seenT = [];
+  // Only the last few document trees stay in memory.
+  const trees = n => { seenT.push(n); if (seenT.length > 4) { const o = seenT.shift(), k = cache[o]; if (!k || k === cur || old.includes(k)) return; k.root.traverse(q => { for (const m of q.material ? [q.material].flat() : []) m.map?.dispose(); }); delete cache[o]; } };
 
   function go(b) { // b: one step of a chapter
     const k = make(b.s), fresh = cur !== k; beat = b;
     if (fresh) { if (cur) { cur.bye = 1; if (!old.includes(cur)) old.push(cur); } old = old.filter(x => x !== k); cur = k; k.bye = 0; k.age = 0; scene.add(k.root); if (still.matches) k.enter = 1; for (const p of Object.values(k.parts)) { p.v = Math.min(p.v, .02); } }
-    if ('focus' in b) k.focus(b.focus);
+    k.prep?.(b); if ('focus' in b) k.focus(b.focus);
     const show = b.only ? new Set(b.only) : b.show === undefined ? null : new Set(b.show.split(' ')), dim = b.dimx ? new Set(Object.keys(k.parts).filter(n => !b.dimx.includes(n))) : new Set((b.dim || '').split(' ')), flow = new Set((b.flow || '').split(' ')); let i = 0;
-    for (const [n, p] of Object.entries(k.parts)) { const on = !show || show.has(n) || show.has(p.group); p.tv = on ? 1 : 0; p.to = dim.has(n) || dim.has(p.group) ? .22 : 1; const lay = b.layout || (W < 700 && k.layouts?.slim ? 'slim' : ''), m = b.p?.[n] || (lay && k.layouts?.[lay][n]) || p.base; p.tp.set(m[0], m[1], m[2]); p.ts = b.z?.[n] || 1; p.wait = on && p.v < .5 ? Math.min(.9, (fresh ? .35 : 0) + i++ * .045) : 0; }
+    for (const [n, p] of Object.entries(k.parts)) { const on = !show || show.has(n) || show.has(p.group); p.tv = on ? 1 : 0; p.to = dim.has(n) || dim.has(p.group) ? .22 : 1; const lay = b.layout || (W < 700 && k.layouts?.slim ? 'slim' : ''), m = b.p?.[n] || (lay && k.layouts?.[lay][n]) || p.base; p.tp.set(m[0], m[1], m[2]); p.ts = b.z?.[n] || m[3] || 1; p.wait = on && p.v < .5 ? Math.min(.9, (fresh ? .35 : 0) + i++ * .045) : 0; }
     for (const [n, f] of Object.entries(k.flows)) f.ta = flow.has(n) || flow.has(f.group) ? 1 : 0;
     k.mode = b.mode; k.set?.(b.mode, b);
     Object.assign(goal, { az: b.az ?? .5, el: b.el ?? .38, el0: b.el ?? .38, r: b.r ?? 5, h: b.h ?? (b.r ?? 5) * .72, x: b.at?.[0] ?? 0, y: b.at?.[1] ?? 0, z: b.at?.[2] ?? 0 }); if (b.focus) { const q = k.wpos[b.focus]; Object.assign(goal, { x: q[0], y: q[1], z: q[2], az: Math.atan2(q[0], q[2]) }); } spin = !b.still; if (b.near) { const v = V(), q = k.tags[b.near]; if (q) { q.at(v); Object.assign(goal, { x: v.x, y: v.y - 1, z: v.z }); } } home(); hotTag = null; layer.classList.remove('spot'); clearDet(); fit(); label(b); if (still.matches) Object.assign(view, goal);
@@ -60,7 +62,7 @@ export function createWorld(canvas, layer, { onPick, onZoom = () => {}, name = (
   const mk = (d, text, cls, wait) => { const el = document.createElement(d.go ? 'button' : 'span'); el.className = cls; el.style.setProperty('--c', '#' + new T.Color(d.c || '#fff').getHexString()); el.textContent = text; if (d.go) el.onclick = e => { if (!e.detail || moved < 9) onPick(d.go); }; layer.append(el); const ln = document.createElementNS('http://www.w3.org/2000/svg', 'path'); lead.append(ln); setTimeout(() => el.classList.add('in'), wait); return { d, el, ln, w: 0, x: 0, y: 0, first: true }; };
   function label(b) {
     tags.forEach(t => { t.el.classList.remove('in'); setTimeout(() => t.el.remove(), 250); }); lead.innerHTML = ''; const list = (b.tags || '').split(' ').filter(Boolean);
-    tags = list.map((n, i) => { const d = cur.tags[n]; if (!d) { console.warn('no tag', n); return null; } const text = b.say?.[n] || d.text, t = mk(d, text, 'tag' + (text.length < 3 ? ' sm' : '') + (d.pin ? ' pin' : ''), 420 + i * 90); t.n = n; return t; }).filter(Boolean);
+    tags = list.map((n, i) => { const d = cur.tags[n]; if (!d) { if (!cur.name.endsWith(':s')) console.warn('no tag', n); return null; } const text = b.say?.[n] || d.text, t = mk(d, text, 'tag' + (text.length < 3 ? ' sm' : '') + (d.pin ? ' pin' : ''), 420 + i * 90); t.n = n; return t; }).filter(Boolean);
   }
   const tmp = V(), up = V(0, 1, 0);
   /* Labels. Each one tries places around its point and takes the best: not on another label, not on a picture or on written text, and close to its point.

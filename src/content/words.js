@@ -1,5 +1,6 @@
 // Extra words that are not one of the 229 ideas: everyday network terms, abbreviations, new things and message formats.
 // p plain meaning, n what it is not, o where the word comes from, i icon, l neighbours
+import { TERMS } from './terms.js';
 export const WORDS = {
   network: { t: 'Network', i: 'graph', p: 'Many devices joined together, so that a message can travel from one place to any other.', n: 'It is not only cables. It is also radio, software and the rules between them.', o: 'General word', l: ['ran', 'transport', 'core'] },
   ran: { t: 'Radio network', a: ['RAN'], i: 'cell-tower', p: 'All antennas and their computers. They connect your phone without a cable.', n: 'It is not the whole mobile network. Behind it are transport and core.', o: '3GPP: RAN, Radio Access Network', l: ['transport', 'core', 'cell'] },
@@ -42,3 +43,6 @@ export const FORMATS = {
   profile: [['ex:RadioManager a imcp:Profile ;', 'This is the profile of the radio manager.', 'capability-profile'], ['  address "https://ran.example/intent" ;', 'Where to send wishes.', 'api'], ['  scope ex:City_Centre_Radio ;', 'The area it takes care of.', 'intent-scope'], ['  role "handler" ;', 'It can handle wishes, not give them.', 'intent-handler'], ['  procedure "SET REMOVE REPORT PROBE" ;', 'The messages it understands.', 'set-remove-report'], ['  model icm:IntentCommonModel "full" ;', 'It understands all common words.', 'common-model'], ['  model ex:EnergyModel "partial" .', 'It understands some extra words about energy.', 'model-support']],
   alarm: [['{ "source": "cell-0417",', 'Which device is shouting.', 'cell'], ['  "problem": "link down",', 'What it noticed.', 'fault'], ['  "severity": "critical",', 'How bad it is.', 'alarm'], ['  "raised": "2026-12-28T19:42:07Z",', 'When it began.', 'awareness'], ['  "cause": "unknown" }', 'Why? The device cannot know. Analysis must find out.', 'root-cause']]
 };
+
+// The words of all standards bodies join the same list. `b` is the group that made the word known.
+for (const [k, w] of Object.entries(TERMS)) WORDS[k] = w;
