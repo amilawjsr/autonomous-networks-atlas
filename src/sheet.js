@@ -1,6 +1,6 @@
 // The deep card. Tap any word, picture part or document: a card opens. Tap a word inside it: the next card. Back goes back.
 import { BY_ID, STAGES } from './content/index.js'; import { WORDS, FORMATS } from './content/words.js'; import { SPEC, SPECS, BODIES, GROUPS, ROSETTA } from './content/specs.js'; import { CHAPTERS } from './content/journey.js'; import { PAGES } from './content/pages.js';
-import { diagram, esc, ic } from './diagram.js'; import { link, lookup, thing } from './words.js'; import { movie, wire } from './movie.js';
+import { diagram, esc, ic } from './diagram.js'; import { link, lookup, thing } from './words.js'; import { movie, wire } from './movie.js'; import { readPage, stop, talking } from './voice.js';
 const WHERE = {}; CHAPTERS.forEach((c, i) => c.b.forEach((b, j) => b.k.forEach(k => WHERE[k] ||= [i, j])));
 const sec = (h, x, cls = '') => x ? `<section class="ds ${cls}"><h3>${h}</h3>${x}</section>` : '';
 export const chips = ks => `<div class="ks">${ks.map(k => { const x = thing(k); return x ? `<button data-w="${esc(k)}">${ic(x.i)}<span>${esc(x.t)}</span></button>` : ''; }).join('')}</div>`;
@@ -36,20 +36,20 @@ export const specRow = s => `<button class="sr ${s.plan ? 'pl' : ''}" data-w="s:
 // Words in a diagram can be tapped too.
 export const liven = root => root.querySelectorAll('.dia span, .dia p, .dia h5, .dia td, .dia th, .dia b').forEach(e => { if (e.closest('[data-w]') || e.querySelector('*:not(svg):not(use)')) return; const id = lookup(e.textContent); if (id && thing(id)) { e.dataset.w = id; e.classList.add('wd'); e.tabIndex = 0; e.setAttribute('role', 'button'); } });
 
-export function sheets(kit, movies, onSee) {
+export function sheets(kit, movies, onSee, moved = () => {}) {
   let dlg = null, shown = '';
   const stack = () => history.state?.sheet || [];
   const open = k => { if (!thing(k)) return; const s = stack(); if (s.at(-1) === k) return; history.pushState({ ...history.state, sheet: [...s, k].slice(-30), deep: (history.state?.deep || 0) + 1 }, ''); sync(); };
   const close = () => { const d = history.state?.deep || 0; if (d) history.go(-d); };
   function sync() {
-    const s = stack(), k = s.at(-1); if (!k) { if (dlg) { const d = dlg; dlg = null; shown = ''; d.classList.add('bye'); setTimeout(() => { d.close(); d.remove(); }, 200); document.body.classList.remove('open'); } return; }
-    if (dlg?.isConnected && shown === s.join('|')) return; const back = shown.startsWith(s.join('|') + '|'); shown = s.join('|');
-    if (!dlg?.isConnected) { dlg = document.createElement('dialog'); dlg.className = 'deep'; dlg.setAttribute('aria-labelledby', 'dt'); document.body.append(dlg); dlg.showModal(); dlg.addEventListener('cancel', e => { e.preventDefault(); close(); }); dlg.addEventListener('click', e => { if (e.target === dlg) close(); }); document.body.classList.add('open'); let y0 = null; dlg.addEventListener('touchstart', e => { y0 = dlg.querySelector('.din').scrollTop < 2 ? e.touches[0].clientY : null; }, { passive: true }); dlg.addEventListener('touchend', e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 110) close(); }, { passive: true }); }
-    dlg.innerHTML = `<div class="dbar">${s.length > 1 ? `<button class="rb" data-sback aria-label="Back">${ic('caret-left')}</button>` : '<span class="rb0"></span>'}<div class="crumb">${s.length < 2 ? '' : s.slice(-3).map((x, i, a) => `<span class="${i === a.length - 1 ? 'on' : ''}">${esc(thing(x).t)}</span>`).join('')}</div><button class="rb" data-sclose aria-label="Close">${ic('x')}</button></div><div class="din ${back ? 'bk' : ''}">${card(k, kit)}</div>`;
-    const el = dlg; liven(el); wire(el, movies()); el.querySelector('[data-sclose]').focus({ preventScroll: true }); if (BY_ID[k]) onSee(k);
+    const s = stack(), k = s.at(-1); if (!k) { if (dlg) { const d = dlg; dlg = null; shown = ''; stop(); d.classList.add('bye'); moved(); setTimeout(() => { d.close(); d.remove(); }, 200); document.body.classList.remove('open'); } return; }
+    if (dlg?.isConnected && shown === s.join('|')) return; stop(); const back = shown.startsWith(s.join('|') + '|'); shown = s.join('|');
+    if (!dlg?.isConnected) { dlg = document.createElement('dialog'); dlg.className = 'deep'; dlg.setAttribute('aria-labelledby', 'dt'); document.body.append(dlg); const side = document.body.classList.contains('night') && matchMedia('(min-width:1100px)').matches; if (side) { dlg.classList.add('side'); dlg.show(); } else dlg.showModal(); dlg.addEventListener('cancel', e => { e.preventDefault(); close(); }); dlg.addEventListener('click', e => { if (e.target === dlg) close(); }); if (!side) document.body.classList.add('open'); let y0 = null; dlg.addEventListener('touchstart', e => { y0 = dlg.querySelector('.din').scrollTop < 2 ? e.touches[0].clientY : null; }, { passive: true }); dlg.addEventListener('touchend', e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 110) close(); }, { passive: true }); }
+    dlg.innerHTML = `<div class="dbar">${s.length > 1 ? `<button class="rb" data-sback aria-label="Back">${ic('caret-left')}</button>` : '<span class="rb0"></span>'}<div class="crumb">${s.length < 2 ? '' : s.slice(-3).map((x, i, a) => `<span class="${i === a.length - 1 ? 'on' : ''}">${esc(thing(x).t)}</span>`).join('')}</div><button class="rb" data-read aria-label="Read aloud">${ic('speaker-high')}</button><button class="rb" data-sclose aria-label="Close">${ic('x')}</button></div><div class="din ${back ? 'bk' : ''}">${card(k, kit)}</div>`;
+    const el = dlg; liven(el); wire(el, movies()); el.querySelector('[data-sclose]').focus({ preventScroll: true }); if (BY_ID[k]) onSee(k); el.querySelector('[data-read]').onclick = () => { if (talking()) return stop(); const d = el.querySelector('.din'); readPage(d, el, d.getBoundingClientRect().top); }; moved();
   }
   document.addEventListener('click', e => { const t = e.target.closest?.('[data-w],[data-sback],[data-sclose],[data-line]'); if (!t) return; if (t.dataset.w) { e.preventDefault(); open(t.dataset.w); } else if (t.dataset.line !== undefined) { const on = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', on); t.nextElementSibling.hidden = !on; } else if (t.dataset.sback !== undefined) history.back(); else close(); });
-  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.wd[role=button]')) { e.preventDefault(); open(e.target.dataset.w); } });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.wd[role=button]')) { e.preventDefault(); open(e.target.dataset.w); } else if (e.key === 'Escape' && dlg?.classList.contains('side')) close(); });
   addEventListener('popstate', sync);
-  return { open, close, sync, drop() { if (dlg) { dlg.close(); dlg.remove(); dlg = null; shown = ''; document.body.classList.remove('open'); } }, get on() { return !!dlg; } };
+  return { open, close, sync, drop() { stop(); if (dlg) { dlg.close(); dlg.remove(); dlg = null; shown = ''; document.body.classList.remove('open'); } }, get on() { return !!dlg; } };
 }

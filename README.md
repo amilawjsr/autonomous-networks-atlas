@@ -1,6 +1,9 @@
 # Autonomous Networks Atlas
 
-A visual walk through Autonomous Networks, from first principles to Level 4. It is an installable web app for iPhone and works offline.
+A visual walk through Autonomous Networks, from first principles to Level 4. It is a web app for phones, tablets, laptops and large screens. It can be installed and works offline.
+
+- **Zoom:** wheel, trackpad, pinch, double click, the + and − buttons, or the keys + − 0. Come closer and small labels name the parts. Drag to turn. Move with two fingers, the right mouse button, or Shift and drag.
+- **Explain:** reads the step aloud, tells how to read the picture, and lights up each part while it is named. **Listen** does the same on every page. It uses the voice of the device. Without a voice it shows captions.
 
 **Open it:** https://amilawjsr.github.io/autonomous-networks-atlas/
 
