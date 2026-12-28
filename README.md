@@ -12,6 +12,10 @@ A visual walk through Autonomous Networks, from first principles to Level 4. It 
 
 ## What is inside
 
+- **A 3D world you can tap.** 15 short chapters go from "what is a network" to the full architecture. Tap a part to open its card. A two-minute flight shows everything.
+- **A card for every word.** What it is, what it is not, which document it comes from, what other standards groups call it, and what it is connected to.
+- **A map of the specifications.** How they relate, what each one covers and does not cover, when they came, and which are planned, across TM Forum, 3GPP, ETSI, IETF, ITU-T, O-RAN and others.
+- **Where we are now.** Levels reached, roadmap, contributors, business case and open problems, with a link to each source. Real message formats are explained line by line.
 - **16 places, 229 ideas.** Each idea has one plain sentence, a short animated story, three examples (at home, out in the world, in a network), a diagram with the exact meaning, a myth to bust, a memory picture and a line to say out loud. Deeper facts and links to related ideas follow.
 - **Step-by-step walk** with quick checks, expanding look-backs (one stop ago, three stops ago, an earlier place) and a gate test (80%) after each place. Nothing is locked.
 - **11,136 question cards**, generated on the device from the hand-written knowledge base. New cards always come first.

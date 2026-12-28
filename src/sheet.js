@@ -1,0 +1,55 @@
+// The deep card. Tap any word, picture part or document: a card opens. Tap a word inside it: the next card. Back goes back.
+import { BY_ID, STAGES } from './content/index.js'; import { WORDS, FORMATS } from './content/words.js'; import { SPEC, SPECS, BODIES, GROUPS, ROSETTA } from './content/specs.js'; import { CHAPTERS } from './content/journey.js'; import { PAGES } from './content/pages.js';
+import { diagram, esc, ic } from './diagram.js'; import { link, lookup, thing } from './words.js'; import { movie, wire } from './movie.js';
+const WHERE = {}; CHAPTERS.forEach((c, i) => c.b.forEach((b, j) => b.k.forEach(k => WHERE[k] ||= [i, j])));
+const sec = (h, x, cls = '') => x ? `<section class="ds ${cls}"><h3>${h}</h3>${x}</section>` : '';
+export const chips = ks => `<div class="ks">${ks.map(k => { const x = thing(k); return x ? `<button data-w="${esc(k)}">${ic(x.i)}<span>${esc(x.t)}</span></button>` : ''; }).join('')}</div>`;
+export const code = f => `<div class="code" role="list">${FORMATS[f].map(([l, x, k], i) => `<button role="listitem" data-line="${i}" aria-expanded="false"><code>${esc(l)}</code><span>${esc(x)}</span></button><div class="cx" hidden>${chips([k])}</div>`).join('')}</div><p class="mini">Tap a line to see what it says.</p>`;
+// The word in the middle, its neighbours around it.
+const web = (k, ks) => { const L = ks.map(x => [x, thing(x)]).filter(x => x[1]).slice(0, 8), n = L.length; if (!n) return ''; const P = L.map((_, i) => { const a = -Math.PI / 2 + (i + (n % 2 ? 0 : .5)) / n * Math.PI * 2; return [50 + 33 * Math.cos(a), 50 + 39 * Math.sin(a)]; }); return `<div class="web"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${P.map((p, i) => `<line x1="50" y1="50" x2="${p[0]}" y2="${p[1]}" style="--i:${i}"/>`).join('')}</svg><b>${esc(thing(k).t)}</b>${L.map(([x, t], i) => `<button data-w="${esc(x)}" style="left:${P[i][0]}%;top:${P[i][1]}%;--i:${i}">${esc(t.t)}</button>`).join('')}</div>`; };
+const in3d = k => { const w = WHERE[k]; return w ? `<button data-go="x/${CHAPTERS[w[0]].id}/${w[1]}">${ic('cube')}See it in 3D</button>` : ''; };
+const rosetta = id => { const r = ROSETTA.filter(x => x.id === id); return r.map(x => `<div class="ros">${Object.entries(x.r).filter(e => e[1] !== '–').map(([b, w]) => `<button data-w="b:${b}" style="--c:${BODIES[b].c}"><small>${BODIES[b].short}</small><b>${esc(w)}</b></button>`).join('')}</div><p class="mini">${esc(x.n)}</p>`).join(''); };
+const no = (a, b) => `<div class="isnt"><div class="y"><small>${ic('check-circle')}It is</small><p>${a}</p></div><div class="n"><small>${ic('x-circle')}It is not</small><p>${b}</p></div></div>`;
+
+export function card(k, { S, examples, rhythm }) {
+  const x = thing(k); if (!x) return '';
+  const head = `<header class="dh"><i>${ic(x.i)}</i><div><small>${x.kind}</small><h2 id="dt">${esc(x.t)}</h2></div></header>`;
+  if (BY_ID[k]) { const c = BY_ID[k], s = STAGES[c.stage], st = ['New', 'Explored', 'Learning', 'Mastered'][S.state(k)], same = [...c.links].filter(l => BY_ID[l].stage === c.stage), far = [...c.links].filter(l => BY_ID[l].stage !== c.stage);
+    return `${head}<p class="def">${link(c.X.p, k)}</p><div class="da">${in3d(k)}<button data-go="fresh/${k}">${ic('target')}Ask me</button><span>${st}</span></div>${sec('In one picture', diagram(c.g))}
+    ${sec('The border of this word', no(link(c.d, k), `<s>${esc(c.f)}</s><br>${link(c.X.t, k)}`))}${sec('Why it exists', `<p>${link(c.y, k)}</p>`)}${sec('What you should know', `<ul>${c.x.map(q => `<li>${link(q, k)}</li>`).join('')}</ul>`)}
+    ${sec('The same thing elsewhere', rosetta(k))}${sec('Connected to', web(k, [...same, ...far]))}
+    ${sec('Where the word comes from', `<button class="src" data-w="s:${c.s}">${ic('file-text')}<span><b>${c.s}, around page ${PAGES[k]}</b>${SPEC[c.s] ? esc(SPEC[c.s].t) : ''}</span>${ic('caret-right')}</button>${c.h ? `<p>${link(c.h, k)}</p>` : ''}`)}
+    ${sec('Remember', `<p class="rem">${esc(c.X.r)}</p>${rhythm ? rhythm(k) : ''}<details class="more"><summary>${ic('lightbulb')}<b>I want everyday examples</b></summary>${examples(c)}</details><details class="more"><summary>${ic('film-strip')}<b>I want a little story</b></summary>${movie(c)}</details>`)}<p class="mini"><button class="lk" data-w="st:${c.stage}">Topic ${s.n} of 16: ${esc(s.name)}</button></p>`; }
+  if (WORDS[k]) { const w = WORDS[k]; return `${head}<p class="def">${link(w.p, k)}</p>${in3d(k) ? `<div class="da">${in3d(k)}</div>` : ''}${w.fmt ? sec('Line by line', code(w.fmt)) : ''}${sec('What it is not', `<p>${link(w.n, k)}</p>`, 'nt1')}${sec('Where the word comes from', `<p>${link(w.o, k)}</p>`)}${sec('Connected to', web(k, w.l || []))}`; }
+  const id = k.slice(k.indexOf(':') + 1);
+  if (k[0] === 's' && k[1] === ':') { const s = SPEC[id], b = BODIES[s.b], back = SPECS.filter(q => (q.l || []).some(l => l[0] === id)), own = Object.values(BY_ID).filter(c => c.s === id);
+    return `<div style="--c:${b.c}">${head}<p class="def">${esc(s.t)}</p><div class="meta"><div><small>From</small><button class="lk" data-w="b:${s.b}">${b.short}</button></div><div><small>${s.plan ? 'Status' : 'Version'}</small><b>${esc(s.v)}</b></div><div><small>When</small><b>${esc(s.d)}</b></div></div>
+    <div class="isnt"><div class="y"><small>${ic('check-circle')}It covers</small><p>${link(s.covers)}</p></div><div class="n"><small>${ic('x-circle')}It does not cover</small><p>${link(s.not)}</p></div></div>
+    ${sec('How it relates to others', `<ul class="rel">${(s.l || []).filter(l => SPEC[l[0]]).map(l => `<li><span>${esc(l[1])}</span><button data-w="s:${esc(l[0])}"><b>${esc(l[0])}</b>${esc(SPEC[l[0]].t)}</button></li>`).join('')}${back.map(q => { const l = q.l.find(l => l[0] === id); return `<li class="in"><button data-w="s:${esc(q.id)}"><b>${esc(q.id)}</b>${esc(q.t)}</button><span>${esc(l[1])} this one</span></li>`; }).join('')}</ul>`)}
+    ${s.mine ? `<div class="da"><button data-go="doc/${id}">${ic('book-open')}Read it chapter by chapter</button></div>` : ''}${own.length ? sec(`Ideas from this document: ${own.length}`, chips(own.map(c => c.id))) : ''}${sec('Same family', chips(SPECS.filter(q => q.g === s.g && q !== s).map(q => 's:' + q.id)))}<p class="mini">Checked on 28 December 2026. <a href="${b.url}" target="_blank" rel="noopener">Publisher page</a></p></div>`; }
+  if (k.startsWith('b:')) { const b = BODIES[id]; return `<div style="--c:${b.c}">${head}<p class="mini">${esc(b.n)}</p><p class="def">${link(b.role, k)}</p><div class="isnt"><div class="y"><small>${ic('check-circle')}Its field</small><p>${link(b.in, k)}</p></div><div class="n"><small>${ic('x-circle')}Not its field</small><p>${link(b.out, k)}</p></div></div>${sec('Who takes part', `<p>${esc(b.who)}</p>`)}${sec('Its own words', `<p>${esc(b.word)}</p>`)}${sec('Its documents here', chips(SPECS.filter(s => s.b === id).map(s => 's:' + s.id)))}<div class="da"><button data-go="rosetta">${ic('translate')}Compare the words</button></div><p class="mini"><a href="${b.url}" target="_blank" rel="noopener">Open its website</a></p></div>`; }
+  if (k.startsWith('g:')) return `${head}<p class="def">${esc(GROUPS[id][1])}</p>${SPECS.filter(s => s.g === id).map(s => specRow(s)).join('')}`;
+  const s = STAGES[+id]; return `${head}<p class="def">${link(s.gist)}</p><p class="rem">${esc(s.key)}</p>${sec(`${s.c.length} ideas`, chips(s.c.map(c => c.id)))}<div class="da"><button data-go="stage/${id}">${ic('list')}Open this topic</button><button data-go="fresh/s${id}">${ic('target')}Ask me</button></div>`;
+}
+export const specRow = s => `<button class="sr ${s.plan ? 'pl' : ''}" data-w="s:${esc(s.id)}" style="--c:${BODIES[s.b].c}"><i></i><span><b>${esc(s.id)}</b>${esc(s.t)}</span><em>${s.plan ? 'planned' : esc(s.v)}</em></button>`;
+
+// Words in a diagram can be tapped too.
+export const liven = root => root.querySelectorAll('.dia span, .dia p, .dia h5, .dia td, .dia th, .dia b').forEach(e => { if (e.closest('[data-w]') || e.querySelector('*:not(svg):not(use)')) return; const id = lookup(e.textContent); if (id && thing(id)) { e.dataset.w = id; e.classList.add('wd'); e.tabIndex = 0; e.setAttribute('role', 'button'); } });
+
+export function sheets(kit, movies, onSee) {
+  let dlg = null, shown = '';
+  const stack = () => history.state?.sheet || [];
+  const open = k => { if (!thing(k)) return; const s = stack(); if (s.at(-1) === k) return; history.pushState({ ...history.state, sheet: [...s, k].slice(-30), deep: (history.state?.deep || 0) + 1 }, ''); sync(); };
+  const close = () => { const d = history.state?.deep || 0; if (d) history.go(-d); };
+  function sync() {
+    const s = stack(), k = s.at(-1); if (!k) { if (dlg) { const d = dlg; dlg = null; shown = ''; d.classList.add('bye'); setTimeout(() => { d.close(); d.remove(); }, 200); document.body.classList.remove('open'); } return; }
+    if (dlg?.isConnected && shown === s.join('|')) return; const back = shown.startsWith(s.join('|') + '|'); shown = s.join('|');
+    if (!dlg?.isConnected) { dlg = document.createElement('dialog'); dlg.className = 'deep'; dlg.setAttribute('aria-labelledby', 'dt'); document.body.append(dlg); dlg.showModal(); dlg.addEventListener('cancel', e => { e.preventDefault(); close(); }); dlg.addEventListener('click', e => { if (e.target === dlg) close(); }); document.body.classList.add('open'); let y0 = null; dlg.addEventListener('touchstart', e => { y0 = dlg.querySelector('.din').scrollTop < 2 ? e.touches[0].clientY : null; }, { passive: true }); dlg.addEventListener('touchend', e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 110) close(); }, { passive: true }); }
+    dlg.innerHTML = `<div class="dbar">${s.length > 1 ? `<button class="rb" data-sback aria-label="Back">${ic('caret-left')}</button>` : '<span class="rb0"></span>'}<div class="crumb">${s.length < 2 ? '' : s.slice(-3).map((x, i, a) => `<span class="${i === a.length - 1 ? 'on' : ''}">${esc(thing(x).t)}</span>`).join('')}</div><button class="rb" data-sclose aria-label="Close">${ic('x')}</button></div><div class="din ${back ? 'bk' : ''}">${card(k, kit)}</div>`;
+    const el = dlg; liven(el); wire(el, movies()); el.querySelector('[data-sclose]').focus({ preventScroll: true }); if (BY_ID[k]) onSee(k);
+  }
+  document.addEventListener('click', e => { const t = e.target.closest?.('[data-w],[data-sback],[data-sclose],[data-line]'); if (!t) return; if (t.dataset.w) { e.preventDefault(); open(t.dataset.w); } else if (t.dataset.line !== undefined) { const on = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', on); t.nextElementSibling.hidden = !on; } else if (t.dataset.sback !== undefined) history.back(); else close(); });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.wd[role=button]')) { e.preventDefault(); open(e.target.dataset.w); } });
+  addEventListener('popstate', sync);
+  return { open, close, sync, drop() { if (dlg) { dlg.close(); dlg.remove(); dlg = null; shown = ''; document.body.classList.remove('open'); } }, get on() { return !!dlg; } };
+}

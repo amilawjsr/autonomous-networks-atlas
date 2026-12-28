@@ -1,6 +1,6 @@
 import { STAGES, CONCEPTS, BY_ID, DAYS } from './content/index.js'; import { PAGES } from './content/pages.js';
 import { diagram, esc, ic } from './diagram.js'; import { place, scene } from './scenes.js'; import { ICONS } from './icons.gen.js';
-import { VIEWS, SIDES } from './content/views.js'; import { docPages } from './docs.js'; import { startPage } from './start.js'; import { accounts } from './account.js'; import { movie, wire, watch, face } from './movie.js'; import * as S from './store.js'; import { mask } from './bank.js'; import { bank, shuffle, choose, forConcepts, review, lookBack, gateSet, cardsOf, cardsIn, freshCount } from './picker.js';
+import { VIEWS, SIDES } from './content/views.js'; import { docPages } from './docs.js'; import { startPage } from './start.js'; import { accounts } from './account.js'; import { movie, wire, watch, face } from './movie.js'; import { guide } from './guide.js'; import { sheets, card, liven } from './sheet.js'; import * as S from './store.js'; import { mask } from './bank.js'; import { bank, shuffle, choose, forConcepts, review, lookBack, gateSet, cardsOf, cardsIn, freshCount } from './picker.js';
 
 const $ = (q, e = document) => e.querySelector(q), app = $('#app'), pct = x => Math.round(x * 100) + '%', T = CONCEPTS.length;
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 256 256">${v}</symbol>`).join('')}</svg>`);
@@ -14,9 +14,10 @@ const mark = (h, back) => { history.replaceState({ n: here, back }, '', '#' + h)
 const rep = h => { if (here > 0 && trail[here - 1] === h) history.back(); else { mark(h); spots[here] = 0; route(); } };
 const canBack = () => here > 0 && trail[here - 1] !== undefined && !SESSION.has(trail[here - 1]);
 const leave = (h, f = rep) => canBack() ? history.back() : f(h);
-const nav = on => `<nav class="tabs">${[['', 'path', 'Journey'], ['docs', 'books', 'Documents'], ['map', 'graph', 'Map'], ['quiz', 'target', 'Practice'], ['me', 'chart-bar', 'Progress']].map(([h, i, t]) => `<a href="#${h}" class="${on === h ? 'on' : ''}"${on === h ? ' aria-current="page"' : ''}>${ic(i)}<span>${t}</span></a>`).join('')}</nav>`;
-const page = (html, tab, cls = '') => { app.className = cls; app.innerHTML = html + (tab === undefined ? '' : nav(tab)); wire(app, ANY); tone(); };
-const tone = () => { const e = app.firstElementChild, c = e && getComputedStyle(e).backgroundColor, on = e && !e.matches('.hero,.dhero') && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent', bg = getComputedStyle(document.documentElement).getPropertyValue('--bg'); document.body.style.background = document.documentElement.style.background = on ? c : ''; document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = on || e?.matches('.hero,.dhero') ? c : bg.trim()); };
+const TAB = { docs: 'learn', map: 'words', quiz: 'me' };
+const nav = on => { on = TAB[on] ?? on; return `<nav class="tabs">${[['', 'globe-hemisphere-west', 'World'], ['learn', 'footprints', 'Learn'], ['specs', 'books', 'Specs'], ['words', 'text-aa', 'Words'], ['me', 'user-circle', 'You']].map(([h, i, t]) => `<a href="#${h}" class="${on === h ? 'on' : ''}"${on === h ? ' aria-current="page"' : ''}>${ic(i)}<span>${t}</span></a>`).join('')}</nav>`; };
+const page = (html, tab, cls = '') => { if (cls !== 'nt-app') G?.off(); app.className = cls; app.innerHTML = html + (tab === undefined ? '' : nav(tab)); wire(app, ANY); if (cls !== 'nt-app') liven(app); tone(); }; let G = null;
+const tone = () => { if (app.className === 'nt-app') { document.body.style.background = document.documentElement.style.background = '#0a171c'; document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = '#0a171c'); return; } const e = app.firstElementChild, c = e && getComputedStyle(e).backgroundColor, on = e && !e.matches('.hero,.dhero') && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent', bg = getComputedStyle(document.documentElement).getPropertyValue('--bg'); document.body.style.background = document.documentElement.style.background = on ? c : ''; document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = on || e?.matches('.hero,.dhero') ? c : bg.trim()); };
 const toast = (t, ms = 2600) => { const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), ms); };
 const ringBar = (a, b, c, n) => `<div class="bar3" aria-hidden="true"><i style="width:${a / n * 100}%"></i><i style="width:${b / n * 100}%"></i><i style="width:${c / n * 100}%"></i></div>`;
 const totals = () => { const st = CONCEPTS.map(c => S.state(c.id)); return { seen: st.filter(x => x).length, quizzed: st.filter(x => x > 1).length, mastered: st.filter(x => x > 2).length }; };
@@ -40,7 +41,7 @@ function journey() {
   ${A.signedIn() || !t.seen ? '' : A.card()}
   <div class="town" style="height:${16 * H + 40}px"><svg class="bg" viewBox="0 0 390 ${16 * H + 40}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1">${STAGES.map((q, i) => `<stop offset="${(i + .5) / 16}" stop-color="${q.sky}"/>`).join('')}</linearGradient></defs><rect width="390" height="100%" fill="url(#tg)"/><path d="${road}" class="r1"/><path d="${road}" class="r2"/></svg>
   ${STAGES.map((q, i) => { const st = S.stageStats(i), g = S.db.gates[i] >= .8, d = DAYS.findIndex(v => v[0] === i); return `${d >= 0 ? `<div class="dayflag" style="top:${i * H + 2}px">Day ${d + 1}</div>` : ''}<a class="stop ${i % 2 ? 'rt' : ''} ${i === cur ? 'cur' : ''}" href="#stage/${i}" style="${vars(q)};top:${i * H + 14}px">${place(q)}<span class="lab"><small>${i + 1}${g ? ic('seal-check') : ''} ${q.place}</small><b>${q.name}</b>${ringBar(st.seen, st.quizzed, st.mastered, st.n)}<em>${st.mastered} of ${st.n} mastered</em></span></a>`; }).join('')}</div>
-  <footer class="fine">An unofficial study guide in original words, based on ten TM Forum documents. Not affiliated with TM Forum.</footer>`, '');
+  <footer class="fine">An unofficial study guide in original words, based on ten TM Forum documents. Not affiliated with TM Forum.</footer>`, 'me');
 }
 
 /* ---------- Stage ---------- */
@@ -54,7 +55,7 @@ function stage(i) {
   <section class="sec" style="${vars(s)}"><h2>First, three everyday examples</h2><p class="ask">${VIEWS[i].lead}</p>${views(i)}<h2>The ${s.c.length} stops</h2><p class="mini">Tap any stop to dive in, or start the walk there. Nothing is locked.</p>
   <ol class="stops">${s.c.map((c, k) => `<li><a href="#c/${c.id}" class="st${S.state(c.id)}"><i>${ic(c.i)}</i><span><b>${k + 1}. ${esc(c.t)}</b>${esc(c.X.p)}</span><em>${STATE[S.state(c.id)]}</em></a></li>`).join('')}</ol>
   <h2>The memory story</h2><p class="mini">One little walk that holds the ideas of this place together. Read it again after the stops.</p><p class="story">${s.story}</p>
-  <div class="row"><button data-go="recall/${i}">${ic('eye-closed')}Recall this place</button>${i < 15 ? `<button data-go="stage/${i + 1}">Next place${ic('caret-right')}</button>` : ''}</div></section>`, '');
+  <div class="row"><button data-go="recall/${i}">${ic('eye-closed')}Recall this place</button>${i < 15 ? `<button data-go="stage/${i + 1}">Next place${ic('caret-right')}</button>` : ''}</div></section>`, 'learn');
 }
 
 /* ---------- Concept ---------- */
@@ -69,14 +70,9 @@ const ago = t => { const m = Math.round((t - Date.now()) / 6e4); return m <= 0 ?
 const rhythm = id => { const r = S.db.c[id] || { box: 0, r: 0, w: 0, due: 0 }, any = r.r + r.w > 0; return `<div class="rhy"><b>${ic('clock-countdown')}${any ? (r.due <= Date.now() ? 'Time to look again' : `Look again ${ago(r.due)}`) : 'Not tested yet'}</b><div>${GAP.map((g, i) => `<i class="${any && i <= r.box ? 'on' : ''} ${any && i === r.box ? 'here' : ''}" style="--k:${i}"><u></u><span>${g}</span></i>`).join('')}</div><p>Each right answer moves you one step to the right, so you see the idea again just before you would forget it.</p></div>`; };
 const deeper = c => `<details class="more"><summary>${ic('question')}<b>Why does it exist?</b></summary><p>${esc(c.y)}</p></details><details class="more"><summary>${ic('stack-plus')}<b>Go deeper</b><span>${c.x.length} facts</span></summary><ul>${c.x.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>${c.h ? `<details class="more"><summary>${ic('clock-counter-clockwise')}<b>Where it comes from</b></summary><p>${esc(c.h)}</p></details>` : ''}`;
 function concept(id) {
-  const c = BY_ID[id]; if (!c) return rep(''); const s = STAGES[c.stage]; S.see(id); const cards = cardsOf(id), r = S.db.c[id], P = CONCEPTS[CONCEPTS.indexOf(c) - 1], Nx = CONCEPTS[CONCEPTS.indexOf(c) + 1], tot = r.r + r.w;
-  page(`<article class="concept" style="${vars(s)}"><header class="ctop"><button class="rb" data-back="stage/${c.stage}" aria-label="Back">${ic('caret-left')}</button><a href="#stage/${c.stage}">${s.n}. ${s.place}</a><button class="rb" data-go="map/${id}" aria-label="Show on the map">${ic('graph')}</button></header>
-  <div class="ttl"><div class="medal">${ic(c.i)}</div><h1>${esc(c.t)}</h1></div><p class="def">${esc(c.X.p)}</p><div class="chips sel acts"><button data-go="walk/${c.stage}/${c.n}">${ic('footprints')}Walk from here</button><button data-go="fresh/${id}">${ic('target')}Ask me</button></div><h2 class="stp1"><i>1</i>Watch the story</h2>${movie(c)}
-  <h2 class="stp1"><i>2</i>See it three times</h2>${examples(c)}<h2 class="stp1"><i>3</i>The whole picture</h2>${diagram(c.g)}${exact(c)}
-  <h2 class="stp1"><i>4</i>Bust the myth</h2>${myth(c)}<h2 class="stp1"><i>5</i>Lock it in your memory</h2>${picBox(c, s)}${rhythm(id)}${deeper(c)}
-  <h2>Branches from here</h2><div class="chips">${[...c.links].map(l => `<a href="#c/${l}" style="--h:${STAGES[BY_ID[l].stage].hue}" class="st${S.state(l)}">${ic(BY_ID[l].i)}${esc(BY_ID[l].t)}</a>`).join('')}</div>
-  <h2>Test this idea</h2><p class="mini">${tot ? `${r.r} right, ${r.w} wrong so far. ` : ''}${STATE[S.state(id)]}. ${freshCount(cards)} of ${cards.length} questions are new to you.</p><button class="big" data-go="fresh/${id}">${ic('target')}Ask me 8 questions</button>
-  ${srcLink(c)}<div class="row">${P ? `<button data-go="c/${P.id}">${ic('caret-left')}${esc(P.t)}</button>` : ''}${Nx ? `<button data-go="c/${Nx.id}">${esc(Nx.t)}${ic('caret-right')}</button>` : ''}</div></article>`, '');
+  const c = BY_ID[id]; if (!c) return rep('words'); const s = STAGES[c.stage]; S.see(id); const P = CONCEPTS[CONCEPTS.indexOf(c) - 1], Nx = CONCEPTS[CONCEPTS.indexOf(c) + 1];
+  page(`<article class="concept din" style="${vars(s)}"><header class="ctop"><button class="rb" data-back="stage/${c.stage}" aria-label="Back">${ic('caret-left')}</button><a href="#stage/${c.stage}">${s.n}. ${s.name}</a><button class="rb" data-go="web/${id}" aria-label="Show in the web of words">${ic('graph')}</button></header>${card(id, { S, examples, rhythm })}
+  <div class="row">${P ? `<button data-go="c/${P.id}">${ic('caret-left')}${esc(P.t)}</button>` : ''}${Nx ? `<button data-go="c/${Nx.id}">${esc(Nx.t)}${ic('caret-right')}</button>` : ''}</div></article>`, 'learn');
 }
 
 /* ---------- Question player ---------- */
@@ -234,7 +230,7 @@ function flash() {
 /* ---------- Progress, search, install ---------- */
 function me() {
   const t = totals(), qs = S.db.quizzes, n = qs.reduce((a, q) => a + q.n, 0), ok = qs.reduce((a, q) => a + q.ok, 0), ans = Object.values(S.db.days).reduce((a, b) => a + b, 0), days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; return [d.toLocaleDateString('en', { weekday: 'narrow' }), S.db.days[k] || 0]; }), mx = Math.max(10, ...days.map(d => d[1]));
-  page(`<div class="pg"><h1>Progress</h1>${A.card()}<div class="tot"><div><b>${pct(t.seen / T)}</b>explored</div><div><b>${pct(t.mastered / T)}</b>mastered</div><div><b>${ans.toLocaleString('en')}</b>answers</div><div><b>${n ? pct(ok / n) : '–'}</b>quiz average</div></div>
+  page(`<div class="pg"><h1>You</h1>${A.card()}<div class="cards"><button data-go="quiz" class="q1">${ic('target')}<b>Practice</b><span>${S.due().length} to review now</span></button><button data-go="flash" class="q5">${ic('cards')}<b>Flash cards</b><span>Ten cards, three minutes</span></button><button data-go="map" class="q3">${ic('graph')}<b>Progress map</b><span>All ideas and scores</span></button><button data-go="town" class="q6">${ic('map-pin')}<b>Memory town</b><span>For people who like stories</span></button></div><div class="tot"><div><b>${pct(t.seen / T)}</b>explored</div><div><b>${pct(t.mastered / T)}</b>mastered</div><div><b>${ans.toLocaleString('en')}</b>answers</div><div><b>${n ? pct(ok / n) : '–'}</b>quiz average</div></div>
   <h2>Answers this week</h2><div class="week">${days.map(d => `<div><small>${d[1] || ''}</small><i style="height:${d[1] / mx * 90}px"></i><span>${d[0]}</span></div>`).join('')}</div>
   <h2>The three-day plan</h2><div class="plan">${DAYS.map((d, i) => { const k = STAGES.slice(d[0], d[1] + 1), c = k.reduce((a, s) => a + s.c.length, 0), done = k.filter((_, j) => S.db.gates[d[0] + j] >= .8).length; return `<div><b>Day ${i + 1}</b><span>Places ${d[0] + 1} to ${d[1] + 1}, ${c} ideas</span><em>${done}/${k.length} passed</em></div>`; }).join('')}</div>
   <p class="mini">On a walk, each idea is asked at once, again one stop later and again three stops later. Then come the gate and the reviews, after 10 minutes, 1 hour, 8 hours, 1 day, 2 days and 4 days. Before you sleep, recall the whole town so far.</p>
@@ -248,9 +244,9 @@ function me() {
   $('#imp').onchange = async e => { try { const o = JSON.parse(await e.target.files[0].text()); if (!S.isBackup(o)) throw 0; if (confirm(A.signedIn() ? 'Replace the progress on this device and in your account with the backup?' : 'Replace the progress on this device with the backup?')) { S.replace(o); theme(); me(); toast('Backup loaded'); } } catch { toast('This file is not an Atlas backup.'); } };
   $('#rst').onclick = () => { if (confirm(A.signedIn() ? 'Delete all progress, on this device and in your account? This cannot be undone.' : 'Delete all progress on this device? This cannot be undone.')) { S.reset(); view = null; go(''); toast('Fresh start'); } };
 }
-const offline = async () => { try { const reg = await navigator.serviceWorker?.getRegistration(), k = (await caches.keys()).filter(x => x.startsWith('an-atlas-')); if (!reg?.active || !k.length) return false; const c = await caches.open(k.at(-1)); return (await Promise.all(['./', 'dist/app.js', 'style.css', 'fonts/figtree.woff2'].map(f => c.match(f, { ignoreSearch: true })))).every(Boolean); } catch { return false; } };
+const offline = async () => { try { const reg = await navigator.serviceWorker?.getRegistration(), k = (await caches.keys()).filter(x => x.startsWith('an-atlas-')); if (!reg?.active || !k.length) return false; const c = await caches.open(k.at(-1)); return (await Promise.all(['./', 'dist/app.js', 'dist/world.js', 'style.css', 'fonts/figtree.woff2'].map(f => c.match(f, { ignoreSearch: true })))).every(Boolean); } catch { return false; } };
 function find() {
-  page(`<div class="pg find"><header class="fh"><button class="rb" data-back="" aria-label="Back">${ic('caret-left')}</button><input id="fq" type="search" placeholder="Search ideas and documents" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search"></header><div id="fr"></div></div>`, '');
+  page(`<div class="pg find"><header class="fh"><button class="rb" data-back="" aria-label="Back">${ic('caret-left')}</button><input id="fq" type="search" placeholder="Search ideas and documents" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search"></header><div id="fr"></div></div>`, 'words');
   const list = q => { q = q.toLowerCase().trim(); const sc = c => !q ? 1 : c.t.toLowerCase().startsWith(q) ? 5 : c.t.toLowerCase().includes(q) ? 4 : (c.d + c.X.p).toLowerCase().includes(q) ? 2 : (c.x.join(' ') + c.s).toLowerCase().includes(q) ? 1 : 0; const r = CONCEPTS.map(c => [sc(c), c]).filter(x => x[0]).sort((a, b) => b[0] - a[0] || (q ? 0 : a[1].t.localeCompare(b[1].t))); $('#fr').innerHTML = r.length ? `<ol class="stops">${r.map(([, c]) => `<li><a href="#c/${c.id}" style="${vars(STAGES[c.stage])}"><i>${ic(c.i)}</i><span><b>${esc(c.t)}</b>${esc(c.X.p)}</span></a></li>`).join('')}</ol>` : '<p>No idea found. Try a shorter word.</p>'; if (q) $('#fr').insertAdjacentHTML('beforeend', D.search(q)); };
   $('#fq').oninput = e => list(e.target.value); list(''); $('#fq').focus();
 }
@@ -264,18 +260,20 @@ const kit = { page, S, STAGES, CONCEPTS, BY_ID, VIEWS, vars, STATE, rep, go, $, 
 const D = docPages(kit), { docs, doc, chapter, srcLink } = D, start = startPage(kit), ANY = { ...BY_ID, ...D.movies };
 
 // New progress came from the account: redraw the overview pages, never disturb a lesson or a question.
-const refresh = () => { theme(); if (['', 'me', 'quiz', 'docs'].includes(location.hash.slice(1)) && !document.querySelector('dialog')) { const y = scrollY; route(); scrollTo(0, y); } };
+const refresh = () => { theme(); if (['me', 'quiz', 'docs', 'learn'].includes(location.hash.slice(1)) && !document.querySelector('dialog')) { const y = scrollY; route(); scrollTo(0, y); } };
 const A = accounts({ page, S, app, $, toast, refresh });
 
 /* ---------- Router ---------- */
-const theme = () => { document.documentElement.dataset.theme = S.db.theme || 'auto'; };
+const sh = sheets({ S, examples, rhythm }, () => ANY, id => S.see(id));
+G = guide({ page, S, $, app, rep, go, mark, sheet: () => sh, play, forConcepts, totals, toast });
+const darkMode = matchMedia('(prefers-color-scheme: dark)'), theme = () => { const t = S.db.theme || 'auto'; document.documentElement.dataset.theme = t === 'auto' ? darkMode.matches ? 'dark' : 'light' : t; }; darkMode.addEventListener?.('change', () => { theme(); tone(); });
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)), [a, b, c] = h.split('/'); P = W = null; document.querySelectorAll('dialog').forEach(d => d.close());
+  const h = decodeURIComponent(location.hash.slice(1)), [a, b, c] = h.split('/'); P = W = null; sh.drop(); document.querySelectorAll('dialog').forEach(d => d.close());
   if (history.state?.n === undefined) { if (begun) here++; history.replaceState({ n: here }, ''); trail.length = spots.length = here; } else here = history.state.n; begun = true; trail[here] = h; const y = spots[here] || 0;
   if (SESSION.has(a)) { const to = history.state.back; return a === 'walking' && to ? go2(to) : leave(to ?? ''); }
-  const R = { '': journey, stage: () => stage(+b), c: () => concept(b), walk: () => walk(+b, c === undefined ? undefined : +c), start, docs, doc: () => c === undefined ? doc(b) : chapter(b, +c), map: () => map(b), quiz, recall: () => recall(b), me, account: A.account, find, install, flash, fresh: () => freshSet(b),
+  const R = { '': G.home, learn: G.learn, x: () => G.chapter(b, c), fly: G.fly, specs: () => G.specs(b), rosetta: G.rosetta, words: G.words, web: () => G.web(b), now: G.now, town: journey, stage: () => stage(+b), c: () => concept(b), walk: () => walk(+b, c === undefined ? undefined : +c), start, docs, doc: () => c === undefined ? doc(b) : chapter(b, +c), map: () => map(b), quiz, recall: () => recall(b), me, account: A.account, find, install, flash, fresh: () => freshSet(b),
     gate: () => STAGES[+b] ? play({ name: `Gate: ${STAGES[+b].place}`, gate: +b, scope: +b, cards: gateSet(+b), back: 'stage/' + b }) : rep(''), review: () => play({ name: 'Review', cards: review(20), back: 'quiz' }), exam: () => play({ name: 'Mixed exam', cards: forConcepts(known(), 30), back: 'quiz' }), endless: () => { const more = () => forConcepts(shuffle(known()).slice(0, 30), 10); play({ name: 'Endless', endless: 1, more, cards: more(), back: 'quiz' }); } };
-  (R[a] || journey)(); scrollTo(0, y); bar();
+  (R[a] || G.home)(); scrollTo(0, y); bar(); sh.sync();
 }
 const go2 = h => { mark(h); route(); };
 const bar = () => $('.htop')?.classList.toggle('solid', scrollY > 170);
@@ -283,10 +281,10 @@ addEventListener('scroll', () => { spots[here] = scrollY; bar(); }, { passive: t
 addEventListener('hashchange', () => { route(); if (S.saveFailed) toast('Storage is full or blocked. Progress is not being saved.', 5000); });
 document.addEventListener('click', e => {
   const bu = e.target.closest('[data-bust]'); if (bu) { const m = bu.parentElement; m.classList.add('busted'); bu.hidden = true; m.querySelector('.tr').hidden = false; return; }
-  const same = e.target.closest('a[href^="#"]'); if (same && same.getAttribute('href') === (location.hash || '#')) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (e.target.closest('[data-w]')) return; const same = e.target.closest('a[href^="#"]'); if (same && same.getAttribute('href') === (location.hash || '#')) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (e.target.closest('[data-jump]')) return jump();
   const t = e.target.closest('[data-go],[data-back],[data-quit],[data-peek]'); if (!t || t.disabled) return; const d = t.dataset;
-  if (d.go !== undefined) (SESSION.has(trail[here]) ? rep : go)(d.go); else if (d.back !== undefined) leave(d.back, go);
+  if (d.go !== undefined && '#' + d.go === location.hash && sh.on) sh.close(); else if (d.go !== undefined) (SESSION.has(trail[here]) ? rep : go)(d.go); else if (d.back !== undefined) leave(d.back, go);
   else if (d.quit !== undefined) { if (P?.log.length) result(); else leave(W ? 'stage/' + W.i : history.state?.back || 'quiz'); }
   else { const c = BY_ID[d.peek], s = STAGES[c.stage], o = document.createElement('dialog'); o.className = 'peek'; o.style = vars(s); o.innerHTML = `<button class="rb" aria-label="Close">${ic('x')}</button><h2>${esc(c.t)}</h2><p class="def">${esc(c.X.p)}</p>${movie(c)}${examples(c)}${diagram(c.g)}${exact(c)}${picBox(c, s)}${deeper(c)}`; document.body.append(o); o.showModal(); wire(o, ANY); o.onclose = () => o.remove(); o.onclick = v => { if (v.target === o || v.target.closest('.rb')) o.close(); }; }
 });
